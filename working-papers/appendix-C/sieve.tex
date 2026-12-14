@@ -1,0 +1,202 @@
+\section{An exponential affine sieve with unrestricted intercepts}
+\label{sec:affine-sieve}
+
+Use \(W=(17x+65)/3888\), in which the forward maps are
+\(81W/64,(243W-1)/128\). This coordinate is integral at a block
+input with two prior blocks. Indeed \(x\equiv-1\bmod16\) and
+\(x\equiv-1/4\bmod243\), the latter by applying
+\(x'+1/4=S(x+1)\) twice. We study both the starting residues
+forced by the future and the endpoint residues forced by the past.
+
+Let \(\{p,q\}=\{2,3\}\). For \(p=2\) read letters forwards
+using the inverse maps. For \(p=3\) read letters backwards
+using the forward maps. Equivalently compose the contractions
+\[
+  D_{p,C}(z)=\frac{p^{e_C}z+\eta_p t_C}{q^{f_C}},\qquad
+  t_A=0,\quad t_B=1,\quad \eta_2=1,\quad \eta_3=-1,
+\]
+where \((e_A,e_B;f_A,f_B)\) is \((6,7;4,5)\) at two and
+\((4,5;6,7)\) at three. The first letter is outermost.
+Write \(K_{p,L}\) for the resulting set of residues modulo
+\(p^L\) upon stopping at the first cost \(e\ge L\). Use the
+letter probabilities \(2^{-s_pe_C}\) summing to one,
+and let \(\mu_{p,L}\) be the resulting probability.
+At any prefix of cost \(e\) the next two letters give distinct
+digits at position \(e\), as their constant terms differ by
+a unit. Thus each class specifies its whole stopped word and
+has probability between \(2^{-s_p(L+6)}\) and \(2^{-s_p L}\).
+In particular the uniform counting law is comparable to this
+law, and \(s_p>3/20\) for both primes.
+
+\begin{theorem}\label{thm:sieve}
+Write \(a=A/B\) with nonzero integers \(A,B\) prime to \(p\),
+\(\max(|A|,|B|)\le2^{L/200}\), and assume \(a\notin q^{2\mathbb Z}\).
+For arbitrary \(b\in\mathbb Z_p\), with absolute constants,
+\[
+ \mu_{p,L}\{u:au+b\in K_{p,L}\}\ll 2^{-10^{-7} L}.
+\]
+The bound holds also for independent fair letters in place of
+\(\mu_{p,L}\). For \(p=3\) it holds also for \(a=1\) and any
+nonzero integer \(b\) with \(|b|\le2^{L/200}\).
+\end{theorem}
+
+The opposite-prime argument for fixed slopes and small
+intercepts in \emph{Integer translations of the two-adic
+and three-adic sets for two Collatz blocks} is modified here
+by centering a discrepancy on a fixed record, and treating all
+ties of the opposite valuations together at the original prime.
+
+\begin{proof}
+Write
+\[
+ D_{p,U}(z)=\frac{p^{e(U)}z+\eta_p T_U}{q^{f(U)}},\quad
+ T_{UV}=q^{f(V)}T_U+p^{e(U)}T_V .
+\]
+Then \(0\le T_U\le (3^{J(U)}-2^{E(U)})/115\), by induction,
+where \(J\) sums \(4,5\) and \(E\) sums \(6,7\).
+Reversing the word and exchanging the primes preserves \(T_U\),
+by the composition law. Thus different words of the same costs
+have different \(T_U\) modulo \(q^{f(U)}\), as well as modulo
+\(p^{e(U)}\), by the digit observation.
+
+In either probability law every specified string of cost \(e\)
+has probability at most \(2^{-e/7}\), since its length is at
+least \(e/7\) and \(s_p>3/20\). Take two successful stopped words \(U,V\) for \(u,au+b\).
+Display both along the axis of \(p\)-cost. A common edge has
+identical letter and starting position. All other \(U\)-edges
+are defects. A start of \(U\) unmatched by any start of \(V\)
+forces at most one letter of \(U\), since the next image digit
+is then fixed by its lower digits, whereas the unit slope
+preserves disagreement. This forced test is determined before
+the new choice. If letters disagree at matched starts, the
+next start in \(U\), if present, is unmatched, since two
+minimum lengths exceed the maximum. Hence more than
+\(r=\lfloor10^{-6}L\rfloor\) defects cost at most
+\(2^{-4(r-1)/14}\) in probability by successive conditioning.
+
+Otherwise record the intervals of common edges and the number
+of letters on each, and the two ordered strings of remaining
+letters. There are at most \(r+1\) intervals and the remaining
+string of \(V\) has at most \((7r+6)/4\) letters. The records
+determine all costs at the specified endpoints, since the two
+costs per letter differ by a fixed signed two. There are at most
+\[
+  2^{4r+20}\sum_{j\le r+1}
+        \binom{L+8}{2j}\binom{L+8}{j}\le2^{0.0002L}
+\]
+records for large \(L\), by counting endpoints and compositions
+and using \(\binom nk\le(3n/k)^k\).
+
+Fix a record, put \(M=\max(f(U),f(V))\) and form the integer
+\[
+ R=Bq^{M-f(V)}T_V-Aq^{M-f(U)}T_U .
+\]
+Its residue modulo \(p^L\) is fixed by \(b\), regardless of
+the size or rationality of the intercept. The difference of
+the two final \(q\)-costs is at most \(20r+12\), as is that
+of any two preceding costs at a common start. Indeed the final difference is bounded by
+\(6+2(r+(7r+6)/4)\), since each letter changes its cost by
+exactly two in the same direction under the exchange of primes.
+For \(p=2\),
+\(M\le5(L+6)/7\), so the number of possible \(R\)'s is at most
+\[
+ 1+O(2^{L/200}3^M2^{-L})\le2^{0.138 L}.
+\]
+For \(p=3\) it is at most
+\(1+O(2^{L/200+20r+12}3^{L+4}3^{-L})\le2^{0.006L}\).
+
+For a common interval \(F\) starting at cost \(e\) with
+preceding \(q\)-costs \(g,g'\) in \(U,V\), its contribution
+to \(R\) is
+\[
+   p^e q^{M-f(F)}(Bq^{-g'}-Aq^{-g})T_F .
+\]
+Call this interval tied when \(v_q(B)-g'=v_q(A)-g\).
+At all untied intervals put
+\(h=\min(M+v_q(B)-g',M+v_q(A)-g)\).
+Changing \(F\) to a different word of the recorded shape changes
+its contribution with \(q\)-order in \([h-f(F),h)\).
+These intervals of orders are disjoint because the two entries
+of the minimum decrease by \(f(F)\) across each common string.
+Hence after fixing tied letters, each \(R\) allows at most one
+completion.
+
+If the tied part has cost below \(0.02L\), the untied part
+has cost at least \(0.98L-7r\). The preceding count gives
+probability at most \(2^{0.138L-(0.98L-7r)/7}\) for this record.
+Indeed the unrecorded letters outside the recovered pieces
+range over words of specified costs, whose total mass is at most
+one by prefix freeness.
+
+Suppose the tied part has cost at least \(0.02L\) and
+\(a\notin q^{2\mathbb Z}\). Now \(g-g'\) is constant over tied
+intervals and even, since the preceding \(p\)-costs agree.
+Consequently the factor \(Bq^{-g'}-Aq^{-g}\) has a common
+finite \(p\)-order \(\tau\), at most
+\[
+ \lgx(2^{1+L/200}q^{20r+12})<0.006L
+\]
+for large \(L\), by clearing powers of \(q\). Retain just the
+parts of the tied strings ending by cost \(L-\tau\), cutting
+at the last whole letter before that limit. Record the position
+and letter count of the cut if needed, at polynomial cost.
+The retained cost is at least \(0.02L-\tau-13\).
+Fix all letters outside these pieces. A change on a retained
+piece \(F\) has \(p\)-order in
+\([e+\tau,e+\tau+e(F))\), using now the original digit
+observation. These ranges are disjoint and lie below \(L\).
+As \(R\bmod p^L\) is fixed, there is at most one completion.
+This gives probability at most \(2^{-(0.014L-13)/7}\)
+per refined record.
+
+Finally, for the integer translate at three take \(A=B=1\).
+No matched start of cost \(e\ge L/10\) can be tied for large
+\(L\). Otherwise its two prefixes have identical costs \(e,g\)
+and
+\[
+ (2^g b+T_{V_0}-T_{U_0})/3^e
+\]
+is integral. Its absolute value is at most
+\(2^{L/200}(64/81)^{e/5}+1/115<1\). Vanishing forces equal
+translations modulo \(2^g\), hence identical prefixes and
+\(b=0\), impossible. Thus only the untied recovery is needed
+with total untied cost at least \(0.9L-7r-5\), using
+\(2^{0.006 L}\) possible integers. Summing over records and
+adding the forced-branch bound proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:history-predict}
+Use cut residues in the two codings above. On integer paths
+take segments with integral \(W\) throughout, so that either
+coding gives the residue from the indicated half.
+Consider all words of \(2m\) letters about a cut, the left
+half as past and the right half as future. Put \(L=4m\).
+For each past separately prescribe any list of at most
+\(2^{10^{-8}L}\) affine maps satisfying the hypotheses at two.
+At most \(O(2^{2m-9\cdot10^{-8}L})\) words have the property that
+one of the maps sends the binary residue at the cut to the
+binary residue of any other legal cut, possibly on the same
+path, with at least \(m\) future letters.
+The reverse assertion holds for lists at three prescribed by
+the future and image cuts with at least \(m\) past letters.
+\end{corollary}
+\begin{proof}
+Each half determines the corresponding residue at precision
+\(L\). Condition on the half specifying the list, use the
+fair-letter bound on the other half and sum over the list.
+Each distinct word is counted once.
+\end{proof}
+
+There is also a uniform bound on repeated differences. For
+\(K=K_{p,L}\) write \(r_\pm(t)\) for the number of ordered
+pairs in \(K^2\) with sum or difference \(t\bmod p^L\).
+Taking \(a=-1\) and using comparability with counting measure,
+\(\max_t r_+(t)\ll |K|2^{-10^{-7}L}\). Thus
+\[
+  \sum_t r_-(t)^2=\sum_t r_+(t)^2
+               \ll |K|^3 2^{-10^{-7}L}
+\]
+by rearranging quadruples. Cauchy--Schwarz gives
+\(|K-K|\gg |K|2^{10^{-7}L}\).
+Neither estimate excludes a single trajectory lying in the
+exceptional residues at every scale.

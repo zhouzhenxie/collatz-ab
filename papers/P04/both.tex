@@ -1,0 +1,196 @@
+\section{Two-sided cancellation for several arbitrary words}
+\label{sec:word-cancellation}
+
+Write \(\rho=\log_2 3\), so \(1.5849<\rho<1.585\).
+In this section a tile is an arbitrary word of \(D\) letters.
+We make no assumption on the relative slopes, multiplicities or
+order of the tiles. Write \(X_j=x_{jD}\) for the original input
+to tile \(W_j\), numbering from zero.
+
+\begin{theorem}\label{thm:word-cancellation}
+For each row, a legal concatenation of at least \(q\) tiles drawn
+from at most \(m\) types, with \(D\ge D_0\), satisfies
+\(x_0>2^{cD}\). The last column gives the depth used below.
+\[
+\begin{array}{c|r|r|r|c}
+m&q&D_0&c&h\\\hline
+2&11&6&17.7&2\\
+2&19&16&24.2&3\\
+2&29&33&28.8&4\\
+2&41&60&31.5&5\\
+2&55&96&32.4&6\\\hline
+3&21&12&9.4&2\\
+4&9&12&6.05&1\\
+5&11&12&4.2&1\\
+6&13&12&2.35&1\\
+7&15&12&0.5&1
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For a tile \(U\) let \(d(U)\) be its proportion of A letters.
+Its binary and odd costs are \((7-d(U))D,(5-d(U))D\),
+and its log slope is below \((.925-.585d(U))D\).
+At each cut \(j\ge h\) use the two lists of \(h\) adjacent
+tiles in order of increasing distance from the cut.
+For a nonzero integer vector \(z\) on the cuts, let \(k\)
+be its last nonzero index. Let \(L,R\) be the largest sums of
+\(d\) over the left, respectively right, lists at supported cuts.
+Write \(A_k=\sum_{i<k}d(W_i)\) and \(Z=\max|z_j|\).
+We will arrange
+\[
+ 2^{(7h-R)D} 3^{(5h-L)D}\ \mid\ Y=\sum_j z_j X_j .
+\]
+As long as \(Z<(81/64)^D-1\), the last supported term
+dominates all preceding ones. Geometric summation and
+\(x_0\ge15\) therefore give
+\begin{equation}\label{eq:word-cancellation}
+ \frac{\lgx x_0}{D}>
+ (7+5\rho)h-.925k+.585 A_k-R-\rho L
+ -\frac1D\lgx\frac{19Z}{15(1-(64/81)^D)} .
+\end{equation}
+
+\paragraph{Two types.}
+Call a type of largest \(d\) the marked type, and add an
+unused type if needed. At each depth \(0\le l<h\) on
+each side, group cuts by the number of marked tiles among
+the nearest \(l\) tiles. Split each group by the identity
+of the next tile. Impose the total sum equation on \(z\)
+and, for each split, a zero sum on its smaller part.
+Inductively both parts have zero sum, since each next
+group is a union of parts. There are at most
+\(r=1+h(h+1)\) equations on the cuts \(h,\ldots,h+r\).
+The last tile read is \(2h+r-1=q-1\).
+
+On the right, expand each \(X_j\) by \(h\) inverse tile maps.
+At lag \(l\) the accumulated multiplier depends only on
+the count in its group by commutativity. The translation
+thus cancels within each part. The terminal terms have
+binary order at least \((7h-R)D\). On the left, expanding
+forward from \(X_{j-h}\) gives the same cancellation,
+using the nearest tiles first in the multiplier. Its terminal
+terms have ternary order at least \((5h-L)D\).
+All relevant denominators are units at the respective prime.
+
+For an integer kernel vector take the total-sum row first.
+Process the split rows in order of increasing depth, retaining
+each exactly when it adds to the span. The indicator of every
+parent group belongs to the span of the retained earlier rows,
+since the child indicators are the selected indicator and the
+parent indicator minus that selected indicator. The next group
+is a disjoint union of children. This also holds on restriction
+to any column set.
+
+If the rank is \(s\le r\), take \(s\) independent columns
+and one further column. Their alternating signed maximal minors
+give a nonzero integer kernel vector on these columns,
+extended by zero elsewhere. Consider any one of these minors.
+For a retained split let \(t\) count the minor's columns in the
+parent group and \(a\) count those in the selected child.
+If \(t=0\) the minor vanishes. Otherwise subtract \(a/t\) times
+the parent indicator from the split row. This preserves the
+determinant by the span property above, and the new squared
+row norm is \(a(t-a)/t\le t/4\). These rational operations
+are used only for the estimate.
+
+At lag \(l-1\) on one side the \(g\le l\) retained rows have
+disjoint parents. For a nonzero minor each parent meets at
+least two columns, since \(0<a<t\) is necessary. To bound
+the product of the squared norms using at most \(s\) columns,
+put \(V(s,0)=1\), and for \(g>0\) set
+\[
+ V(s,g)=\max_{2\le t\le s-2g+2}
+              \frac{\lfloor t^2/4\rfloor}{t}\,V(s-t,g-1)
+\]
+with empty maximum zero. This follows by allocating \(t\)
+columns to one parent, using \(a(t-a)\le\lfloor t^2/4\rfloor\),
+and iterating on the remaining parents.
+
+The initial row has squared norm \(s\), so Hadamard gives
+\[
+ Z^2\le
+ \max_{1\le s\le r}\ 
+ \max_{g}\ s\prod_{l=1}^h\prod_{i=1}^2 V(s,g_{l,i}).
+\]
+Here \(i\) indexes the two sides, \(0\le g_{l,i}\le l\)
+are integers, and \(\sum_{l,i}g_{l,i}=s-1\) counts the retained
+split rows. For each \(s\) one can take this maximum one
+factor at a time, retaining the largest product for each
+partial row count. Taking the integer part of the square root
+gives \(3,35,2272,1305921,6509980969\), respectively, for
+\(h=2,\ldots,6\).
+
+Let \(a\) be the marked count before \(k\), and \(s\)
+its largest count in a supported left list. When \(s>0\),
+the final group sums at depth \(h\) show that this count
+occurs twice on the support. If \(s=h\), this forces
+\(a\ge h+1\). If \(s<h\), we only need \(a\ge s\).
+In either case
+\[
+             .585a+\rho(h-s)\ge .585(h+1).
+\]
+With \(d_0\le d_1\) the two proportions, use
+\(A_k=kd_0+a(d_1-d_0)\),
+\(L=hd_0+s(d_1-d_0)\), \(R\le hd_1\).
+Since \(k\ge h+1\), the expression before the error term in
+\eqref{eq:word-cancellation} is at least
+\[
+              (6+4\rho)h-.925(h+r)+.585(h+1).
+\]
+
+\paragraph{Three to seven types.}
+Join the left and right lists at each cut as vertices of
+a bipartite multigraph, using separate sides. Start with
+\(j=h\) and stop as soon as a cycle appears, at \(j=k\).
+Parallel edges count as a cycle. Put \(K=h+2m^h-1\).
+There are at most \(2m^h\) vertices, so \(k\le K\);
+the \(q=K+h\) tiles suffice. Give the edges on a simple cycle
+alternating signs and other edges coefficient zero.
+The cycle includes the last edge. At each right vertex the
+two inputs on the cycle agree modulo the binary modulus of
+the common future. At each left vertex they agree modulo
+the numerator of the common past. This proves the required
+divisibility with \(Z=1\).
+
+Here is the additional count needed to use the cycle with
+arbitrary slopes. Let \(d_*\) be the maximum tile proportion.
+For \(0<t\le d_*\) call all types of proportion at least \(t\)
+marked. Write \(a(t)\) for their number of occurrences before
+\(k\) and \(s(t)\) for the largest count in a supported left list.
+For \(h=1\), either \(s(t)=0\) or \(a(t)\ge2\), by the two
+edges at that left vertex. Thus
+\[
+           .585a(t)+\rho(1-s(t))\ge 1.17 .
+\]
+For \(h=2,m=3\) put \(b=K-k=19-k\).
+The preceding \(k-2\) edges form a forest, incident to at least
+\(k-1\) vertices. At most \(b\) of the eighteen possible
+vertices are missing. If \(s(t)=2\), at least \(3-b\) distinct
+left lists ending in a marked type occur, and one such list
+occurs twice on the cycle. In particular \(a(t)\ge4-b\),
+counting the far tile of each left list at its distinct position.
+If \(s(t)=1\), we have \(a(t)\ge2\), by taking the same marked
+slot at both incident edges. Thus in all three cases
+\[
+           .585a(t)+\rho(2-s(t))\ge 2.34-.585 b .
+\]
+Integrate in \(t\), using \(A_k=\int a(t)\,dt\),
+\(L\le\int s(t)\,dt\) and \(R\le h d_*\).
+Since \(0\le d_*\le1\) and \(.585<.925\), in both cases
+the main expression of \eqref{eq:word-cancellation} is at least
+\[
+             (6+4\rho)h-.925K+1.17h.
+\]
+Substitution of the bounds for \(Z\) in
+\eqref{eq:word-cancellation} gives the table.
+The integer comparisons are reproduced in
+\texttt{check\_both.py}.
+\end{proof}
+
+In particular on any fixed infinite positive path, for all
+sufficiently large \(D\) the first fifteen consecutive
+length-\(D\) pieces contain at least eight distinct words.
+The proof also gives a test on later segments by using the
+input height there. It gives no contradiction when the
+number of types grows without restriction.

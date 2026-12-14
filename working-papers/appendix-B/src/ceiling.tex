@@ -1,0 +1,52 @@
+\subsection{An upper limit on the number of lengths}
+
+The freedom to choose large signed coefficients cannot by
+itself extend the zero-boundary construction arbitrarily far.
+We give a comparison with the last positive quotient in a row.
+Use \(\rho=\lgx3\), \(E_j=6j+b_j,\ J_j=4j+b_j\).
+
+\begin{proposition}\label{prop:ceiling}
+Suppose an integral vector supported in \([0,D]\) satisfies
+\(\sum_i z_i x_i=0\) and
+\(\sum_i z_i C_i(L+r)=u\in(0,1)\) for \(r=0,h\),
+where \(h\ge0\). Then
+\[
+ E_{L+h}+\lgx(1/u)
+       \le \rho J_L+\rho(D-b_D)+b_D
+       \le \rho J_L+\rho D .
+\]
+Consequently for \(D=o(L)\) one has
+\(\limsup h/L\le(5\rho-7)/6\).
+On a fixed infinite path with limiting B frequency \(p\),
+this upper bound can be replaced by
+\((4+p)\rho/(6+p)-1\).
+\end{proposition}
+\begin{proof}
+At length \(L\) the denominator of \(C_i(L)\) divides
+\(3^{J_{i+L}-J_i}\). Since \(b_{i+L}-b_L\le i\),
+we have \(J_{i+L}-J_i\le J_L+D-b_D\).
+On the other hand at length \(k=L+h\),
+\[
+ u=\sum_i z_i(x_i+C_i(k))
+    =\sum_i z_i\,2^{E_{i+k}-E_i}3^{J_i-J_{i+k}}x_{i+k}.
+\]
+Here \(E_{i+k}-E_i\ge E_k-b_D\).
+The numerator of \(u\) in lowest terms therefore has binary
+order at least \(E_k-b_D\). Comparing its size with the
+denominator bound proves the first assertion. Use
+\(E_{L+h}\ge E_L+6h\) and
+\(\rho J_L-E_L\le(5\rho-7)L\) for the second.
+If \(b_j=pj+o(j)\), substitute at \(L\) and \(L+h=O(L)\)
+to obtain the last assertion.
+\end{proof}
+
+For any fixed \(\xi\ge1\) put
+\(R_L=\max\{j:E_j\le\rho J_L+\lgx\xi\}\).
+This is the last column with
+\(\lfloor\xi 3^{J_L}2^{-E_j}\rfloor>0\).
+Since each binary increment is at least six, the proposition
+gives \(L+h\le R_L+1+\rho D/6\). In the carry coordinates of
+the companion manuscript on prescribed patterns, apply this
+to the path restarted after the first two letters. The linear
+gap allowed here is consistent with all sublinear ranges of
+Theorem~\ref{thm:forcetwin}.

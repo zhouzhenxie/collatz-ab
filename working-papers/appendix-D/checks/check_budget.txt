@@ -1,0 +1,3 @@
+Rank lists, active-independent lists, cuts 1001 446 16824
+Piecewise linear profiles and intervals 2048 12288
+Cumulative truncations 376692

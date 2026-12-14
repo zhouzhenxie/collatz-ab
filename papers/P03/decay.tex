@@ -1,0 +1,157 @@
+\section{A larger exponential base at every scale}
+\label{sec:largerbase}
+Keep the notation of Sections~\ref{sec:cone} and~\ref{sec:tails}.
+We now compare the first and last of any collection of marked
+positions counted at one root and one level. The estimate below
+uses no bound on the height of the input.
+
+Put \(\rho=\log_2 3\), \(K=5\rho/7\), \(B=1+1/K\).
+\begin{theorem}\label{thm:largerbase}
+For each \(1<b<B\), uniformly in the trajectory, the root, and the
+level \(T\) through which the trajectory is defined, any \(m\) covering marks \(j_1<\cdots<j_m\) at that
+root satisfy
+\[
+          T-j_1\gg_b b^m(T-j_m).
+\]
+\end{theorem}
+
+This improves the earlier base \(\sqrt B\) up to an arbitrary
+loss from \(B\). The initial height and all preceding lengths are
+unrestricted. In particular Theorem~\ref{thm:tails} and Corollary~\ref{cor:tails-mass}
+remain valid with \emph{any} fixed \(1<b<B\), with constants depending
+on \(b\). The nearest-mark estimates there use an additional
+constant \(C_b\) in place of \(b^2\). For levels past the
+right edge one retains the original \(O(N)\) estimate from
+three-mark elimination. The same improvement applies
+to the exponential moment in Theorem~\ref{thm:cone}.
+Indeed in its proof take an intermediate base \(b<b'<B\)
+and bound \(b^m\) by a constant times the largest distance to
+the power \(\ln b/\ln b'<1\). This is a bound over
+all depth scales, including those below any fixed proportional
+threshold. It does not imply a bounded first moment.
+
+\subsection{Eliminating the root}
+
+Take first a fixed number \(m\ge3\) of covering marks. Set
+\(j_{m+1}=T,\ u_i=J_T-J_{j_i}\) and \(L=u_1\). We show
+\[
+        \liminf_{L\to\infty}u_1/u_m\ \ge K^{-1}B^{m-3}.
+\]
+Pass to a subsequence on which the ratio has a finite limit,
+so all \(u_i\gg L\). Pass further so that all the costs below,
+including the last-A positions in ternary steps, have limits
+after division by \(L\).
+Write \(f_i=J_{j_i}-J_{j_1}\),
+\(a_i=E_{j_{i+1}}-E_{j_i}\), and \(e_i=E_T-E_{j_i}\).
+Put \(P_i=3^{f_{i+1}-f_i}\), \(W_i=[j_i,j_{i+1})\),
+\[
+ R_i=127\,3^{-f_i}H_{W_i}/P_i,\qquad
+ Q_i=2^{a_i}-1\ (i<m),\qquad Q_m=-1.
+\]
+Since \(h_{p,j_i}\ge 7(T-j_i)\ge e_i\), substitution into the
+affine recursions yields
+\[
+ R_i\equiv Q_i U\bmod 2^{e_i},\qquad
+ U=C3^{J_{j_1}-J_p}.
+\]
+For the last interval the terminal state is integral and its
+term vanishes at this precision. The unknown \(U\) can have
+arbitrarily large height and will be eliminated. Each \(R_i\)
+is a binary unit. Its ternary order is \(-g_i\), where
+\(g_i=J_{s_i+1}-J_{j_1}\) and \(s_i\) is the last A of \(W_i\).
+Also \(127/81\le R_i3^{f_i}\le127/17\).
+
+\subsection{At most one negligible initial portion}
+
+There is at most one \(i\) with \(g_i-f_i=o(L)\).
+Indeed for such an index \(R_i3^{f_i}\) has logarithmic height
+\(o(L)\), by the denominator and real bounds. If \(a_i\gg L\),
+replace \(Q_i\) by \(-1\) at a precision still \(\gg L\).
+Otherwise \(a_i=o(L)\) and retain \(Q_i\). Denote the resulting
+odd integer by \(q_i\), of logarithmic height \(o(L)\).
+Two such indices \(i<k\) would give
+\(R_i/q_i-R_k/q_k\) of binary order \(\gg L\). Its terms are
+powers of three times factors of logarithmic height \(o(L)\).
+Multiplying by \(q_i q_k\) permits the two-term consequence of
+the Subspace Theorem in Section~\ref{sec:mass}. The difference
+cannot be zero since
+\[
+ \left|\frac{R_iq_k}{R_kq_i}\right|
+ \ge(17/81)\,3^{f_k-f_i}2^{-a_i}
+ \ge (17/81)(81/64)^{j_k-j_i}>1 .
+\]
+Here \(j_k-j_i\ge25\) by the fixed-root spacing test.
+Discard this one exceptional index if present. In the retained
+list the \(g_i\) are strictly separated on scale \(L\), since
+\(g_i\le f_{i+1}\).
+
+\subsection{Simultaneous approximation by the same binary unit}
+
+Fix any retained index \(r\), and take the retained indices \(i\ge r\).
+One has
+\[
+ \sum_{\substack{i>r\\i\ \mathrm{retained}}}e_i
+       \le \rho\sum_{\substack{i\ge r\\i\ \mathrm{retained}}}(g_i-f_i)+o(L)
+       \le \rho u_r+o(L).
+\]
+Here is a direct monomial proof. Pass to a diagonal subsequence
+so that any two integer linear combinations of the \(a_i\)
+differ by a constant or by a quantity tending to \(+\infty\)
+or \(-\infty\). Consider monomials in the \(2^{a_i}\) of total
+degree at most \(t\). In each class of exponents differing by
+a constant choose one representative, retaining all choices for
+smaller degrees. Write \(\mathcal M_t\) for this nested list and
+\(n_t\) for its size. Its growth is at most polynomial, hence
+\(\limsup n_{t-1}/n_t=1\).
+
+For each fixed \(t\) the monomials in the list are independent
+over fixed rational coefficients even on further subsequences,
+by dominance of the largest exponent. Any fixed nonzero rational
+combination has ternary order \(o(L)\), by the small-sum argument
+from Section~\ref{sec:mass} with places two and three interchanged.
+Indeed each term has ternary order \(O(1)\) and bounded product
+over the three places after clearing a fixed denominator.
+Consequently all the \(R_i M\), \(M\in\mathcal M_t\), are
+independent over fixed rational coefficients even on further
+subsequences, by the ternary separation of the \(g_i\).
+
+Use these coordinates at infinity and three. At two retain the
+whole \(r\) block. In each other block \(i>r\) replace \(M R_i\)
+for \(M\in\mathcal M_{t-1}\) by
+\[
+              M(Q_rR_i-Q_iR_r).
+\]
+These are fixed rational forms in the chosen coordinates,
+since each degree-\(t\) monomial differs from its representative
+by a fixed rational multiple. Modulo the retained \(r\) block
+the replacements give an invertible triangular system. Indeed
+if \(a_r\) tends to infinity then \(M2^{a_r}\) belongs to a
+strictly higher exponent class than \(M\), so the diagonal
+coefficient is \(-1\). If \(a_r\) is constant or \(r=m\) then
+\(Q_r\) is a fixed nonzero integer.
+
+At two each replacement gains at least \(e_i\) over the
+original coordinate, since \(R_i\) is a binary unit and
+\(e_r\ge e_i\). The original three-place logarithmic product
+is \(n_t\sum_i[\rho(g_i-f_i)+O(1)]\), since the monomials
+are units. By the Subspace Theorem the new product cannot be
+exponentially small on scale \(L\). Divide by \(n_t L\), pass
+to limits first in \(L\) for fixed \(t\), then along \(t\) with
+\(n_{t-1}/n_t\to1\). This proves the estimate.
+
+\subsection{From fixed tuples to arbitrarily many marks}
+
+For every retained \(r\), \(e_i\ge(7/5)u_i\) gives
+\(\sum_{i>r}u_i\le K u_r+o(L)\) over retained indices.
+In the limit each suffix sum grows by a factor at least \(B\)
+when the preceding retained term is added. There are at least
+\(m-1\) terms. Applying the first inequality at the first retained
+term proves \(u_1/u_m\ge K^{-1}B^{m-3}\) in the limit.
+
+Choose a fixed block size \(m_0\) with \(K^{-1}B^{m_0-3}>b^{m_0-1}\).
+Every consecutive block of this size has first-to-last \(u\)
+ratio at least \(b^{m_0-1}\) once the first \(u\) exceeds a
+constant depending on \(b\). Chain successive blocks overlapping
+in one endpoint. Only boundedly many final positions can be left
+over, since the \(u_i\) are decreasing positive integers.
+Finally \(4(T-j_i)\le u_i\le5(T-j_i)\), proving the claim. \hfill\(\square\)

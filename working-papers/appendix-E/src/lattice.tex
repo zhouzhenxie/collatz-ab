@@ -1,0 +1,90 @@
+\section{Powers on a two-dimensional lattice}
+\label{sec:lattice}
+For a real \(z\) let \(\|z\|\) denote distance to the nearest
+integer. Truncation to a finite box allows either exponent to
+be negative.
+
+\begin{theorem}\label{thm:box}
+Let \(A,B\ge2\) be coprime integers, \(0<\sigma\le1/2\),
+and \(\|\eta\|\ge\sigma\). For any integer \(N\ge1\),
+\[
+ \#\{(u,v)\in[-N,N]^2\cap\mathbb Z^2:
+       \|\eta A^u B^v\|\ge\sigma/(2AB)\}
+                       \gg_{A,B,\sigma} N^\gamma .
+\]
+\end{theorem}
+\begin{proof}
+Use \(x_1=u\log_2 A,\ x_2=v\log_2 B\).
+Set \(\epsilon=\sigma/(2AB)\) and consider the lattice points
+where the distance is strictly less than \(\epsilon\).
+Each such point has a rational label \(r\) given by its nearest
+integer divided by \(A^u B^v\). A label is possible precisely
+when \(r A^u B^v\) is integral and
+\[
+                |\eta-r|2^{x_1+x_2}<\epsilon .
+\]
+For a nonzero label the integrality condition is just
+\(u\ge u_r,\ v\ge v_r\) for two integers. This follows
+prime by prime since the prime supports are disjoint, and a
+denominator prime outside them is impossible. For \(r=0\)
+use \(u_r=v_r=-N\).
+
+For every occurring \(r\) take the closed triangle
+\[
+ x_1\ge u_r\log_2 A,\qquad x_2\ge v_r\log_2 B,\qquad
+ x_1+x_2\le\log_2(\sqrt{2}\epsilon AB/|\eta-r|).
+\]
+When \(\eta=r\), replace the last threshold by
+\((N+2)\log_2(AB)\). The triangles are disjoint. At any
+intersection, rounding both coordinates down to the exponent
+lattice preserves the lower bounds and makes both labels give
+integers within \(\sqrt{2}\epsilon AB<1/2\) of the same value, which is
+impossible. Also the origin is in none of the triangles since
+\(\sqrt{2}\epsilon AB<\sigma\).
+
+Write \(a=\log_2 A,\ b=\log_2 B\) and take \(t=1/2\).
+For each near-integer point, the entire cell
+\[
+ (x_1,x_2)+[t/3,t/3+a]\times[t/3,t/3+b]
+\]
+is covered by its triangle eroded by \(t\). Indeed the
+extra allowance in the sum of the two coordinates is
+\(a+b+t\), of which \(t/3\) is used by erosion.
+These translated lattice cells tile the plane up to boundaries.
+For large \(N\), only cells of the given box are needed
+to cover \(B_{2R}\) for \(R=N\min(a,b)/4\).
+Theorem~\ref{thm:erosion} now gives the claim after dividing
+by the cell area \(ab\). For bounded \(N\) use the origin.
+\end{proof}
+
+\subsection{Occurrences in digit expansions}
+\begin{corollary}\label{cor:changes}
+Let \(A\ge3\) be an odd integer and \(\xi>0\).
+For every fixed \(0<\tau<1\), among the integers
+\[
+              \lfloor \xi A^i\rfloor,\qquad M\le i<2M ,
+\]
+the first \(\lfloor\tau M\rfloor\) binary digits counted
+from the most significant end contain in total
+\(\gg_{A,\tau}M^\gamma\) changes of digit, for all sufficiently
+large \(M\) depending also on \(\xi\).
+\end{corollary}
+\begin{proof}
+Let \(r=\lfloor 3M/2\rfloor,\ s=\lfloor\lgx(\xi A^r)\rfloor+2\).
+Then \(\eta=\xi A^r2^{-s}\) belongs to \([1/4,1/2)\).
+Apply Theorem~\ref{thm:box} with \(B=2,\ \sigma=1/4\),
+\(N=\lfloor\tau M/(4+4\lgx A)\rfloor\).
+Each counted pair gives \(i=r+u,\ j=s-v\) with
+\(\|\xi A^i/2^j\|\ge1/(16A)\). Put
+\(k=\lceil\lgx(16A)\rceil+1\).
+For large \(M\), \(j>k\). The first \(k\) fractional bits
+must contain a change, since all zeros or all ones would put
+the distance below \(1/(16A)\). These are the integer bits of
+indices \(j-1,\ldots,j-k\), using index zero for units and
+allowing leading zeros. They lie above
+\(\lfloor\lgx(\xi A^i)\rfloor-\lfloor\tau M\rfloor\)
+by the choice of \(N\). A change involving a leading padding
+zero accounts for only \(O_A(1)\) pairs per \(i\), and every
+other change is counted at most \(k\) times. Since \(\gamma>1\),
+the assertion follows.
+\end{proof}

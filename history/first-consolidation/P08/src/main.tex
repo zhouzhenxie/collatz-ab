@@ -1,0 +1,129 @@
+\input{style}
+\title{Linear combinations of translations on Collatz block paths:\\[3pt]
+\large Sparse constraints and the cost of constancy}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study integer combinations of normalized affine translations
+along paths formed by two increasing Collatz blocks. The coefficients
+must cancel the starting states. For \(q\) prescribed sufficiently
+large lengths, one vector with at most \(q+3\) nonzero entries
+annihilates the translation increments at all those lengths and gives
+strictly positive translation sums below one. Separate windows
+may have different values. Across a consecutive
+window of \(h\) increments we obtain one positive constant with the
+largest starting index and the coefficient bit lengths both
+\(O(h+1+\log x_0)\), where \(x_0\) is the initial state.
+For windows of width proportional to the length, a lower bound
+linear in \(h\) holds at a large proportion of starts, even for real
+coefficients without a sign or boundary constraint. We state the
+required path lengths explicitly and give the corresponding
+conditional results for infinite paths. In the latter setting,
+we also bound the density of lengths at which a small collection
+of primes can account for most of a positive total.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{The problem and the two blocks}
+\label{sec:setup}
+A word in two affine maps specifies a slope and a translation.
+Moving the starting position of the word gives a family of
+translations at each length. We ask how few starting positions
+suffice to make a linear combination constant over several
+lengths, and how far along the path those positions must extend.
+
+\subsection{Paths and notation}
+\input{blocks}
+
+Write \(J_i=4i+b_i\), \(E_i=6i+b_i\), so \(S_i=3^{J_i}2^{-E_i}\).
+Put \(s=2/3\), \(\epsilon_i=b_{i+1}-b_i\) and
+\(A_i=195+16\epsilon_i\). The one-letter normalized translation
+at \(i\) is \(A_i/243\). We use base two for \(\lgx\),
+and normalize prime valuations by \(v_p(p)=1\). All indices and lengths
+are integers. A path through boundary \(T\) has at least \(T\)
+blocks. For finitely supported vectors \(z\) put
+\[
+ C_i(k)=c_{[i,i+k)},\qquad
+ X(z)=\sum_i z_i x_i,\qquad F(z)=\sum_i z_i S_i,\qquad
+ U_k(z)=\sum_i z_i C_i(k).
+\]
+Unless specified otherwise, vector norms are maximum norms.
+These sums only use indices where the indicated path is available.
+Here \(X\) is the boundary sum and \(F\) the slope sum.
+Our main constructions seek signed integer vectors with
+\(X(z)=0\) and \(0<U_k(z)<1\) at the required lengths.
+For such a vector, an increment constraint at \(k\) means
+\(U_{k+1}(z)=U_k(z)\).
+
+Two identities will be used throughout. Concatenating one letter gives
+\begin{equation}\label{eq:incr}
+ C_i(k+1)-C_i(k)=\lambda^{-k}s^{b_{i+k}-b_i}A_{i+k}/243 .
+\end{equation}
+Writing \(x_{j+i}\) by splitting the prefix first at \(i\)
+and then at \(j\) gives
+\(x_i+C_i(j)=m_jS_i(x_j+C_j(i))\). Thus, for
+\(H_j(z)=\sum_i z_i S_i C_j(i)\),
+\begin{equation}\label{eq:interpolate-total}
+ Z_j(z):=X(z)+U_j(z)=m_j\big(F(z)x_j+H_j(z)\big).
+\end{equation}
+
+\subsection{Results and proof strategy}
+Theorem~\ref{thm:sparse-same} uses widely spaced columns to
+enforce \(q\) prescribed increments. The value may vary between
+separate runs of lengths. For a window of \(h\) consecutive
+increments, Theorem~\ref{thm:allengths} instead uses local
+cancellation and a correction of the boundary sum.
+Proposition~\ref{prop:fixed-three} addresses reuse of a fixed
+vector across windows. Section~\ref{sec:interpolate} permits
+different vectors at two lengths sharing a common value.
+
+For the converse, Sections~\ref{sec:copycost}
+and~\ref{sec:kernelcost} use the Subspace Theorem to bound the total
+length of intervals with a constant sum formed from a short prefix
+of starting positions. Theorem~\ref{thm:lower-support} compares
+the resulting lower bound for the largest index with our construction.
+The largest index and the number of nonzero entries measure different
+features of the vector. The appendix studies the prime factors of
+positive totals after discarding a fixed or growing set of primes.
+
+\input{sparse}
+\input{local}
+\input{allengths}
+\input{fixed}
+\input{fullcount}
+\input{interpolate}
+\input{copycost}
+\input{kernelcost}
+\input{lower}
+
+\section*{Scope and verification}
+The sparse construction allows the vector to depend on all the
+prescribed lengths. The fixed-vector result gives positive upper
+density for a fixed window width and allows the value to change.
+The lower bound for the largest index concerns a positive fraction
+of lengths with windows of proportional width. None of these
+statements excludes a positive start supporting infinitely many
+legal blocks.
+
+The accompanying finite checks test the sparse construction on
+scaled examples, the identities used for boundary correction and
+interpolation, the reduction of constant sums to endpoint formulas,
+and the counting step for varying window widths. They do not certify
+the asymptotic estimates or the existence of an infinite path.
+
+\appendix
+\input{primecost}
+\input{prefixmass}
+\input{allsizes}
+\input{growingset}
+\input{repeat}
+\input{ai-use}
+\begin{thebibliography}{9}
+\input{efref}
+\input{copyref}
+\end{thebibliography}
+\end{document}

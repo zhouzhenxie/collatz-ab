@@ -1,0 +1,86 @@
+\subsection{All sublinear numbers of lengths}
+\label{sec:forcetwin}
+
+The cofactor estimate can be avoided by imposing conditions
+at two different lengths at once. We need only the lower
+bound for prefix recurrence order proved in
+Theorem~\ref{thm:forcepoly}.
+
+\begin{theorem}\label{thm:forcetwin}
+Fix an infinite positive path. Given any sequence of integers
+\(h\ge0\) with \(h=o(N)\), set \(d=\lceil\sqrt{N(h+1)}\rceil\).
+The zero-boundary and positive-pair conclusions of
+Theorem~\ref{thm:forcezero} hold at every integer
+\(L\in[N,2N)\) except \(O(d)\) of them.
+In both conclusions the common support size and coefficient
+bit lengths are \(O(d)\).
+\end{theorem}
+
+\begin{proof}
+Call \(\ell\) exceptional if every integer \(g\) on \([0,d)\)
+of norm at most \(2^{d/2}\) satisfying
+\[
+  \sum_{i<d}g_i s^{-b_{\ell+i}}a_{\ell+i+r}=0
+                 \quad(0\le r\le h)
+\]
+also satisfies \(\sum_{i<d}g_i s^{-b_{\ell+i}}a_i=0\).
+Here \(a_i=s^{b_i}A_i\) as before. At a nonexceptional length
+we already have exactly the bounded vector needed to start
+the edge construction of Theorem~\ref{thm:forcezero}.
+Since \(h=o(d)\) and \(d=o(N)\), the subsequent estimates there
+apply unchanged, including the \(2^{3d}\) bound for the edge
+sum. Thus it suffices to count the exceptions.
+
+Suppose \(L\) and \(L'=L+p\) are both exceptional, with
+\(2h<p\le d/500\).
+The matrix \((a_{j+k})_{0\le k\le 2p,\ 0\le j<d-2p}\)
+has full row rank. Indeed a row relation would give the prefix
+recurrence ruled out in the preceding proof, with order \(2p\).
+If the last coefficients are zero, the same proof uses the
+recurrence only up to the available index \(d-2p-1\):
+the scalar sequence there can be extended through
+\(d-2p-D_0\), which suffices since
+\(D_0=2\max(32,2p)\) and \(d-2p-D_0\ge247\max(32,2p)\)
+for large \(d\). Choose a set \(J\) of \(2p+1\) independent
+columns.
+
+On these columns we can find a nonzero integer vector \(f\),
+\(\|f\|_\infty<2^{\lfloor d/3\rfloor}\), satisfying
+\[
+        \sum_{j\in J} f_j s^{-b_{L'+j}} a_{L'+j+r}=0
+                        \quad(0\le r\le p+h).
+\]
+Indeed clearing row \(r\) by \(3^r\) gives nonnegative
+integer entries at most \(211\cdot3^{p+h}\).
+Writing \(U=2^{\lfloor d/3\rfloor}\), inputs with digits in
+\([0,U)\) have at most
+\[
+      \big(212(2p+1)U 3^{p+h}\big)^{p+h+1}<U^{2p+1}
+\]
+images. For the inequality,
+\(p-h>p/2\), \(p+h+1\le2p\) and
+\(\lgx(212(2p+1)3^{p+h})<d/50\) for large \(d\).
+Take a nonzero difference.
+
+For each \(0\le t\le p\), take in turn \(\ell=L',L\).
+Put \(i=j+L'-\ell+t\) and set
+\[
+         g_i=3^p s^{b_{L'+j+t}-b_{L'+j}} f_j\quad(j\in J),
+\]
+with all other entries zero. The support is in \([0,d)\),
+and \(g\) is integral of norm at most
+\(3^p U\le 2^{d/2}\). Since \(\ell+i=L'+j+t\),
+the required terminal conditions for \(g\) are precisely
+those at rows \(t,\ldots,t+h\) for \(f\), multiplied by \(3^p\).
+Exceptionality forces
+\[
+            \sum_{j\in J} f_j s^{-b_{L'+j}}a_{j+L'-\ell+t}=0 .
+\]
+The two choices of \(\ell\) give all prefix rows
+\(0,\ldots,2p\). This contradicts the independence of the
+selected columns, as the column scalings are nonzero.
+
+Consequently each interval of length \(\lfloor d/500\rfloor\)
+contains at most \(2h+1\) exceptions. There are
+\(O(N(h+1)/d)=O(d)\) exceptions in all.
+\end{proof}

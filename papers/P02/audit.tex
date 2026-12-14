@@ -1,0 +1,56 @@
+\clearpage
+\section{What the records establish}\label{sec:audit}
+
+The archive \texttt{collatz-switching-phase18-certificates.zip}
+contains the original search code and logs. The two primary archives
+inside it are \texttt{collatz-stopping-certificate.zip} for the first
+two caps and \texttt{collatz-stopping-110.zip} for the last two.
+Both contain \texttt{stops.cpp} and the fixed-width arithmetic helper
+\texttt{uint512.hpp}. The directory \texttt{second} contains the
+other implementation, its parameter drivers and outputs. Each
+group file records two word lengths and two bit masks for each
+passing pair. Bit zero comes first, with a set bit encoding B.
+The copies of the primary logs there are comparison inputs.
+The outer archive also contains separate experiments on carries
+which are unused here.
+
+\paragraph{Short replay.}
+The accompanying \texttt{checks/replay.py} uses Python integers.
+With the certificate archive it checks its digest, counts first
+crossings by length and cost, checks the weighted partition and
+precision bounds, and compares group sizes and reported counters.
+It reconstructs words from the second program's masks and starts
+from their affine maps. It then tests the underlying odd and even
+steps for every start, compares the primary logs and the second
+program's sorted records, compares the minima in the logs with those printed here and
+checks all six pairwise intersections. There are 660 records per
+implementation across the four caps. The first two regions share
+three hits and the last two share two. The other intersections
+are empty, leaving 655 distinct starts.
+
+The replay establishes the validity of the listed witnesses.
+The intermediate counters are recorded totals. The replay cannot
+determine whether some qualifying pair was omitted, and it does
+not establish the upper bounds or global minimality on its own.
+
+\paragraph{Reproducing the exhaustive part.}
+For full reproduction, extract fresh copies and follow the
+complete search commands in the three respective README files.
+The primary runs use the two command lines for the smaller caps
+and \texttt{run.py} for the larger ones. The second program uses
+\texttt{search.cpp} with drivers \texttt{recheck.py} and
+\texttt{extend.py}. Compare sorted outputs and group counts,
+since equal keys may be visited in different orders. Keep
+assertions enabled. The historical source archive
+\texttt{collatz-switching-phase18-source.zip} preserves the earlier
+exposition and small checks. The search logs and full drivers
+are in the certificate archive.
+
+\paragraph{Scope of the agreement.}
+Both programs use the stopping rules of Section 2 with different
+thresholds, so the stopped prefixes can differ. They also
+share the congruence and the use of ordered ranges of sums.
+Agreement tests differences in implementation and precision.
+It cannot rule out an error in a shared principle. The results
+make no assertion about unbounded starts, later returns to these
+patterns or convergence of the general Collatz iteration.

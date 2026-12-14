@@ -1,0 +1,129 @@
+\section{Shifted odd states and peaks with short histories}
+\label{sec:ordinary-rank}
+
+Return to the unrestricted odd map. To apply the preceding
+moment and logarithm estimates, index a segment by
+\[
+ y_0=X,\qquad 2^{e_i}y_{i+1}=3y_i+1,\qquad
+ E_j=\sum_{0\le i<j}e_i,\qquad H=\ln X.
+\]
+No individual exponent bound is imposed. Fix \(\mathcal S\supseteq\{2,3\}\). For \(m\ge1\) and a fixed finite nonempty set
+\(F\subset 3\mathbb Z\), put
+\[
+ B=\max_{0\le j\le m}(E_j\ln2-j\ln3).
+\]
+For \(F=\{0\}\) omit \(j=m\) from this maximum, so the last
+division exponent does not enter the condition.
+
+\begin{theorem}\label{thm:odd-rank}
+Suppose \(H\) is sufficiently large and all \(y_j+s\) for
+\(0\le j\le m,\ s\in F\) are positive. Relative to any one
+reference, let \(r\) be the multiplicative rank of the ratios
+of the \((y_j+s)^*\). Writing \(b=|F|\), we have
+\[
+ b(m+1)-1-r\ll_{F,\mathcal S}
+                \frac{m(m+B)^2\ln H}{H^2}.
+\]
+In particular all the nonreference ratios are independent when
+\(m(m+B)^2\ln H\le c_{F,\mathcal S}H^2\) for a sufficiently
+small positive constant. Positivity is automatic in this range
+for large \(H\).
+\end{theorem}
+
+\begin{proof}
+Replace the slopes and nodes of Section~\ref{sec:shift-products}
+by
+\[
+ S_j=3^j2^{-E_j},\qquad
+ z_{j,s}=\sum_{i<j}\frac{2^{E_i}}{3^{i+1}}
+                  +\frac{2^{E_j}s}{3^j},
+ \qquad y_j+s=S_j(X+z_{j,s}).
+\]
+All nodes are bounded in magnitude by
+\(A=(m+1+\max_{s\in F}|s|)\exp B\). When \(B\le H/2\) and
+\(m\le H\) this gives positivity for large \(H\).
+For \(i<j\), \(v_3(z_{j,t}-z_{i,s})=-j\), since multiplication by
+\(3^j\) leaves \(2^{E_{j-1}}\) modulo three. Within layer \(j\)
+the valuation is \(-j+v_3(t-s)\) for different shifts. In
+particular all nodes are distinct.
+
+Here are details of the two changes in the moment argument.
+Write \(C=\lceil\log_3(1+\operatorname{diam} F)\rceil\), and set
+\[
+ k=\left\lfloor\frac{1}{100b}\min\{H^{2/5},H/(m+B)\}\right\rfloor,
+ \quad L=\lfloor k^2/4\rfloor,\quad M=2\cdot3^L,\quad D=b(k+1).
+\]
+If \(k<4Cb+4\), then \(m+B\gg_F H\) for large \(H\) and the claim is
+trivial. Otherwise, the interpolation proof of
+Lemma~\ref{lem:shift-moments} gives the valuation gain
+\[
+              k(k+1)/2-Cb(k+1)>\log_3 M,
+\]
+because successive occupied layers differ by at least one.
+Thus for every nonzero integer coefficient array of sum zero
+and magnitude at most \(M\), the first nonzero moment has order
+\(l\le D\) and magnitude at least \(3^{-lm}\).
+
+Next, the relative error in the logarithm expansion is
+\(O_F(mMD A^{D+1}3^{Dm}/X)=o(1)\). Indeed,
+\(\ln A\le B+m+O_F(1)\),
+\((D+1)(B+m)+Dm\ln3<0.06 H\), and
+\(\ln M+O_F(D+\ln H)=o(H)\).
+Thus the logarithm after removing the slope product is nonzero
+and has magnitude \(O_F(mMA/X)<\exp(-H/2)\).
+The height bound \(O_F(mMH)\) for that rational product still
+holds since \(y_i\le2^iX\) and
+\(2^{E_m}\le4^mX\) by multiplying the odd-step equations.
+The proof of \eqref{eq:shift-height} therefore applies unchanged.
+
+Use the valuation projection of Theorem~\ref{thm:shift-products}
+with digits \(0\le a<3^L\). It gives
+\[
+ (b(m+1)-1)L\ln3\le r(L\ln3+O_F(\ln H)).
+\]
+The defect is \(O_{F,\mathcal S}(m\ln H/k^2)\).
+If \(m+B\le H^{3/5}\) this tends to zero and the integer defect
+vanishes. Otherwise \(1/k^2\ll_F(m+B)^2/H^2\), as required.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-height}
+If the deleted states of a finite odd trajectory all lie in
+a single coset of a multiplicative subgroup of rank \(d\)
+in \(\mathbb Q_{>0}^{\times}\), their original maximum \(Y\)
+satisfies, for each integer \(1\le q\le d+2\),
+\[
+ Y\le\max\left\{2^{d+q-1} y_0,\
+       \exp\left(C_{\mathcal S}(d+1)^{3/2}
+                          \sqrt{\frac{\ln(2+d)}{q}}\right)\right\}.
+\]
+In particular \(q=1\) retains the source factor \(2^d\), while
+\(q=d+2\) gives
+\[
+ Y\le\max\left\{2^{2d+1}y_0,\
+          \exp\left(C_{\mathcal S}(d+1)\sqrt{\ln(2+d)}\right)\right\}.
+\]
+For cycles the latter exponential bound alone holds.
+\end{corollary}
+\begin{proof}
+Set \(m=d+q\). If a maximum occurs among indices \(0,\ldots,m-1\),
+the first bound follows from \(y_{i+1}\le2y_i\). Otherwise take
+the \(m\) steps ending at a maximum, starting at \(X\).
+On a cycle one may always take this many steps backwards,
+allowing repeated states. Since \(X\le Y\),
+\[
+  2^{E_m}=\frac{X}{Y}\prod_{i<m}(3+1/y_i)\le4^m
+\]
+in local indices. Thus \(B\le2m\ln2\). With \(F=\{0\}\) the
+ratios lie in a group of rank \(d\), so their rank deficiency
+is at least \(q\). For large \(H\),
+Theorem~\ref{thm:odd-rank} gives \(qH^2\ll_{\mathcal S}m^3\ln H\).
+First using \(\ln H\le H\) yields \(H\ll_{\mathcal S}m^3\).
+Substitution gives \(H\ll_{\mathcal S}m^{3/2}\sqrt{\ln(1+m)/q}\).
+Since \(m\le2(d+1)\), the inequality \(Y\le 2^mX\) proves the
+claim, including bounded \(H\) after enlarging the constant.
+\end{proof}
+
+The parameter \(q\) trades the factor multiplying \(y_0\) against
+the height of a later peak. For a cycle, or when enough history is
+available, Theorem~\ref{thm:variable} supplies the leading
+asymptotic coefficient for \(r=d+|\mathcal S|\).

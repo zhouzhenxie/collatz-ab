@@ -1,0 +1,141 @@
+\input{style}
+\title{Repeated digit factors and dictionary costs\\in several bases}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+In each of several bases mark the positions of a positive integer
+covered by a second or later occurrence of a digit factor of length
+at least a fixed proportion of the expansion. Over any fixed
+number of pairwise coprime bases, the sum of the marked proportions
+is at most \(1+o(1)\), even allowing complementation. In particular
+in at least one of bases two and three, at least \(3/4-o(1)\) of
+all digit intervals can be retained with same-length strings
+pairwise separated by more than any fixed Hamming radius.
+For \(r\) pairwise coprime bases the guaranteed fraction
+\(1-1/r^2-o(1)\) is best possible.
+The limiting vectors of minimum deletion proportions are exactly
+the nonnegative vectors whose square roots sum to at most one.
+We prove a more general lower bound on the aggregate cost of
+integer dictionaries in sparse signed representations. For two
+bases we also consider different integers with close real values.
+The proofs use the Subspace Theorem and give no effective threshold.
+\end{abstract}
+\section{The question}
+Write an integer in several bases. A long string of zeros
+allows almost all of its positions to be copied from an earlier
+position. How large can the total copied proportion be when
+copies can have arbitrary periods and may overlap?
+For a positive integer \(z\) and a base \(b_i\), let \(L_i(z)\)
+be the minimum fraction of all nonempty digit intervals that must
+be deleted so that the remaining strings of each given length
+have pairwise Hamming distance greater than a fixed \(s_i\).
+The denominator counts intervals of all lengths together.
+We allow the additional comparison with digitwise complements.
+
+\paragraph{The limit region.}
+For any fixed pairwise coprime bases \(b_1,\ldots,b_r\), the possible
+limits \(x_i=\lim L_i(z)\) along a common sequence \(z\to\infty\)
+are exactly the nonnegative tuples with
+\(\sum_i\sqrt{x_i}\le1\)
+(Theorem~\ref{thm:attainable-loss}). For instance, for bases two
+and three one can retain at least three quarters of the intervals
+up to a vanishing error in one of the bases. This choice of base
+can depend on \(z\). The sequence \(2^{\lfloor T\rfloor}
+3^{\lfloor T/\lgx 3\rfloor}\) gives limiting losses of one
+quarter in both bases.
+
+\paragraph{Comparison and method.}
+
+Estimates of Stewart \cite{Stewart} concern numbers of
+nonzero digits in two expansions. For powers of three and related
+integers, Bugeaud \cite[Theorem~1.2]{Bugeaud} studies the interaction
+of divisibility and low digit complexity. Stephan \cite[Section~1.3]{Stephan}
+records the implication of this method for repeated factors
+of proportional length in powers of three. Our question involves
+simultaneous coverage in several bases and permits unrelated
+integer dictionary entries. We include the powers example only
+as a comparison.
+
+Section~\ref{sec:height} establishes the height estimate used
+throughout. For the two-base argument see
+Theorem~\ref{thm:jointcost} and Corollary~\ref{cor:joint-digits-cost}.
+Section~\ref{sec:dict-extension} treats several bases, including
+shared prime factors and quotients of sparse sums. The final
+construction realizes each limit tuple by prescribing the
+lengths of trailing zero strings. The classification of the
+limit region uses coprimality even though some preliminary
+bounds permit shared factors.
+\input{height}
+\input{jointcost}
+\input{dict_extension}
+
+\begin{corollary}\label{cor:many}
+For fixed integer bases \(b_1,\ldots,b_r>1\), define
+\(C_{b,\epsilon},B_b(s),d_b\) as in
+Section~\ref{sec:jointcost} for the expansion of the same
+integer \(z\) in base \(b\). For each fixed \(0<\epsilon<1\)
+and integer \(s\ge0\), both
+\[
+   \sum_{l=1}^r\frac{|C_{b_l,\epsilon}|}{d_{b_l}}
+       \quad\hbox{and}\quad
+   \sum_{l=1}^r\frac{\sqrt{2B_{b_l}(s)}}{d_{b_l}}
+\]
+are at most \(r+1-\sum_p\max_l q_{lp}+o(1)\).
+For pairwise coprime bases the bound is \(1+o(1)\).
+In that case one expansion retains a fraction at least
+\(1-1/r^2-o(1)\) of all its intervals with pairwise Hamming
+distance greater than \(s\) at equal lengths, also allowing
+digitwise complementation.
+\end{corollary}
+\begin{proof}
+Use the parsing in Corollary~\ref{cor:joint-digits-cost}
+with base \(b_l\). The cost in Theorem~\ref{thm:dict-extension}
+for this base is at most
+\((d_{b_l}-|C_{b_l,\epsilon}|+2\delta d_{b_l}/\epsilon)\lgx b_l\).
+The item one still costs zero. Sum, divide by \(H\) and
+let \(\delta\) decrease to zero to get the first assertion.
+The approximate-target argument after
+Corollary~\ref{cor:joint-digits-cost} applies separately to each
+of the finitely many strings, giving the second assertion.
+In the coprime case at least one summand is at most
+\(1/r+o(1)\). Discarding the counted intervals in that string
+removes at most a fraction \(1/r^2+o(1)\).
+\end{proof}
+\paragraph{Sharpness for coprime bases.}
+Let \(n_i=\lfloor T/\lgx b_i\rfloor\) and
+\(z=\prod_{i=1}^r b_i^{n_i}\) as \(T\to\infty\). The base-\(b_i\)
+expansion ends with exactly \(n_i\) zeros by coprimality,
+and \(n_i/d_{b_i}=1/r+o(1)\) since \(\lgx z=rT+O(1)\).
+At most one interval of each length inside this run can be retained,
+even with no complementation and \(s=0\). Thus at least
+\(n_i(n_i-1)/2\) intervals must be discarded in every base.
+In particular no base can retain more than a fraction
+\(1-1/r^2+o(1)\). The same count gives a matching lower
+bound for each \(B_{b_i}(s)\). Finally, if \(0<\epsilon<1/r\),
+the interval of \(n_i-1\) zeros ending at the last digit is
+a target of the required length, by shifting one place.
+Thus the sum of the covered proportions tends to one.
+
+\input{weights}
+\input{ai-use}
+\begin{thebibliography}{9}
+\bibitem{Bugeaud}
+Y. Bugeaud, \emph{On the binary representation of powers of 3}.
+\url{https://arxiv.org/abs/2608.23017}.
+\bibitem{EF}
+J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the Quantitative Subspace Theorem},
+Ann. of Math. \textbf{177} (2013), 513--590.
+\url{https://arxiv.org/abs/1008.2340}.
+\bibitem{Stephan}
+R. Stephan, \emph{Aperiodicity and subword complexity in the
+binary expansion of powers of three}.
+\url{https://arxiv.org/abs/2607.14774}.
+\bibitem{Stewart}
+C. L. Stewart, \emph{On the representation of an integer in
+two different bases}, J. Reine Angew. Math. \textbf{319} (1980),
+63--72.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\input{style}
+\title{Digit changes and prescribed words\\in multiplicatively independent bases}
+\author{}
+\date{Unsubmitted revision \(\cdot\) 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix two multiplicatively independent integers greater than one. In a square of
+exponent pairs of radius \(N\), a real multiple of their products
+stays a definite distance from the integers at \(N^{2-o(1)}\)
+sites, provided it does so at the center. We give a uniform
+rate for the exponent loss. In particular, for \(M\le i<2M\),
+the first \(\lfloor\tau M\rfloor\) binary digits of \(3^i\)
+contain in total \(M^{2-o(1)}\) changes for each \(0<\tau<1\).
+We also count prescribed digit strings and give a
+reciprocal estimate for a leading window with an arbitrary
+positive real multiplier, building on the reciprocal method
+of Cinna Davis discussed below. We combine
+local estimates for triangle and polygon packings with a bound on the
+number of scales supporting many rational approximations.
+\end{abstract}
+\section{Results and context}
+Write \(\ell_1(x)=\ln(e+x)\), \(\ell_{j+1}(x)=\ln(e+\ell_j(x))\)
+and \(\Psi(x)=\ell_1(x)\ell_3(x)/\ell_2(x)\).
+Our main lower bound is \(N^2\exp(-C\Psi(N))\) in
+Theorem~\ref{thm:independent}. In the coprime case
+we first give the geometric estimate,
+then prove the near-quadratic exponent by a qualitative argument.
+The rate uses the quantitative Subspace Theorem \cite{EF}.
+For bases with shared prime factors we prove an erosion
+estimate for polygons whose possible inward normals form a
+fixed finite set without opposite directions. This supplies
+the geometric estimate in the general case.
+Theorem~\ref{thm:digit-words} allows bounded gaps in the powers
+and bounded errors in the rows. All the counting statements
+concern finite arrays.
+\input{digit_context}
+\input{packing}
+\input{lattice}
+\input{rankmass}
+\input{cover}
+\input{rate}
+\input{polygon}
+\input{independent}
+
+\input{digit_period}
+\input{digits}
+\input{leading}
+
+\begin{thebibliography}{99}
+\input{efref}
+\input{digit_refs}
+\end{thebibliography}
+\end{document}

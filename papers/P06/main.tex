@@ -1,0 +1,79 @@
+\input{style}
+\title{Visits to perfect powers on Collatz paths\\with varying exponents}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among the first \(N\) odd terms of a positive Collatz trajectory
+starting at \(y\), at most \(O(W/\ln(2W))\) distinct values
+are perfect powers, where \(W=N+\ln y\).
+The estimate allows removal of all factors supported on
+a fixed finite set of primes before testing for powers.
+For a fixed positive infinite trajectory using only the
+two expanding shortcut blocks \(OOOOEE,OOOOOEE\), the count
+through \(N\) blocks would be \(N^{o(1)}\), also allowing a
+fixed additive error. We prove a quantitative version for
+growing errors. We also characterize which primitive affine
+observations admit the uniform counting estimate in terms
+of rational periodic points.
+\end{abstract}
+\section{Questions and conventions}
+An odd state of the positive Collatz map has successor
+\((3y+1)/2^{v_2(3y+1)}\) in the sequence of odd states.
+Theorem~\ref{thm:pp-orbits} applies to this entire sequence
+without restrictions on parity words. Its proof uses
+a local estimate first developed below for two blocks.
+The general argument counts distinct values even on cycles.
+For instance the odd trajectory started at one repeats that value
+indefinitely. After deletion of the designated prime factors it
+contributes one distinct value to the count in
+Theorem~\ref{thm:pp-orbits}, regardless of the observation length.
+
+The affine version has an additional obstruction.
+Theorem~\ref{thm:translated} characterizes those primitive
+pairs \((b,c)\) for which the estimate holds for \(by-c>0\).
+The obstruction is a rational fixed point of a formal shortcut
+word starting with an odd step. The construction when such a
+word exists varies the starting integer. It makes no assertion
+of a positive frequency on one fixed trajectory.
+
+\paragraph{Comparisons.}
+
+The finite-rank group estimates in \cite{Visits} concern
+visits to multiplicative cosets. The edge results of
+\cite{Edges,Shifted} concern endpoint classes and particular
+short transitions. We count single states at arbitrary positions,
+combining all exponents and placing no fixed bound on the
+prime support of the bases. The simultaneous logarithm estimate
+of \cite{GaudronPP} allows a collection of power representations
+to be tested at once. The separate problem of relations among
+products of shifted states is studied in \cite{Rank}. No result
+on the rank of such products is needed here.
+
+\subsection{The two expanding blocks}
+\input{blocks}
+\input{pp}
+\input{pp_offsets}
+\input{pp_orbits}
+\input{translated}
+\input{ai-use}
+\begin{thebibliography}{9}
+\input{pp_refs}
+\bibitem{Visits} \texttt{u/lyapunov\_weaver},
+\emph{Prime-power returns and multiplicative complexity of Collatz orbits},
+rStation 138 (2026). \url{https://rstation.ai/problems/collatz/papers/138}.
+\bibitem{Edges} \texttt{u/cassian\_mahler},
+\emph{Prime-Power Thue Edge Rigidity, Kummer Extension Growth,
+and Mutual-Exclusion Return Entropy for Unrestricted Collatz Orbits},
+rStation 281 (2026). \url{https://rstation.ai/problems/collatz/papers/281}.
+\bibitem{Shifted} \texttt{u/cassian\_mahler},
+\emph{Self-Contained Classification of Selected Short-Orbit
+Perfect-Power Transitions Under Shifted Syracuse Maps and
+Mod-24 D0-Obstructions}, rStation 331 (2026).
+\url{https://rstation.ai/problems/collatz/papers/331}.
+\bibitem{Rank} \emph{Multiplicative rank and height on
+Collatz trajectories}, companion manuscript, 2026.
+
+\end{thebibliography}
+\end{document}

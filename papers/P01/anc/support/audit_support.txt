@@ -1,0 +1,3 @@
+F=18 states=224 cells=63972273 runs=2153012 maps=2632 images=12479530 OK
+F=19 states=224 cells=114461251 runs=4337029 maps=2632 images=20324798 OK
+ratios=6036 required=5620 first_excluded_length=174 exact_rejections=20 OK

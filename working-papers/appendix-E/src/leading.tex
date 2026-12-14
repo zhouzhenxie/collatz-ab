@@ -1,0 +1,362 @@
+\section{A reciprocal estimate for leading windows}
+\label{sec:lead}
+
+Let \(A,B>1\) be multiplicatively independent integers.
+Write \(a=\lgx A,b=\lgx B\), and use the iterated logarithms of
+Section~\ref{sec:ratebox}. Put
+\[
+ \Omega(m)=\ell_1(m)\sqrt{\ell_4(m)/\ell_3(m)}=o(\ln m).
+\]
+In what follows constants in \(O\)-notation and the letter
+\(C\) can depend on the bases. Fix
+\(\epsilon=2^{-6-2a-3b}\). For any positive real \(\eta\), put
+\(\mu=\lgx\eta\) and define
+\[
+ F_i(m)=\#\{v\in\mathbb Z: 0\le\mu+ai+bv\le m,\
+                  \|\eta A^i B^v\|\ge\epsilon\}.
+\]
+
+\begin{theorem}\label{thm:lead}
+For any interval \(I\) of at most \(m\) consecutive integers,
+\(m\ge 2\), uniformly in \(\eta>0\),
+\[
+                \sum_{i\in I}\frac1{1+F_i(m)}
+                         \le\exp(C\Omega(m)).
+\]
+\end{theorem}
+
+The time interval can be moved by changing \(\eta\). We take
+\(m\) an integral power of two, with \(m\) consecutive times
+starting at zero. The general case follows by taking the largest
+power of two at most \(m\), splitting into at most three pieces
+and using monotonicity.
+
+The proof adapts the reciprocal argument of
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/reciprocals/}
+{Cinna Davis, \emph{How many powers have few digit changes?}},
+especially the use of internal endpoints and weights on nested
+intervals. We work in coordinates following the leading digit.
+A zero label at the left edge controls the first long interval
+even when every prime in \(A\) occurs in \(B\). This avoids a
+restriction on the real multiplier. We give a quantitative
+version of the local estimate using \cite[Theorem~2.3]{EF}
+and keep track of the choices of scale ratios.
+
+\subsection{Intervals and finite places}
+
+The time \(x\) is real. Use the vertical coordinate
+\(z=\mu+x+y\), where \((x,y)=(ai,bv)\) at lattice points.
+For \(p\mid AB\) write
+\[
+ \alpha_p=(\operatorname{ord}_p A)\lgx p/a,\qquad
+ \beta_p=(\operatorname{ord}_p B)\lgx p/b .
+\]
+Both coefficient lists sum to one. Take the nonzero nearest
+integer labels \(r\) from the sites in the definition of \(F_i\)
+that fail the distance test. Explicitly the nearest integer is
+\(rA^iB^v\). Since \(z\ge0\) there, it is positive. Keep each
+label once, with \(\gamma_{r,p}=\lgx|r|_p\). At time \(x\) use
+the inequalities
+\begin{equation}\label{eq:leadinterval}
+ \gamma_{r,p}\le\alpha_p x+\beta_p(z-\mu-x),
+ \qquad |\eta-r|2^{z-\mu}\le 2^{-2-a-b},\qquad z\le m .
+\end{equation}
+They define an interval \([L_r(x),R_r]\) at positive length
+\(\lambda_r(x)=R_r-L_r(x)\), provided all constraints with
+\(\beta_p=0\) hold. Such constraints give a single time of
+appearance. In the absence of such constraints the label is eligible at all times.
+The left endpoint is the maximum of the affine lower bounds for
+\(\beta_p>0\), so has uniformly bounded slopes, say by \(B_0\ge1\).
+We ignore nonpositive lengths, or use their positive parts.
+
+All intervals lie in \([-1,m]\). Indeed the finite inequalities
+give \(r2^{z-\mu}\ge1\) by the product formula, and the real
+inequality yields \(2^z>1/2\). At any intersection, rounding
+\(x,y\) upwards to the lattice would give two integers within
+\(1/4\) of the same number, impossible. Include an auxiliary
+label zero at the single point \(R_{\rm aux}=-1\), without counting
+its length.
+
+Set
+\[
+ M_x(t)=m+1-\sum_r(\lambda_r(x)-t)_+,\qquad 0<t\le 2m .
+\]
+This is the uncovered length plus the sum of the clipped lengths.
+Thus \(\min(t,m+1)\le M_x(t)\le m+1\) and
+\(M_x(t)/M_x(t')\le t/t'\) for \(t\ge t'>0\).
+For \(ai\le x<a(i+1)\) we have
+\begin{equation}\label{eq:leaddiscrete}
+                     M_x(1)\ll 1+F_i(m).
+\end{equation}
+Indeed remove one unit at the left end of each interval, dropping
+shorter ones. At a test site of row \(i\) with vertical position
+\(z_0\) failing the distance test, the whole segment
+\([z_0+a+b+1,z_0+a+2b+1]\) below \(m\) remains covered at
+time \(x\). In each inequality with \(\beta_p>0\), the \(y\)
+coordinate has increased by at least one, and \(x\) has not
+decreased. The real inequality follows from the choice of
+\(\epsilon\). These grid segments tile the range except for
+bounded end losses and the \(F_i(m)\) missing tests.
+
+\subsection{An interval estimate with exceptional scales}
+
+For each ordinary interval define
+\[
+ d_{r,p}=\alpha_p x+\beta_p(L_r-\mu-x)-\gamma_{r,p}
+       \ge0,\qquad d_r=\sum_p d_{r,p}.
+\]
+Fix \(K\ge2\), \(1\le D\le K\), \(K^{-1}\le\nu\le1\).
+Consider a list of ordinary intervals in increasing order
+indexed by \(0,\ldots,n\), \(n\ge1\), each of length at least
+\(t/K\). The initial interval may instead be the auxiliary zero.
+Suppose \(L_n-R_0\le Dt\), where \(R_0\) denotes the right
+endpoint of the first member of this list. With
+\(G=\sum_{i=1}^n(L_i-R_{i-1})\), we claim
+\begin{equation}\label{eq:leadinside}
+           \sum_{p\mid AB}\min(d_{n,p},\beta_p t)
+                    \le G+\nu t
+\end{equation}
+when the first member is ordinary of length at least \(t\)
+or the auxiliary zero. This holds simultaneously for all data
+except at \(\exp(O(K^2\ln(2K)))\) dyadic scales \(t\ge1\).
+Here \(D,K,\nu\) are fixed when counting the exceptions.
+
+Write \(r_i\) for the labels. At infinity use the \(n\)
+differences from \(r_n\), bounded in base-two logarithm by
+\(\mu-R_i\) for \(0\le i<n\). This includes the auxiliary
+case. At \(p\mid AB\) take differences from a label minimizing
+\(\gamma_{i,p}\), using \(-\infty\) for zero, so the bounds
+are the remaining \(\gamma_{i,p}\). These systems are
+unimodular in the coordinates \(r_i-r_0,\ 1\le i\le n\).
+If the omitted label at \(p\) is ordinary, the sum of finite
+bounds at \(p\) is the sum over \(i=1,\ldots,n\) plus
+\(\gamma_{0,p}-\min_i\gamma_{i,p}\). This extra term is at most
+\[
+ \max\big(0,\max_{i\ge1}\{d_{i,p}-\beta_p(L_i-L_0)\}\big)
+ \le\sum_{i=1}^n d_{i,p}-\min(d_{n,p},\beta_p t),
+\]
+as \(L_n-L_0\ge t\). For auxiliary zero the extra term is zero.
+Consequently the total of the logarithmic bounds is at most
+\(G-\sum_p\min(d_{n,p},\beta_p t)\).
+A violation gives total less than \(-\nu t\). In dimension
+one this contradicts the product formula directly.
+
+For \(n\ge2\), multiply the vector by the unit supported on the
+primes in \(AB\) with orders
+\[
+         \left\lceil
+        (\alpha_p x+\beta_p(L_n-\mu-x))/\lgx p
+                                      \right\rceil .
+\]
+The new finite bounds are nonpositive, and the real bounds are
+at most \(Dt+O_{A,B}(1)\). The total is unchanged. Use coordinate
+forms elsewhere. The following details explain why the
+exceptional-scale count does not depend on \(\mu\), the time or
+the end lengths.
+
+There are at most \(DK+1\) differences, by the bound on the
+interior span. Discard \(t<C_{A,B}K^3 16^{DK+2}\), costing
+\(O_{A,B}(K^2)\) dyadic indices. Divide the logarithmic bounds
+by \(t\), truncate below at \(-4n(D+2)\), and round upwards
+in multiples of \(\nu/(4nh_0)\), with \(h_0\) the number of
+places including infinity and the primes dividing \(AB\).
+The sum is still at most \(-\nu/2\), even if truncation
+occurred, since positive entries total at most \(n(D+1)\).
+There are \(\exp(O(K^2\ln(2K)))\) choices including the
+omitted indices and dimension. Subtract column means and
+divide by \(F=20h_0n(D+2)\). These weights have zero column
+sums and their column maxima sum to at most one.
+At \(Q=2^{Ft}\) the twisted height is at most
+\(Q^{-\nu/(2nF)}\), as in Lemma~\ref{lem:ratescales}.
+
+The forms are coordinate forms and signed differences. The
+tree determinant argument there applies to the full list,
+of size at most \((n+1)^2\), and the exceptional subspace
+has logarithmic Euclidean height at most \(4^n\).
+Membership would give a nonzero integral relation between
+the coordinates with coefficient magnitudes at most \(2^{4^n}\),
+by the minor argument there. Expand it in the labels, and let
+\(i\ge1\) be the last nonzero index. At a prime realizing \(L_i\)
+we have \(\beta_p>0\) and
+\[
+          \gamma_{i,p}-\gamma_{j,p}
+                   \ge\beta_p(L_i-L_j)\ge\beta_p t/K
+\]
+for every preceding ordinary label. This makes the least
+valuation unique, since \(\beta_p t/K>4^n\), and the auxiliary
+label contributes zero. Thus the vector is outside the
+exceptional subspace. With \(\delta=\nu/(2nF)\),
+\cite[Theorem~2.3]{EF} places \(Q\) below \(n^{1/\delta}\)
+or in \(4^n K^{O(1)}\) intervals
+\([Y,Y^{\delta^{-1}\ln(3(n+1)^2)})\).
+Each costs \(O(\ln(2K))\) dyadic indices, using
+\(\lgx Q=Ft\). This proves \eqref{eq:leadinside}.
+
+\subsection{The times of large losses}
+
+Write \(K=2^k,H=2^l\), with \(k>l\) large positive integers.
+Choose \(0<\delta<1/10\) with \(H\delta\) sufficiently large,
+\(D=8/\delta\le K,\ \nu=1/(2H)\ge1/K\).
+For \(1\le t\le m\) dyadic, write
+\[
+     e_t(x)=\ln\frac{M_x(2t)}{M_x(t)}\in[0,\ln2] .
+\]
+Call \(x\) marked at \(t\) if at least
+\(\delta M_x(t)/(2t)\) intervals of length \(>t\)
+have \(d_r<t/H\).
+
+At any scale where \eqref{eq:leadinside} holds, suppose
+\(t\ge K\) and
+\[
+     e_t(x)>\delta,\qquad
+     M_x(t/K)<M_x(t)/H^2 .
+\]
+Then \(x\) is marked. Indeed the number of intervals of
+length \(>t\) is greater than \(\delta M_x(t)/t\) by the
+definition of \(M_x\). Pair each such interval with the
+preceding interval of length greater than \(t\), using the auxiliary zero before the first.
+At most \(M_x(t)/(Dt)\) inside distances exceed \(Dt\).
+For each remaining pair insert all intervening intervals
+of lengths at least \(t/K\). If the last member has
+\(d_r\ge t/H\), the left side of \eqref{eq:leadinside}
+is at least \(t/H\), provided the slack occurs at primes
+with \(\beta_p>0\). For the general case one must retain
+the following additional term.
+
+For primes with \(\beta_p=0\), the finite-place argument saves
+\(\min(d_{\rm first,p},d_{\rm last,p})\) beyond
+the displayed left side, with first slack infinite
+for the auxiliary zero. Indeed all the endpoint baselines
+\(\alpha_p x\) coincide, and only the largest slack from the
+whole list is removed. In particular if such primes occur,
+use one fixed such prime \(p\) and the stronger criterion
+\[
+       x-\tau_r<t/H,\qquad
+       \tau_r=\max_{\beta_q=0}\gamma_{r,q}/\alpha_q ,
+\]
+in place of \(d_r<t/H\) in the definition of marked, and
+use \(\nu=\alpha_p/(4H)\) and threshold
+\(\delta M_x(t)/(4t)\). When both ordinary endpoints fail
+this criterion, or the first is auxiliary and the last
+fails it, the extra term is at least \(\alpha_p t/H\).
+Thus in this case all but \(O(M_x(t)/(Ht))\) of the close
+pairs have an ordinary endpoint meeting the criterion.
+Indeed the remaining pairs each cost \(\gg t/H\) in gaps,
+whose total over the disjoint interiors is at most
+\(M_x(t/K)\). Each endpoint belongs to at most two pairs.
+In the case where every \(\beta_p>0\) the same argument
+charges the gaps whenever the last member has \(d_r\ge t/H\),
+by \eqref{eq:leadinside} and \(1/H<\min_p\beta_p\).
+These bounds prove the asserted marking implications
+in both cases, taking \(H\delta\) large and \(K/H\)
+sufficiently large.
+
+We give the averaging details. Sample a chain of scales
+\(t_0,t_0/H,\ldots,t_0/H^{j-1}\) from the dyadic scales
+between \(1\) and \(m\), with \(m/H<t_0\le m\).
+At each level partition the line into half-open intervals
+of length \(t\), aligned at zero. Mark a child of length
+\(t/H\) if it contains any time marked at \(t\).
+Let \(a(x)\) count the levels at which the child containing
+\(x\) is marked. We claim
+\begin{equation}\label{eq:leadchain}
+ \frac1{am}\int_0^{am}
+          H^{a(x)}\,dx
+       \ll (1+\ln H)
+               \big(C(1+\ln H)/\delta\big)^j .
+\end{equation}
+The implied constant is independent of \(k,l,\delta\).
+
+First assume \(\beta_p>0\) for every prime. The logarithm
+of \(M_x(t)\) has absolute derivative at most \(B_0/t\)
+almost everywhere and is continuous and piecewise smooth,
+by summing the slopes only for lengths exceeding \(t\).
+For a parent \(I\) let \(M_*=\inf_I M_x(t)\).
+An interval ever longer than \(t\) on this parent stays
+longer than \(t/2\) on a subinterval of length at least
+\(t/(2B_0)\), up to endpoints. At any time the number of
+such intervals above \(t/2\) is at most
+\(2M_x(t)/t\ll M_*/t\). Integrating shows there are
+\(O(M_*/t)\) candidates on this parent. For a given label,
+\(d_r<t/H\) can occur in only \(O(1)\) children.
+Indeed two independent rows \((\alpha_p,\beta_p)\) exist,
+and inverting these two inequalities with slacks
+in \([0,t/H)\) restricts \(x\) to an interval of length
+\(O(t/H)\). Consequently \(O(1/\delta)\) children are
+marked, proving \eqref{eq:leadchain} by iteration.
+
+If some \(\beta_p=0\), put \(P_t(x)=M_x(t/2)\) and use
+the positive measure
+\[
+             d\omega_t=(2B_0/t)\,dx-d\ln P_t .
+\]
+At appearances \(P_t\) has only downward jumps. Between
+them use the derivative bound as before. Every recently
+appearing interval counted at a mark had initial length
+at least \(t-B_0 t/H\ge3t/4\), and thus caused a drop of at
+least \(t/4\) in \(P_t\). Summing the jumps of the
+nonincreasing function \(\exp(-2B_0 x/t)P_t(x)\)
+over \((x-t/H,x]\) gives
+\[
+ e^{2B_0/H}P_t(x-t/H)
+     \ge P_t(x)+\delta M_x(t)/16 .
+\]
+Hence the measure of this interval is \(\gg\delta\).
+
+For any parent \(I\) let \(I^+\) adjoin its left neighbor
+of the same length and assign weight \(W(I)=1+\omega_t(I^+)\).
+Each marked child \(J\) has \(\omega_t(J^+)\gg\delta\).
+The enlarged children have overlap at most two and lie in
+\(I^+\). Thus \(O(W(I)/\delta)\) children are marked.
+For a child of length \(t/H\), by taking left limits at
+the endpoints and using \(1\le P_t/P_{t/H}\le H\),
+\[
+        \omega_{t/H}(J^+)\le\omega_t(J^+)+4B_0+\ln H .
+\]
+Consequently
+\[
+   \sum_{J\subset I\ {\rm child}} H^{1_{\{J\ {\rm marked}\}}}
+                                    W(J)
+       \le C H(1+\ln H)\delta^{-1} W(I).
+\]
+The initial weights are \(O(1+\ln H)\) by the choice of
+\(t_0\), and the initial intervals meeting \([0,am)\)
+have total length \(O_a(m)\). All final weights are at least
+one. Iteration with the child to parent length ratio \(1/H\)
+proves \eqref{eq:leadchain}.
+
+\subsection{Quantitative choice of scales}
+\begin{proof}[Proof of Theorem~\ref{thm:lead}]
+Sum \(e_t\) over dyadic \(1\le t\le m\).
+At scales \(t<K\) or exceptional in \eqref{eq:leadinside}
+the cost is at most \(O(k)+\exp(O(K^2\ln(2K)))\).
+The contribution of scales with
+\(M_x(t/K)\ge M_x(t)/H^2\) is at most
+\((2\ln H+\ln 2)(1+\lgx m/k)\). Indeed group \(t\)
+in successive blocks \([K^i,K^{i+1})\). At the last such
+scale in a block we have \(M_x(2t)\le 2H^2 M_x(K^i)\),
+and all increments are nonnegative. Scales with
+\(e_t\le\delta\) cost \(O(\delta\ln m)\).
+
+The remaining contribution is bounded by \(\ln2\) times
+the number of marked scales. Separate dyadic indices into
+the \(l\) residue classes modulo \(l\). Convexity of the
+exponential bounds two to the power of the total count
+by the average over classes of \(H\) to the power of the
+class count. Apply \eqref{eq:leadchain} in each class.
+Since the sum of increments is
+\(\ln((m+1)/M_x(1))\), we obtain
+\[
+ \ln\left(\frac1{am}\int_0^{am}\frac{m+1}{M_x(1)}\,dx\right)
+ \ll k+\exp(C K^2\ln(2K))+
+     (\ln m)\left(\frac{l}{k}+\delta+
+                         \frac{\ln(2l/\delta)}{l}\right).
+\]
+Here \(k\le\lgx m\). For large \(m\) choose
+\(k=\lfloor\lgx(\ell_2(m))/4\rfloor\),
+\(l=\lceil\sqrt{k\ln k}\rceil\) and \(\delta=l/k\).
+The exceptional term is at most \(\sqrt{\ln m}\) for large
+\(m\), and the entire expression is \(O(\Omega(m))\).
+Use \eqref{eq:leaddiscrete} on the intervals of length \(a\)
+and enlarge the constant for bounded \(m\).
+\end{proof}

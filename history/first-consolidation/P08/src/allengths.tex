@@ -1,0 +1,189 @@
+\subsection{A zero boundary sum at every sufficiently large length}
+\label{sec:allengths}
+We construct a correction with nonzero boundary sum and zero slope
+sum. The correction will be combined with a vector having a small
+positive slope sum.
+
+\begin{theorem}\label{thm:allengths}
+Let \(L\ge1\), \(h\ge0\) be integers. Set
+\[
+    K=\max\{1024,8h,\lceil64\lgx(x_0+4)\rceil\}.
+\]
+Assume \(L\ge2400K\) and the positive path is legal through
+boundary \(L+h+32K\). There is an integer vector \(z\)
+supported in \([0,32K)\) with
+\[
+  X(z)=0,\qquad
+  \sum_i z_i C_i(L+r)=u\quad(0\le r\le h),\qquad
+  2^{-225K}<u<2^{-34K},\qquad
+  \|z\|_\infty<2^{507K}.
+\]
+In particular, on a fixed infinite positive path this holds at
+every sufficiently large length for all \(h\le L/19200\).
+For \(h=o(L)\), both the support size and the coefficient bit
+lengths are \(O_{x_0}(h+1)\). For fixed \(h\), both bounds
+are independent of \(L\).
+\end{theorem}
+
+\begin{proof}
+\emph{Correcting the boundary sum.}
+
+Call a vector \(v\) admissible here if \(Z_k(v)\) is independent
+of \(k=L,\ldots,L+h\). All sums of admissible vectors are
+admissible. We first construct an admissible \(w\) with
+\[
+   \operatorname{supp}w\subset[0,10K),\quad
+   F(w)=0,\quad 0<X(w)<2^{99K},\quad
+   \|w\|_\infty<2^{88K}.
+   \tag{A}\label{eq:all-correction}
+\]
+
+For this step the proof of Lemma~\ref{lem:force-kernel}
+works with \(K\) rows and \(D=\lfloor3K/2\rfloor\) columns.
+Indeed the logarithm of the number of images in its first
+pigeonhole argument is at most
+\[
+     2K^2+K\lgx(212D)+(\lgx3)K(K-1)/2<2KD
+\]
+for \(K\ge1024\), using \(\lgx(318K)<K/32\).
+The subsequent descent uses only \(D\le2K\).
+Apply this to the terminal word at \(L\). The path is long
+enough for all \(K\) rows, even if \(h<K\).
+As in Lemma~\ref{lem:force-move}, write
+\(B_j=b_{L+j}-b_j\), \(m=\min_{j<D} B_j\),
+\(M=\max_{j<D} B_j\), \(\Phi=2^M/3^m\).
+Take the resulting \(f\) and put
+\[
+   v_j=f_j3^{B_j-m}2^{M-B_j}\quad(0\le j<D).
+\]
+Then \(\|v\|_\infty<2^{5K}\), and
+\(Z_{L+t+1}(v)-Z_{L+t}(v)=0\) for \(0\le t<K\).
+Put \(\beta_j=b_{L+j}-b_L\) and \(V_j=S_{[L,L+j)}\).
+Since \(s^{B_j}v_j=\Phi f_j\), one has
+\[
+             F(v)=\Phi s^{-B_0}\sum_{j<D} f_j V_j\ne0 .
+\]
+To bound the boundary sum sharply, observe that
+\(M-B_0\le\beta_D\) and \(B_0-m\le D-\beta_D\),
+by counting the two kinds of terminal letters.
+Hence
+\[
+ \Phi s^{-B_0}V_D
+ \le 2^{\beta_D}3^{D-\beta_D}
+        \lambda^D(3/2)^{\beta_D}
+ = (3\lambda)^D .
+\]
+As \(x_j\le S_j(x_0+4)\), this gives
+\[
+      |F(v)|,\ |X(v)|\le
+      D(x_0+4)2^{2K}(3\lambda)^D<2^{5K}.
+      \tag{B}\label{eq:all-short}
+\]
+Here \(\lgx(3\lambda)<1.925\), \(\lgx D\le K/64\)
+and \(\lgx(x_0+4)\le K/64\).
+
+First suppose \(X(v)\ne0\).
+Some \(0\le t<K-h\) must satisfy
+\[
+       Z_{t+1}(v)-Z_t(v)\ne0 .
+\]
+Otherwise \(X(v)=Z_0(v)=Z_{K-h}(v)\). Each term
+\(x_i+C_i(K-h)\) has binary order at least \(6(K-h)\),
+so the integer \(X(v)\) would be divisible by
+\(2^{6(K-h)}>2^{5K}\), contradicting
+\eqref{eq:all-short}.
+For this \(t\), let \({\bf e}_j\) denote the coordinate unit vector and put
+\[
+ p_j=81\cdot3^{\epsilon_j},\quad q_j=64\cdot2^{\epsilon_j},
+ \qquad e(j)=-p_j{\bf e}_j+q_j{\bf e}_{j+1}.
+\]
+Each \(e(j)\) has zero slope sum. Set
+\[
+       w=3^{t+1}\sum_{i<D}
+           v_i s^{b_{i+t}-b_i}3^{-\epsilon_{i+t}}e(i+t).
+\]
+The vector is integral since \(b_{i+t}-b_i\le t\),
+and \(F(w)=0\). For every needed \(k\ge0\),
+\[
+ Z_k(e(j))=m_{[j,j+k)}3^{\epsilon_j-1} A_{j+k},
+ \qquad
+ Z_k(w)=81\cdot3^{t+1}\lambda^t
+                    (Z_{t+k+1}(v)-Z_{t+k}(v)).
+\]
+The first identity follows by applying \(q_jx_{j+1}-p_jx_j
+=3^{\epsilon_j-1}A_j\) at the shifted endpoint and
+rescaling the slopes. The second follows by concatenation.
+At \(k=0\) the result is nonzero, and for \(L\le k\le L+h\)
+it vanishes. Its support and norm obey \eqref{eq:all-correction},
+since \(D+t+1<3K\) and
+\(\|w\|_\infty\le 486\cdot 3^{t+1}2^{5K}\).
+Choose the sign to make \(X(w)>0\).
+
+Now suppose \(X(v)=0\). Use Lemma~\ref{lem:force-move}
+at \(a=9K\) with \(H=\max(32,h)\le K/8\).
+Indeed \(x_a\ge\lambda^{9K}>2^{3K}>2^{22H}\).
+The resulting admissible vector \(v'\) on
+\([9K,9K+2H)\) has \(X(v')\ne0\), norm \(<2^K\)
+and \(|F(v')|<2^{12K}\). Put
+\[
+       w=2^{E_{10K}}\big(F(v)v'-F(v')v\big).
+\]
+Both slope sums have denominator dividing \(2^{E_{10K}}\),
+so this is integral. It is admissible and has zero slope
+sum, while its boundary sum is nonzero.
+Since \(E_{10K}\le70K\), its norm is \(<2^{88K}\).
+On either branch, \(x_j\le 2^{10K}x_0\) on the support,
+so \(|X(w)|<2^{99K}\). Reversing sign as needed gives
+\eqref{eq:all-correction}.
+
+\emph{Combining two slope sums.}
+Let \(D'=32K\), \(H=\max(32,h)\), \(a=D'-2H\).
+Apply Lemma~\ref{lem:force-kernel} with \(H\) rows at
+\(L,L+a\). If \(h<H\), append arbitrary terminal letters
+as in the lemma, without changing any slope used here or
+any row \(r<h\). After padding on \([0,D')\), both vectors
+annihilate the terminal rows \(r<h\). Their scalar products
+with \((V_j)\) are \(F_0,V_a F_1\) for the two local slope sums
+\(F_0,F_1\). Each is nonzero by Lemma~\ref{lem:force-kernel},
+has magnitude at most \(2H\cdot2^{2H}2^{2H}\le2^{5H}\), and has
+denominator dividing \(2^{14H}\). Its reduced numerator therefore
+has magnitude at most \(2^{19H}\).
+The positive generator \(\gamma\) of
+\(\mathbb Z F_0+\mathbb Z V_a F_1\) satisfies
+\[
+      2^{-7D'}\le\gamma\le2^{38H-6a}=2^{-6D'+50H}.
+\]
+Indeed the common denominator divides \(2^{7D'}\), the
+odd part of the numerator divides that of \(F_0\), and the
+binary order is at most \(-6a+19H\).
+After clearing the common denominator the two integers
+have magnitude at most \(2^{9D'}\).
+By the extended Euclidean algorithm a combination \(f\)
+of the two padded vectors with norm at most \(2^{10D'}\)
+has scalar product \(\gamma\).
+
+Recompute \(m,M,\Phi\) on \([0,D')\) and take
+\(v^*_j=f_j3^{B_j-m}2^{M-B_j}\).
+It is admissible, with
+\[
+  2^{-224K}\le F(v^*)=\Phi s^{-B_0}\gamma
+      \le 3^{D'}2^{-6D'+50H}<2^{-134K}.
+\]
+Also \(\|v^*\|_\infty\le2^{12D'}=2^{384K}\) and
+\(|X(v^*)|\le2^{417K}\).
+Use the vector in \eqref{eq:all-correction} to set
+\[
+          z=X(w)v^*-X(v^*)w .
+\]
+It is integral and admissible, with \(X(z)=0\),
+\(\|z\|_\infty<2^{507K}\), and
+\(2^{-224K}\le F(z)<2^{-35K}\).
+Finally \eqref{eq:interpolate-total} gives
+\[
+    u=m_L x_L F(z)+m_L H_L(z).
+\]
+Here \(1\le m_L x_L\le x_0+4\),
+\(|H_L(z)|\le4 D' 2^{D'}2^{507K}<2^{540K}\),
+and \(m_L\le\lambda^{-L}<2^{-800K}\).
+These estimates prove the claimed bounds for \(u\).
+\end{proof}

@@ -1,0 +1,118 @@
+\clearpage
+\section{Two implementations of the residue search}\label{sec:methods}
+
+Put \(D=e+b\), \(\delta=E(R)-b\), \(d=D+\delta\) and
+\(J=J(LR)\). In all eight parameter sets \(D\ge6n\).
+Indeed when \(b=6(n-k)\) this follows from \(e\ge6k\),
+and otherwise \(D\ge a+2\lceil a/5\rceil+B_0\).
+Consequently \(X<2^D\) and the only possible start under
+the cap is \(x=\res{-Q(LR)}{d}\). It is odd.
+By~\eqref{eq:composition}, the difference
+\[
+ \frac{\res{-3^{-j}Q(R)}{b}}{2^b}-
+ \frac{\res{Q(L)}{D}}{2^D}
+       \equiv \frac{\res{x}{D}}{2^D}\pmod{1}
+\]
+lies in the arc \([0,X/2^D]\) at every hit. A short arc is
+useful because most possible pairs can be discarded before
+full reconstruction.
+
+\subsection{Program I. Split contributions and 512-bit residues}
+
+Split each side again after \(\lfloor a/9\rfloor\) letters
+on the left and \(\lfloor b/13\rfloor\) on the right. These
+cuts precede the stopping events by the maximum costs per letter.
+Condition on the B count before each cut and on \(k\) on the left.
+Equation~\eqref{eq:composition} then separates the contributions of
+the two parts on each side. For example \(L=UV\) contributes
+\(Q(U)\) and \(2^{E(U)}3^{-J(U)}Q(V)\), at the same precision \(D\).
+
+Replace each contribution \(z\) at precision \(v\) by
+\(\lfloor2^{64}\res{z}{v}/2^v\rfloor\), using \(v=D\)
+on the left and \(v=b\) on the right. Add the two keys on
+each side modulo \(2^{64}\). The error before differencing is
+less than two units per side, so at a hit the computed
+right key minus left key belongs to the inclusive modular interval
+\[
+        [-1,\ 2+\max_k\lfloor 2^{64}X/2^D\rfloor] .
+\]
+The maximum is taken within the current group. The lower endpoint
+uses that the error is strictly greater than \(-2\).
+
+Store the same contributions modulo \(2^{512}\).
+For each surviving pair shift the right sum left by \(e\)
+bits and subtract the left sum to obtain \(T=\res{-Q(LR)}{512}\).
+Reject if \(x=\res{T}{d}>X\). As \(3^JT+t_{LR}\equiv0\bmod 2^{512}\),
+the endpoint after the stopped prefix satisfies
+\[
+        \frac{3^Jx+t_{LR}}{2^d}\equiv
+             -3^J\lfloor T/2^d\rfloor\pmod{2^{64}} .
+\]
+Indeed \(d+64\le512\) by the shape checks on the next page.
+For the remaining blocks, inputs \(64s+15\) and \(128s+95\)
+give outputs \(81s+20\) and \(243s+182\). Each test and update
+costs at most seven bits of precision. At most eight letters
+remain, so 64 bits suffice. Keep the representative only if
+every remaining letter up to depth \(n\) is legal.
+
+\clearpage
+\subsection{Program II. A 128-bit window}
+
+The second program uses a separate implementation of the same
+partition. At position \(s\) of a parity word, starting at zero,
+an odd step with \(h\) earlier odd steps contributes
+\(2^s3^{-1-h}\) to \(Q\) by composition.
+Sum these terms within each letter of \(L\) and \(R\), numbering
+steps separately in each word. On the left round each letter
+sum \(z\) to \(\lfloor\res{z}{D+64}/2^{D-64}\rfloor\).
+On the right first multiply by \(-3^{-j}\) and use \(b\)
+in place of \(D\). Let \(L_0,R_0\) be the rounded sums and put
+\[
+ V=\res{R_0+64-L_0}{128},\qquad T=\res{-Q(LR)}{D+64}.
+\]
+Before rounding and adding 64, right minus left equals
+\(T/2^{D-64}\) modulo \(2^{128}\). Since \(k,l<40\), rounding
+and adding 64 change that quotient by a quantity in \((0,128)\).
+
+At a hit \(T=x+2^Dw\), with \(0\le w<2^{64}\) and
+\(2^\delta\mid w\) since \(x=\res{T}{d}\). The low 64 bits of
+\(V\) give an integer at most
+\(M_k=\lfloor X/2^{D-64}\rfloor+128<2^{36}\), so no carry enters
+the upper 64 bits. These equal \(w\). Test the low bound and
+the divisibility of the upper word. The endpoint modulo
+\(2^{64-\delta}\) is \(-3^J(w/2^\delta)\), which gives enough
+bits to check the suffix one parity step at a time.
+The final test recovers the start from the parity prefix by
+modular inversion, checks the cap and replays all steps exactly.
+
+For clarity the following extrema come from enumerating
+\((k,j,l,t)\) of nonzero multiplicity. Here \(s=n-k-l\).
+Each row gives the minimum \(D\) for both programs.
+\[
+\begin{array}{r|r|rr|rr}
+ & &\multicolumn{2}{c|}{\mathrm{I}}&\multicolumn{2}{c}{\mathrm{II}}\\
+ n&\min D&\max d&\max 7s&\max d&\max(7s+\delta)\\ \hline
+ 62&372&391&56&390&56\\
+ 63&378&398&56&397&58\\
+ 65&390&410&56&410&60\\
+ 66&396&418&56&418&61
+\end{array}
+\]
+
+\paragraph{Enumerating the projected pairs.}
+Program II splits at \(\lfloor k/2\rfloor\) and
+\(\lfloor b/13\rfloor\), conditioning on the first B counts.
+Both programs enumerate sums of partial keys by subtracting one
+key from an interval and using binary searches in the sorted
+other list. A wrap splits the interval into two disjoint pieces.
+Query sectors partition the 64-bit circle. For each sector the
+indexed list is visited on its enlargement by the permitted
+difference interval. Program I indexes the smaller side,
+negating both sides on exchange to preserve the difference.
+Program II queries the low word of \(R_0+64\) in 256 sectors and
+indexes left keys, extending each sector backwards by \(\max_k M_k\).
+In each program bucket width exceeds the permitted span
+(\(2^{36}\) is the width in II). Only endpoint buckets can meet
+a query interval. Even when bucket indices are truncated, testing
+full unsigned differences eliminates spurious matches. A repeated
+bucket is read once.

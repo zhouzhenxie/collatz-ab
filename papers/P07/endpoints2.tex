@@ -1,0 +1,280 @@
+\section{Ternary distances and ratios of two affine coordinates}
+\label{sec:ab-rank}
+
+Return to the block notation of Section~\ref{sec:shift-products}.
+Take \(m\ge1\) legal A/B steps starting at \(x_0=X\).
+Write \(M_i=m_i=D_i/P_i\), so \(M_ix_i=X+c_i\)
+with \(c_0=0\). Consider the two fixed-point shifts
+\[
+         a=65/17,\qquad b=211/115,\qquad
+         T_i=\frac{x_i+a}{x_i+b}.
+\]
+After normalization by \(M_i\), the numerator of \(T_i\)
+is constant on each A run, and its denominator is constant
+on each B run. We retain both coordinates through the ratio.
+
+Choose a subset \(F\subseteq\{0,4,7,16,25,34\}\) and
+\(\eta\in\{0,1\}\) with \(q=|F|+\eta\ge1\).
+Form a list of \(N=qm+\eta\) positive numbers as follows.
+\begin{itemize}
+\item For each \(s\in F\) take the \(m\) consecutive ratios of
+      \(M_i(x_i+s)\), \(0\le i\le m\).
+\item If \(\eta=1\), include \(T_0,\ldots,T_m\).
+\end{itemize}
+One may use \(F=\{0\},\eta=0\) for unshifted boundary ratios,
+or take \(F=\varnothing,\eta=1\) for \(T_i\) alone.
+After deleting primes including two and three the normalizations
+in the first item have no effect.
+
+\begin{theorem}\label{thm:ab-rank}
+Put \(H=\ln X\). Uniformly as \(H\to\infty\), the \(N\) numbers
+before deletion are multiplicatively independent when
+\[
+                 m\le c(H^2/\ln H)^{1/3}
+\]
+for a sufficiently small absolute \(c>0\). Thus after deleting a
+finite set \(\mathcal S\) of primes, now arbitrary, their rank
+is at least \(N-|\mathcal S|\).
+On any path as \(m\to\infty\), independently of its initial value,
+their rank \(r\) after deletion satisfies
+\[
+ r+|\mathcal S|\ \ge\
+  \left(\sqrt{\frac{q}{10\ln3}}\,\ln(81/64)-o(1)\right)
+                  \frac{m}{\sqrt{\ln m}} .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:shift-products} treats integer shifts after
+fixed prime deletion. The present statement includes two
+rational shifts whose normalized values can be constant on
+whole runs. We count products before deletion, then charge
+at most one rank per deleted prime. This proof uses no lower
+bound for linear forms in logarithms.
+
+\paragraph{A list of nodes.}
+For each \(s\in F\) use the offsets \(z=c_i+M_i s\) of
+\(M_i(x_i+s)=X+z\), at layers \(0\le i\le m\).
+If \(\eta=1\), take the initial offsets \(a,b\) at layer zero.
+At each subsequent layer take only the updated offset
+\(c_i+M_i b\) on A or \(c_i+M_i a\) on B.
+Give each node a depth
+\[
+  d=J_i-v_3(4s-1)\quad(s\in F),\qquad
+  d=J_i-5\quad\hbox{for either fixed-point coordinate}.
+\]
+For every pair of different nodes,
+\begin{equation}\label{eq:ab-pair}
+             v_3(z-z')=-\max(d,d').
+\end{equation}
+
+To verify this, set \(u_i=c_i+M_i/4\), so that
+\(u_{i+1}-u_i=3M_i/4\). In layer \(i\) the ordinary offsets
+relative to \(u_i\) are \(M_i(s-1/4)\) with ternary orders
+\(e-J_i\), where \(e\) takes values \(0,1,3,2,2,3\)
+in the order \(0,4,7,16,25,34\).
+The two ties have differences \(9M_i\) and \(27M_i\).
+Both fixed-point offsets in layer zero have orders at least
+five relative to \(u_0\), and their difference has order five.
+An updated fixed-point offset at layer \(i+1\), viewed from
+layer \(i\), is
+\[
+       c_i+M_i\cdot
+       \begin{cases}
+            259/115&\mbox{on A},\\
+             49/17&\mbox{on B}.
+       \end{cases}
+\]
+The two fractions minus \(1/4\) have orders one and zero
+respectively. At the possible ordinary tie their differences
+from 4 and 0, respectively, still have these orders.
+Consequently the ordinary offsets in layer \(i\) and this
+one update satisfy \eqref{eq:ab-pair} among themselves.
+For \(i\ge1\), all offsets retained through the update at
+\(i\), viewed relative to \(u_i\), have orders at least
+\(4-J_i\). Passing from \(u_{i-1}\) to \(u_i\) adds a term of
+order \(1-J_{i-1}\) and \(J_i-J_{i-1}\ge4\).
+Their depths are at most \(J_i-4\). The group just added has
+orders at most \(3-J_i\), proving the cross comparisons and
+the induction. In particular every node is distinct.
+
+\paragraph{A finite count.}
+Let \(C\ge2\) and \(k\ge1\) be integers with
+\[
+ \frac{2k(k+1)}q-9k>\log_3(2C),\qquad
+ 4(N+q)Ck\,38^{k+1}(1955\,3^{J_m})^k<X.                \tag{*}
+\]
+Put \(L=H+12m+12\), \(R=\min(N,r+|\mathcal S|)\).
+We claim \(R>0\) and
+\begin{equation}\label{eq:ab-count}
+                C^N\le (1+4NCL/R)^R .
+\end{equation}
+
+Replace \(T_0,\ldots,T_m\), when present, by \(T_0\) and
+the successive ratios \(T_i/T_{i-1}\). This preserves the
+group. Each of these ratios uses only the old and new values
+of the coordinate that changed. Thus the generators are edge
+ratios of a forest on the \(N+q\) nodes. Each ordinary shift
+gives one path. The two chains of updated coordinates are
+joined at their initial vertices by the edge for \(T_0\),
+also giving a path. In particular every vertex has degree
+at most two.
+
+Use integer exponents from zero to \(C-1\) on the edges.
+Subtracting two different digit lists gives an array
+\((a_z)\) on the nodes of sum zero and \(|a_z|<2C\).
+It is nonzero by leaf removal. Some moment
+\(\sum_z a_z z^l\) for \(1\le l\le k\) is nonzero.
+Indeed, order the occupied nodes by depth, breaking ties
+arbitrarily. Take a monic polynomial vanishing at the last
+\(k\) occupied nodes preceding the very last one, or all
+earlier ones if fewer. If any earlier node survives, its
+polynomial value has ternary order exceeding that at the last
+node by at least
+\[
+                 \sum_{h=1}^k(4h/q-9).
+\]
+To see this use \eqref{eq:ab-pair}. At most
+\(q((\tau+5)/4+1)+1\) nodes lie in any depth interval of
+length \(\tau\), by \(d\in[J_i-5,J_i]\) and the layer spacing.
+Thus the \(h\)-th preceding node has depth at least \(4h/q-9\)
+below the last. By (*) the last coefficient cannot compensate
+for this gain in \eqref{eq:interpolation}.
+
+All offsets lie in \([0,38]\) with common denominator
+\(1955\cdot3^{J_m}\). At the first surviving moment of order
+\(l\), the leading term of \(\sum_z a_z\ln(X+z)\) has size
+at least \(1/(lX^l(1955\cdot3^{J_m})^l)\).
+The remaining terms in \eqref{eq:log-expansion} total at most
+\(4(N+q)C(38/X)^{l+1}\) in absolute value. Thus (*) gives
+\(C^N\) distinct products before deletion.
+
+For each normalized node value the sum of absolute prime
+valuations is at most \(L/\ln2\). Indeed its reduced numerator
+and denominator have product at most
+\(115^2\cdot 2^{7m}3^{5m}(2^m X+34)\le\exp L\)
+using \(X\ge15\). The sum, over primes and edges, of
+absolute edge valuations is therefore below \(4NL\).
+Before deletion the rank is at most \(R\). Project onto
+independent valuation rows and append zero rows if necessary.
+The number of possibilities per row is at most one plus \(C\)
+times the sum of absolute valuations on that row. This proves
+\eqref{eq:ab-count} by arithmetic-geometric means.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ab-rank}]
+For independence take \(C=\lceil(10NL)^N\rceil\).
+Then \(R<N\) would imply \(C^N\le (5NCL)^{N-1}\), impossible.
+Here take \(k\) the least positive integer in the first
+inequality of (*), so \(k=O(\sqrt{N\ln(NL)})\).
+In the stated window the logarithm of the left side of the
+second inequality is \(O(N\ln H +m\sqrt{N\ln H})\),
+less than \(H\) for small enough \(c\) and large \(H\).
+This proves independence by applying the count before deletion.
+
+For the long-segment estimate, put \(\lambda=81/64\).
+Suppose along a sequence \(m\to\infty\) that
+\[
+ r+|\mathcal S|\le R_0=\left\lfloor
+        c_0 m/\sqrt{\ln m}\right\rfloor,\qquad
+ 0<c_0<\sqrt{\frac{q}{10\ln3}}\ln\lambda .
+\]
+Write \(G=\ln x_m\ge m\ln\lambda\).
+We may assume \(G\le m^2\), since otherwise the full-path
+starting logarithm is at least \(G-m\ln2\) and the independence
+result already contradicts the assumed rank bound.
+
+Put \(u=(\ln m)^{1/8}\). Retain only the final
+\(l=\lfloor R_0 u/q\rfloor\) steps, using local normalization.
+The local edge ratios belong to the full group. Here
+\(N=ql+\eta\sim R_0u\) and \(H\ge G-l\ln2=(1-o(1))G\).
+Orient each edge toward the newly introduced node, breaking
+the tie for \(T_0\) arbitrarily. Order the edges by nondecreasing
+terminal depth \(d_i\), breaking ties arbitrarily. Depth
+increases along each ordinary chain and each branch of
+updated coordinates. Each edge has its largest depth at the
+terminal node. We have
+\[
+    0\le d_i-d_{i-h}\le 5h/q+10\qquad(1\le h<i).
+\]
+Indeed replacing every terminal depth by the \(J\) at its
+layer shifts each sorted entry by at most five. The new list
+has \(q\) copies per positive layer, with layer increments at
+most five, and possibly one initial zero. The same comparison
+gives \(d_i=O(i+1)\) and \(d_i\gg i\) for large \(i\).
+
+Choose a constant \(\alpha\) with
+\[
+      \sqrt{2q/(5\ln3)}<\alpha<
+                    \frac{q\ln\lambda}{5c_0\ln3}.
+\]
+Set \(K=\lfloor\alpha\sqrt{\ln G}\rfloor\), \(D=5R_0/q\)
+and \(I=2K+10q\). Define integers
+\[
+ k_i=\left\lfloor\frac{KD}{\max(D,d_i+5)}\right\rfloor,\qquad
+ A_i=\sum_{h=1}^{k_i}(d_i-d_{i-h})\quad(i>I).
+\]
+Set \(A_i=0\) for \(i\le I\), and use exponents
+\(0,\ldots,C_i-1\) with \(C_i=3^{A_i}\).
+The gap bound gives
+\[
+               \max_i A_i\le (5/(2q)+o(1))K^2 .
+\]
+
+Take the last differing edge \(i\) in two different lists.
+Its terminal node has coefficient of magnitude strictly
+between zero and \(C_i\), since earlier edges did not use
+this node. It has maximal depth among the occupied nodes,
+and we may order it last. The \(k_i\) latest preceding
+terminal depths are positive, so no initial root vertex
+has greater depth than any of them. Consequently their
+depth differences from \(d_i\) sum to a lower bound
+\(A_i\) for the interpolation gain, even if some nodes are
+unoccupied. By \eqref{eq:interpolation}, vanishing through order \(k_i\)
+would force the terminal coefficient to be divisible by
+\(C_i\), a contradiction.
+
+For the Taylor estimate use exponent bound \(2\max_j C_j\)
+and common denominator \(1955\cdot3^{d_i+5}\), valid for all
+occupied nodes since their layers have \(J_j\le d_i+5\).
+The logarithm of the relative error bound is at most
+\[
+                  -H+KD\ln3+O(\ln G).
+\]
+By monotonicity of \(x/\sqrt{\ln x}\) for large \(x\),
+\(R_0\sqrt{\ln G}/G\le c_0/\ln\lambda+o(1)\).
+Thus the error tends to zero and the products are distinct.
+
+\paragraph{A sum over the depth increments.}
+Write \(\Delta_j=d_j-d_{j-1}\) for \(j>1\). All \(k_i\)
+tend to infinity uniformly, and \(k_{j+K}/k_j=1-o(1)\)
+uniformly for \(j\le N-K\), since the denominators in their
+definition are at least \(D\gg K\) and change by \(O(K)\).
+Expanding
+\(A_i=\sum_{t=0}^{k_i-1}(k_i-t)\Delta_{i-t}\),
+we obtain
+\[
+ \sum_i A_i
+   \ge \sum_{j=I+1}^{N-K}
+               \frac{k_{j+K}(k_{j+K}+1)}2\Delta_j
+   \ge (1-o(1))K^2D .
+\]
+For the first inequality use \(i=j,\ldots,j+k_{j+K}-1\)
+and \(k_i\ge k_{j+K}\). For the second, divide the sum with
+weights \(k_j^2\) by \(K^2D\). It tends to
+\(\int_0^\infty\min(1,x^{-2})\,dx=2\), by the right-endpoint
+sum at \(x=(d_j+5)/D\). The endpoints tend to zero and infinity,
+and the mesh is \(O(1/D)\). Monotonicity bounds the integration
+error by the mesh, and the floors have uniformly negligible
+relative effect.
+
+Project before deletion to \(R_0\) rows, padding with zeros.
+Every column has Euclidean norm at most \(4L=O(G)\).
+Apply Lemma~\ref{lem:variable-project} after sorting the ranges
+by size. The largest \(R_0\) terms of the \(A_i\) have sum
+at most \((1/2+o(1))K^2D\), by the maximum bound. Hence
+\[
+  (1/2-o(1))K^2 D\ln3
+     \le R_0\ln(4L)+\ln\binom{N+R_0}{R_0}
+     \le(1+o(1))R_0\ln G .
+\]
+This contradicts \(5\alpha^2\ln3/(2q)>1\).
+\end{proof}

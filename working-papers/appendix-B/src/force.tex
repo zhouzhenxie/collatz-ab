@@ -1,0 +1,279 @@
+\section{Common targets on a growing interval of lengths}
+\label{sec:force}
+
+For a positive legal path write \(C_i(k)=c_{[i,i+k)}\).
+We seek a single integer vector \(z\) and two positive targets
+\(t\in\mathbb Z\), \(u\in\mathbb Q\), satisfying
+\begin{equation}\label{eq:force}
+  \sum_i z_i x_i=t<2^{6L},\qquad
+  \sum_i z_i C_i(L+r)=u<1\quad(0\le r\le h).
+\end{equation}
+We impose no restriction on the frequencies of the two letters.
+Every support bound below refers to a single set of permitted indices
+for \emph{all} the target pairs on the path.
+
+\begin{theorem}\label{thm:force}
+Suppose that a legal path has at least \(19L+h\) blocks.
+All indices in \eqref{eq:force} may be taken in \([0,18L]\).
+\begin{enumerate}
+\item
+If \(\lgx x_0=o(L)\) and \(h=o(L)\), then as \(L\to\infty\)
+at least
+\[
+      2^{(12-5\lgx 3)L-o(L)}
+\]
+distinct pairs satisfy \eqref{eq:force}, with support size and
+\(\lgx(1+\|z\|_\infty)\) both \(O(\sqrt{L(h+1)})\).
+\item
+For all sufficiently large \(L\), if \(\lgx x_0\le L/20\) and
+\(0\le h\le\lfloor L/10000\rfloor\), at least \(2^{3L}\)
+distinct pairs satisfy \eqref{eq:force}, with
+\(\|z\|_\infty<2^{506H}\) and support size at most \(L/40\),
+where \(H=\max(32,h)\). Thus each fixed number of successive
+lengths admits an absolute coefficient bound depending only on
+that number.
+\end{enumerate}
+\end{theorem}
+
+The argument first imposes all the increment equations locally.
+A descent on the number of columns keeps the boundary sum from
+cancelling to leading order. This step allows us to use the same
+local construction at many different boundary heights.
+
+\subsection{Local cancellation with a surviving slope}
+
+Put \(s=2/3\). On a terminal word of length at least \(D+h-1\),
+write \(\epsilon_j=1\) for \(B\) and \(0\) for \(A\), and put
+\[
+ R_{r,j}=s^{\epsilon_j+\cdots+\epsilon_{j+r-1}}
+               (195+16\epsilon_{j+r}),\qquad
+ V_j=\lambda^j s^{-(\epsilon_0+\cdots+\epsilon_{j-1})}.
+\]
+Thus \(V_j\) is the slope of the first \(j\) terminal letters.
+For \(h=0\) there are no \(R\)-rows to impose.
+
+\begin{lemma}\label{lem:force-kernel}
+Let \(H=\max(32,h)\), \(D=2H\). There exists
+\(f\in\mathbb Z^D\), \(\|f\|_\infty<2^{2H}\), such that
+\[
+     \sum_{j<D} f_j R_{r,j}=0\quad(0\le r<h),\qquad
+     \left|\sum_{j<D} f_j V_j\right|\ge 2^{-14H}.
+\]
+\end{lemma}
+
+\begin{proof}
+For this proof extend the terminal word arbitrarily if necessary
+so that we may use all \(H\) rows. The \(V_j\) for \(j<D\)
+are unaffected. The entries of row \(r\) multiplied by \(3^r\)
+are integers in \([0,211\cdot 3^r]\). The \(2^{4H^2}\) input
+vectors with digits in \([0,2^{2H})\) have at most
+\[
+ \prod_{r<H}(212D\,2^{2H}3^r)
+     \le 2^{(2+1/2+(\lgx 3)/2)H^2}<2^{4H^2}
+\]
+images, since \(424H\le2^{H/2}\) for \(H\ge32\).
+Take a nonzero difference \(f\) killing all the rows.
+Choose such an \(f\) with the least possible last nonzero index
+\(d-1\) under the given coefficient bound.
+
+Suppose \(\sum_{j<d}f_jV_j=0\), necessarily \(d\ge2\).
+Set \(p_j=81\cdot 3^{\epsilon_j}\),
+\(q_j=64\cdot 2^{\epsilon_j}\).
+As \(V_{j+1}/V_j=p_j/q_j\), we have an integral expression
+\[
+  f=\sum_{j<d-1} k_j(-p_j{\bf e}_j+q_j{\bf e}_{j+1}).
+\]
+Indeed all \(V_j\) for \(j>0\) are divisible by \(p_0\) in
+\(\mathbb Z[1/2]\), so \(p_0\mid f_0\). Subtract the corresponding
+edge and divide the remaining slope equation by \(V_1\).
+Iteration proves the assertion, including the last coordinate.
+The coefficient recursion gives
+\[
+ p_j|k_j|\le \|f\|_\infty+(64/81)p_{j-1}|k_{j-1}|
+        \le (81/17)\|f\|_\infty ,
+\]
+with the previous term zero at \(j=0\).
+Then \(g_j=p_j k_j/81\) for \(j<d-1\) is a nonzero integer
+vector of norm at most \(\|f\|_\infty/17\).
+
+Let \(W_r=\sum_{j<d-1}g_jR_{r,j}\) for \(0\le r\le H\).
+These entries are available even at \(r=H\) since one column
+has been removed. From \(R_{r+1,j}=s^{\epsilon_j}R_{r,j+1}\)
+and \(q_js^{-\epsilon_j}=p_j/\lambda\), each row equation for
+\(f\) reads \(W_{r+1}=\lambda W_r\).
+The integer \(W_0\) is divisible by \(2^{6H}\), as
+\(W_H=(81/64)^H W_0\) has odd denominator. But
+\(|W_0|\le211D\,2^{2H}<2^{6H}\). Thus all \(W_r=0\).
+Padding \(g\) with zeros contradicts minimality of \(d\).
+The surviving slope has denominator dividing \(2^{7(D-1)}\),
+which gives the claimed lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:force-move}
+If \(x_a\ge2^{22H}\) and the path has at least
+\(a+D-1+L+h\) blocks, there is a vector \(v\in\mathbb Z^D\)
+of norm \(<2^{6H}\) satisfying
+\begin{align*}
+  2^{-15H} x_a &\le T:=\sum_{j<D} v_j x_{a+j}
+                  <2^{9H}x_a,\\
+   U&:=\sum_{j<D} v_j C_{a+j}(L+r)
+             \quad(0\le r\le h),\qquad |U|<2^{7H},
+\end{align*}
+where \(U\) is independent of \(r\).
+\end{lemma}
+
+\begin{proof}
+Use the terminal word starting at \(a+L\) in
+Lemma~\ref{lem:force-kernel}. Write \(B_i=b_{i+L}-b_i\)
+and let \(m,M\) be the minimum and maximum over
+\(i=a,\ldots,a+D-1\). Then \(M-m<D\) by sliding the window.
+With \(i=a+j\), put
+\[
+ v_j=f_j3^{B_i-m}2^{M-B_i},\qquad \Phi=2^M/3^m .
+\]
+Thus \(s^{B_i}v_j=\Phi f_j\) and
+\(\|v\|_\infty<2^{2H}3^{2H}<2^{6H}\).
+The consecutive differences of \(C_i(L+r)\) are
+\(\lambda^{-L-r}s^{B_i}R_{r,j}/243\), proving constancy.
+The upper bounds for \(|T|,|U|\) follow from
+\(x_{a+j}\le2^j x_a\) and \(C_i(k)\le4\).
+
+Let \(y_j=x_{a+L+j}\) and \(\xi=y_{D-1}/V_{D-1}\).
+The translation bound gives \(y_0\le\xi\le y_0+4\) and
+\(y_j=V_j\xi-e_j\), \(0\le e_j\le4\), by applying the
+remaining terminal suffix. Hence
+\[
+ T+U=\lambda^{-L}\Phi\left(\xi\sum_j f_j V_j-\sum_j f_je_j\right).
+\]
+The main term has magnitude at least \(2^{-14H}x_a\), because
+\(\Phi\ge s^{B_a}\) and
+\(\lambda^{-L}s^{B_a}y_0=x_a+C_a(L)\).
+Since \(\Phi\le 2^{M-m}\le2^{2H}\), the error is
+at most \(4D\,2^{4H}\le2^{5H}\). Subtracting this error
+and the bound for \(|U|\) gives \(|T|\ge2^{-15H}x_a\).
+Change the sign if needed.
+\end{proof}
+
+\subsection{Selecting comparable pairs}
+
+Put \(P=3^{5L}\), \(Q=2^{6L}\). For any integral vector
+satisfying the equalities in \eqref{eq:force}, with no sign or
+size restrictions, the \(r=0\) equation gives
+\begin{equation}\label{eq:force-lattice}
+               Pu\in\mathbb Z,\qquad Q\mid P(t+u).
+\end{equation}
+Indeed \(x_i+C_i(L)=m_{[i,i+L)}x_{i+L}\).
+For clarity we include the lattice argument.
+
+\begin{lemma}\label{lem:force-order}
+Fix \(0<\delta<1/10\) and put \(K=P^{1/2+\delta}\).
+For sufficiently large \(L\), given \(N\ge 32K\) distinct
+points \((t/Q,u)\) satisfying \eqref{eq:force-lattice} with
+\(t\in\mathbb Z\) in a translate of the half-open unit square,
+at least \(N^2/(68K^2)\) distinct differences lie in \((0,1)^2\).
+\end{lemma}
+
+\begin{proof}
+Every nonzero difference has maximum norm at least \(1/K\).
+Otherwise, writing the difference as \((t/Q,j/P)\), take
+\(X=Pt,\ Y=Pt+j\). Since \(\sqrt P<Q<P\), all of
+\(X,Y,X-Y\) are nonzero. Indeed each respective vanishing
+forces \(Q\mid j\), \(P\mid j\) or \(Q\mid t\).
+The forms \(X,X-Y\) at infinity and \(X,Y\) at two and three
+have product of absolute values bounded by
+\[
+        |Pt|\,|j|/(PQ)<P/K^2=P^{-2\delta}.
+\]
+Dividing the integral coordinates by their gcd cannot increase
+this product, and their primitive height \(T\) is at most \(P^2\).
+Normalizing by the local maximum norms therefore gives a product
+less than \(T^{-2-\delta}\). The Subspace Theorem
+\cite[(1.1)]{EF} leaves finitely many fixed rational lines.
+On each such line admitting a solution the positive constant
+\(|(X-Y)/X|\) would have to be less than \(1/K\), impossible
+for arbitrarily large \(L\).
+
+There are at most \(P\) points, since \(j=Pu\) takes at most
+\(P\) values and determines \(t\bmod Q\).
+Partition the square into \(b^2\) equal half-open squares,
+\(b=\lceil16K^2/N\rceil\le K\). By the spacing, each contains
+at most \((1+K/b)^2\le 4K^2/b^2\le N/(4b)\) points.
+One of the \(2b-1\) diagonals of constant difference between
+the two cell indices contains at least \(N/(2b)\) points.
+Subtract a fixed point of its first occupied cell from all
+points in later cells, in order of increasing first coordinate.
+Both components increase strictly between cells. We obtain
+at least \(N/(4b)\ge N^2/(68K^2)\) distinct differences.
+\end{proof}
+
+\subsection{Combining disjoint sets of starts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:force}]
+Use \(H,D\) as above and take a positive integer \(R\ge H\).
+Choose equally spaced logarithmic heights from
+\[
+   \tau=\max(\lgx x_0,22H)
+       \quad\hbox{through}\quad
+   6L-R-9H-4,\qquad\hbox{with spacing }R+26H+4,
+\]
+starting at \(\tau\). We will use parameters for which this
+interval is nonempty and \(H\le L/100\).
+For each height \(d\), choose the first index \(a\) with
+\(\lgx x_a\ge d\). The overshoot is at most one.
+These indices are at most \(18L-D\), since
+\((81/64)^{179}>2^{60}\) and \(18L-D>17.9L\).
+The sets of \(D\) consecutive starts beginning at the chosen
+indices are disjoint, since a single step increases the
+logarithm by at most one.
+
+For the \(n\) chosen sets take the respective vectors in
+Lemma~\ref{lem:force-move}, in order. Consecutive positive
+\(T\)'s have ratio at least \(2^{R+2}\), by the spacing and
+the two bounds for \(T\). The largest \(T\) is at most
+\(2^{6L-R-3}\). Multiply each vector by an independent integer
+digit in \([0,2^R)\) and sum. The resulting \(2^{Rn}\) values
+of \(t\) are distinct and in \([0,Q)\), by a geometric series
+and comparison at the last differing digit.
+All corresponding \(u\)'s have magnitude below \(n2^{R+7H}\).
+Retaining a most populated strip of the form \([j,j+1)\),
+\(j\in\mathbb Z\), gives \(N\) pairs with
+\[
+    \lgx N\ge Rn-R-7H-\lgx(2n),\qquad
+    n=1+\left\lfloor
+         \frac{6L-\tau-R-9H-4}{R+26H+4}
+       \right\rfloor .
+\]
+The vectors obtained by pairwise subtraction have norm
+\(<2^{R+6H}\) by disjointness and use at most \(2Hn\) starts.
+
+For the first assertion take \(R=\lceil\sqrt{LH}\rceil\).
+Then \(2Hn=O(\sqrt{LH})\) and
+\(\lgx N\ge6L-\lgx x_0-O(\sqrt{LH})\).
+Apply Lemma~\ref{lem:force-order} with any sufficiently small
+fixed \(\delta>0\), then let \(\delta\) tend to zero
+in the resulting lower exponent.
+
+For the second assertion take \(R=500H\). Since
+\(H\le L/10000\) for sufficiently large \(L\),
+\[
+ Rn\ge\frac{500}{527}(6L-L/20-509H-4),
+ \qquad 2Hn\le2H+12L/526<L/40 .
+\]
+Consequently \(\lgx N\ge5.53L\) eventually.
+Take \(\delta=1/200\) in Lemma~\ref{lem:force-order}.
+The lower exponent is at least
+\((11.06-5.05\lgx3)L-\lgx68>3L\) for sufficiently large \(L\).
+Both applications give the required positive targets.
+\end{proof}
+
+\paragraph{Scope of the conclusion.}
+The last length in \eqref{eq:force} strengthens
+\eqref{eq:force-lattice} to \(2^{6(L+h)}\mid P(t+u)\)
+by clearing additional odd factors. Hence the number of
+possible pairs is at most \(P/2^{6h}\), by counting positive
+multiples below \(PQ\). This leaves room for both lower bounds.
+The coefficients are signed and the windows themselves may overlap
+substantially. The result supplies no collisions between sums of
+disjoint windows with bounded multiplicities, nor a representation
+of one long translation by a fixed number of shorter ones.
+In particular it does not rule out an infinite positive path.

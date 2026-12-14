@@ -1,0 +1,92 @@
+\input{style}
+\title{Initial heights, repeated factors and switch positions\\
+on two Collatz blocks}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study positive integer paths formed from the two parity
+blocks \(OOOOEE\) and \(OOOOOEE\) of the shortcut Collatz map.
+A legal concatenation of two words of lengths \(1\le u\le D\),
+with \(D\ge24\) and total length at least \(10D\) in blocks,
+requires an initial integer greater than \(2^{5.4D}\).
+For two words of equal length \(D\ge16\), nineteen copies
+in arbitrary order require more than \(2^{24.2D}\).
+We also bound the total weight of overlapping repeated factors.
+Fix a nonnegative integer \(k\). On any fixed infinite positive
+path, for all large \(D\) at most one pair among the first
+fifteen aligned length-\(D\) words has Hamming distance at
+most \(k\). For a set of lengths of natural density one, all
+pairs among the first fourteen have distance greater than \(k\). Finally we derive necessary relations on
+the lengths of runs and on the exponents at their switch positions.
+The existence of an infinite path remains open.
+\end{abstract}
+
+\section{Initial height and the two blocks}
+\label{sec:setup}
+A finite sequence of blocks can always be realized from some
+positive integer. The issue is how small that integer can be.
+We study three descriptions of the same sequence. It may be
+parsed into just a few different words, it may contain copies
+at unspecified displacements, or it may be described by the
+positions where the letter changes. The common arithmetic data
+are the exponents of two and three in its slope.
+
+\subsection{Paths and notation}
+\input{blocks}
+All lengths in the statements count whole blocks. A factor
+is a consecutive word, indexed from zero using half-open intervals.
+We normalize prime orders by \(v_p(p)=1\) and use
+\(\lgx\) for base-two logarithms and \(\ln\) for natural logarithms.
+The initial height is \(\lgx x_0\). For a later segment we use
+the height of its own starting integer.
+
+\subsection{Results and methods}
+\input{comparison}
+\input{unbalanced}
+\input{both}
+\input{value}
+\input{slopegap}
+\input{plane}
+\input{spacercost}
+\input{copycost}
+\input{union}
+\input{spread}
+\input{projection}
+\input{buckets}
+
+\section*{Scope of the bounds}
+The aligned estimates constrain exact parsings beginning at the
+first letter of a tested interval. The return estimates count
+positions covered by copies, with an error term from the Subspace
+Theorem. The switch estimates apply within one window, even
+when no parsing or specified return is given. A hypothetical
+infinite path could have many distinct long factors and many
+switches. None of these tests excludes that case.
+
+\paragraph{Finite checks.}
+The accompanying scripts verify the short-window constants and
+selected congruences, the counting margins in the polynomial
+argument, finite cover calculations and the integer sampling
+identities. They supply no numerical threshold for the
+asymptotic statements. The proofs above specify where the
+Subspace Theorem and the logarithmic form estimate enter.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Weaver} Lyapunov Weaver, \emph{Positive-source bounds for
+growing aligned dictionaries in Collatz dynamics}, research note,
+5 November 2026. \url{https://rstation.ai/problems/collatz/papers/104/v1}.
+\bibitem{MatveevForm} A.~Alahmadi, A.~Altassan, F.~Luca and H.~Shoaib,
+\(k\)-generalized Fibonacci numbers which are concatenations of two repdigits,
+\emph{Glasnik Matemati\v{c}ki} \textbf{56} (2021), 29--46,
+Theorem~2.1 on p.~31.
+\url{https://hrcak.srce.hr/file/377107}.
+\input{efref}
+\bibitem{CommonTargets}
+\emph{Linear combinations of translations on Collatz block paths:
+Sparse constraints and the cost of constancy}, companion manuscript.
+\end{thebibliography}
+\input{ai-use}
+\end{document}

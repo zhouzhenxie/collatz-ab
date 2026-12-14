@@ -1,0 +1,216 @@
+\section{AB with a genuine B predecessor}
+\label{sec:local}
+
+Use the AB split convention, at threshold five. The reference
+suffix starting at column one has normalized integer input
+\(n\) with an actual B predecessor, so \(128n\equiv27\bmod243\).
+The prepended letter at column zero is A. We work after the
+second carry row vanishes. For finite references require
+\(4n<2^{E_{j-1}-6}\) at each tested split position \(j\),
+which suffices for the same calculation.
+Write \(E=E_j-6,\ J=J_j-4\), and \(N=n_j\) for the actual
+suffix state there. Put
+\[
+ L=N+27/115-49\cdot3^J/127,\qquad t=\lfloor v_2(L)/7\rfloor .
+\]
+Call a position marked if its surrounding letters are BA
+and \(E\equiv21\bmod54\). A loop is the alternative B with
+carry pair \((1,-3)\).
+
+\begin{theorem}\label{thm:local}
+A split of depth at least two must be at a mark. At a mark
+there are precisely \(t\) consecutive available loops.
+An alternative has length at most \(t+1\), with only its
+last letter allowed to depart from the loop.
+All split positions are spaced by at least eight, and those
+admitting loops by at least 25.
+
+Fix a sufficiently late prefix of length \(s\). Let \(M(T)\)
+count marks \(s\le j<T\) with \(t\ge T-j\), and \(W(T)\)
+count continuations to length \(T\) testing the crossing
+minor and all subsequent ones. For \(T>s\),
+\[
+       1+M(T)\le W(T)\le 2+M(T-1)+M(T).
+\]
+In particular unbounded widths are equivalent to unbounded
+overlap, with no trimming.
+\end{theorem}
+
+\begin{proof}
+Write \(d=d_{j-1}\) and \(x=C_{0,j-1}\).
+The incoming top digit \(u=[x/d]_{81}\) obeys
+\[
+       2^{E+6}u\equiv4-64n\equiv31\pmod{81},\qquad
+       x=[du]_{81}.
+\]
+Indeed the least AB prefix input \(c_j\) satisfies
+\(81c_j+4=64n+2^{E+6}u\), and similarly one column earlier.
+Here brackets denote least residues. Thus \(x>0\).
+
+From a state \((d,x,y)\) take a new radix \(e\) and a
+second-row binary digit \(0\le c<e\). With \(v=[y/d]_{243}\)
+the new carry pair is
+\[
+           X=[x/d]_{81}-c,\quad Y=v-[v+243c]_e.
+\]
+Require \(|xY-yX|\le5\). At the first difference \(y=0\)
+and the digit is uniquely determined by
+\[
+           N+3^Jc\equiv r_e\bmod e,\qquad
+                 (r_{64},r_{128})=(60,71).
+\]
+Indeed the suffix input changes by \(2^E c\) modulo \(2^E e\).
+Thus \(3^Jc\equiv\pm11\bmod64\) with plus for \(e=128\).
+In particular \(Y\ne0\) and \(x\le5\).
+
+Testing these conditions with \(E\equiv J\bmod2\) gives the
+following necessary records. Keep the full congruence
+modulo \(e\) for the exact first-step test.
+\[
+\begin{array}{rr|rr|rrrr}
+d&x&E\bmod54&J\bmod16&e&c&X&Y\\\hline
+64&1&20&12&128&59&-40&-1\\
+128&1&21&1&64&39&11&-5\\
+128&1&21&11&128&49&1&-3\\
+128&2&20&12&128&59&-40&-1\\
+64&4&18&12&128&59&17&-1\\
+128&5&52&12&128&59&-52&-1
+\end{array}
+\]
+Only the third row has any successors. Besides itself they
+are \((e,c)=(64,62),(128,62),(128,75)\), all terminal.
+For spacing two records \(g\) letters apart with \(b\) copies
+of B between their indices, including the first, their
+cost differences are \(6g+b,4g+b\). For \(0\le b\le g\)
+respect the first radix \(192-e\) and the last \(d'\).
+No pair matches below eight, and no pair of third rows
+below 25. These tests are reproduced by
+\texttt{check\_local.py}.
+
+At a mark \(u=50\), and \(\ell\) loop digits pack to
+\(-49/127\bmod128^\ell\). Comparing the changed endpoint
+with the B fixed point \(-27/115\) proves the loop count.
+For an exact test after \(\ell\ge1\) loops put
+\(R=(243/128)^\ell L\), \(Q=3^{J+5\ell}\).
+The next choice must satisfy
+\[
+ R+Q(c-49)\equiv
+   \begin{cases}0 & e=128,\\ -11 & e=64\end{cases}\pmod e.
+\]
+Indeed the alternate endpoint is
+\(R-27/115+49Q/127\). The A leaf can coexist only with
+the loop, exactly when the loop is available and
+\(-13Q\equiv11\bmod64\), or \(\ell\equiv11\bmod16\).
+For the other B choices the digit differences from A are
+zero or 13, neither possible. Thus a first difference
+before \(T-1\) contributes at most one word per mark
+counted in \(M(T-1)\), plus at most one more if also counted
+in \(M(T)\). Counting the reference and a possible new
+difference at \(T-1\) proves the bounds.
+\end{proof}
+
+\subsection{Finite realizations of arbitrarily large overlaps}
+\label{sec:local-realization}
+
+For a word \(V\) beginning with A, of binary cost at least
+\(7k\), write \(r(V)\) for its least normalized input.
+Define \(H_k(V)\) modulo \(m_k=2^{7k-2}\) by
+\[
+  3^{H_k(V)}\equiv (127/49)(r(V)+27/115)\pmod{2^{7k}}.
+\]
+This is well-defined. The right side is \(3\bmod8\)
+since \(r(V)\equiv60\bmod64\). Powers of three have
+order \(m_k\) and exhaust the units equal to 1 or 3 modulo
+eight. This follows from \(v_2(3^{2^i}-1)=i+2\) for \(i\ge1\).
+In particular \(H_k\) is odd. At a mark, \(k\) loops are
+available exactly for \(J\equiv H_k(V)\bmod m_k\).
+
+There is a uniform frequency bound on an infinite reference.
+Let \(2^{-6\delta}+2^{-7\delta}=1\). In any \(R\) consecutive
+positions the number of marks admitting \(k\) loops is at most
+\[
+             2^{(7k+6)\delta}(1+5R/m_k).
+\]
+Indeed stop each word when its binary cost first reaches
+\(7k\). The weights \(2^{-\delta E(V)}\) of these stopping
+words sum to one by the defining identity, and all costs
+are at most \(7k+6\). Each word allows one exponent class,
+while the increasing exponent varies by at most \(5R\).
+Thus on any one reference the upper density decreases at
+least as fast as \(O(2^{-7(1-\delta)k})\).
+
+\begin{theorem}\label{thm:local-realization}
+For every \(a,b\ge1\) there is a finite normalized positive
+integer trajectory, with a B predecessor at the chosen
+B suffix, whose AB reference has at least \(a\) distinct
+loop intervals covering a common level \(T\).
+The second row can be required zero for at least \(b\)
+columns before the first selected mark and through level \(T\).
+The initial integer and the prefix length may vary.
+\end{theorem}
+
+\begin{proof}
+First build a word \(V\) with a target level \(k\) letters
+from its start, extending it to binary cost at least \(7k\).
+At its start prescribe the incoming costs
+\((E,J)\equiv(21,H_k(V))\) modulo \((54,m_k)\)
+and a preceding B. This gives the first mark and all \(k\)
+loops there. Start with \(k=1\) and \(V=AA\).
+
+To add one earlier mark prepend a word \(U\) beginning
+with A and ending with B. Fix a prefix \(Z\) of \(U\)
+beginning with A of cost at least \(7k\). Require
+\[
+    E(U)\equiv0\pmod{54},\qquad
+    J(U)\equiv H_k(V)-H_k(Z)\pmod{m_k}.
+\]
+This is possible by adjoining letters between \(Z\) and
+the final B. The count vectors \((6,4),(7,5)\) generate
+exactly the pairs of integers of like parity, by determinant
+two. Both target residues are even, and the two letter counts
+can independently be increased by multiples of \(54m_k\).
+Let \(g=|U|\), extend \(UV\) on the right if necessary to cost
+\(7(k+g)\) or more, and prescribe the new initial costs by
+the same rule with \(k+g\). The new exponent reduces to
+\(H_k(Z)\) modulo \(m_k\). Thus the old start still has
+both prescribed costs, and every old congruence persists.
+Iteration gives the desired formal overlap.
+
+We now realize the final prescription by an actual integer.
+Prepend \(B^r F\) to this final \(V\), with \(F\) starting
+with A and ending with B, so long that
+\(E(F)>7k+7(b+1)+8\). Choose a positive \(r_0\) with
+\[
+  7r_0+E(F)\equiv21\pmod{54},\qquad
+  5r_0+J(F)\equiv H_k(V)\pmod{m_k}.
+\]
+Both multipliers are invertible in their moduli and the
+parities agree. Put \(z_*=115r(FV)+27\), which is odd.
+Take \(0<z<115\cdot243\cdot2^{7k}\) satisfying
+\[
+   z\equiv0\bmod243,\quad128^{r_0}z\equiv27\bmod115,
+   \quad243^{r_0}z\equiv z_*\bmod2^{7k}.
+\]
+These are coprime moduli. Increase \(r_0\) to \(r\) in steps
+\(q=\operatorname{lcm}(54,m_k,88)\). This preserves both
+costs and the condition modulo \(115\). Since \(v_2(q)=7k-2\),
+one has \(v_2(243^q-1)=7k\). Its powers exhaust the lifts
+of 1 modulo \(2^{7k}\) to any larger binary modulus, by
+successive squaring. We can therefore arrange
+\[
+           243^r z\equiv z_*\pmod{2^{E(FV)}} .
+\]
+Now \(n=(128^r z-27)/115\) is a positive integer.
+It has a positive B predecessor since \(243\mid z\).
+After \(i\le r\) B steps its state is
+\((128^{r-i}243^i z-27)/115\), an integer since
+\(243\equiv128\bmod115\). The last congruence then
+gives legality of \(FV\). Finally
+\(n<128^r243\cdot2^{7k}\), so even before the last
+\(b+1\) letters of \(F\) the prefix modulus exceeds \(4n\).
+This gives the required zero row and verifies the overlap.
+\end{proof}
+
+These examples rule out a uniform finite bound independent
+of the initial integer and onset. They do not supply a
+single infinite trajectory.

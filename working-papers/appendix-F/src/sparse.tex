@@ -1,0 +1,143 @@
+\section{One sparse vector for a prescribed set of lengths}
+\label{sec:sparse-same}
+
+We work on one positive integer path, possibly finite.
+Put \(J_i=4i+b_i\), \(E_i=6i+b_i\),
+\(C_i(k)=c_{[i,i+k)}\), and define
+\[
+ X(z)=\sum_i z_i x_i,\quad F(z)=\sum_i z_i S_i,\quad
+ U_k(z)=\sum_i z_i C_i(k).
+\]
+Here \(S_i=3^{J_i}2^{-E_i}\). The support bound below counts
+nonzero entries, separately from the greatest index used.
+
+\begin{theorem}\label{thm:sparse-same}
+Let \(\mathcal K\) be any set of \(q\ge1\) positive integers.
+Put
+\[
+ r=q+1,\qquad
+ M=12+\lceil\lgx(x_0+4)\rceil+\lceil\lgx(r+2)\rceil,\qquad
+ D=M8^{r+1}.
+\]
+Suppose \(\min\mathcal K\ge120D\) and the path exists through
+boundary \(\max\mathcal K+D+1\). There is an integer vector
+\(z\), supported on the \(q+3\) positions
+\(\{M8^j:0\le j\le r+1\}\), such that
+\[
+ X(z)=0,\qquad \|z\|_\infty\le2^{27D},\qquad
+ U_k(z)=U_{k+1}(z)\quad(k\in\mathcal K).
+\]
+In addition \(F(z)>0\), and
+\[
+         2^{-6D-1}<U_j(z)<1
+\]
+at every \(j\ge120D\) for which the path exists through
+boundary \(j+D\). For an infinite path put
+\(\xi=\lim_{i\to\infty}x_i/S_i\). Then
+\[
+          |U_j(z)-\xi F(z)|\le 2^{30D-j/3}.
+\]
+\end{theorem}
+
+The entries of \(z\) may depend on all the selected lengths.
+In particular, a union of disjoint windows of a total of
+\(q\) successive increments is covered by one vector. The
+constant value within a window may differ between windows.
+For a fixed starting integer and large \(N\) one can take
+\(q=\lfloor(\lgx N)/4\rfloor\) arbitrary lengths above \(N\),
+since \(D=O_{x_0}(N^{3/4}\ln\ln N)\).
+
+\begin{proof}
+Set \(s=2/3\), \(\epsilon_i=b_{i+1}-b_i\), and
+\(A_i=195+16\epsilon_i\). Since the one-letter normalized
+translation is \(A_i/243\), concatenation gives
+\[
+ C_i(k+1)-C_i(k)
+       =\lambda^{-k}s^{b_{i+k}-b_i} A_{i+k}/243 .
+\]
+Form an \(r\)-row matrix with column at \(i=M8^j\) given by
+\[
+          6^i\left(x_i,\ 
+              \big(s^{b_{i+k}-b_i-b_k} A_{i+k}\big)_{k\in\mathcal K}
+                  \right)^{\!t}.
+\]
+It is integral, since \(b_{i+k}-b_i-b_k\) is between \(-i\)
+and \(i\). Each entry has magnitude at most \(2^{4i+M}\)
+by \(x_i\le2^i x_0\) and \(A_{i+k}\le211\).
+In fact each is at most \(2^{4i}2^{M-\lceil\lgx(r+2)\rceil}\).
+The determinant expansion therefore bounds any minor using
+columns indexed by \(I\) by \(2^{5T}\), where \(T=\sum_{i\in I}i\).
+
+Scan left to right, retaining a column if it increases rank.
+At least two columns are not retained. For each such column
+at \(n\), choose independent rows on the previously retained
+columns. Cramer's rule gives an integral relation \(c\) on
+these columns and the column at \(n\). The last coefficient
+is a nonzero earlier minor, and all coefficients are bounded
+by the largest corresponding minor. Thus
+\[
+      0<|c_n|\le2^{5n/7},\qquad \|c\|_\infty\le2^{40n/7}
+\]
+since all earlier indices sum to at most \(n/7\).
+With \(v_i=6^i c_i\), the equations give
+\(X(v)=0,\ U_k(v)=U_{k+1}(v)\) for every selected \(k\),
+and \(\|v\|_\infty\le2^{9n}\).
+
+The slope sum \(F(v)\) is dyadic. At column \(i\),
+\(v_2(6^iS_i)=-5i-b_i\).
+The term at \(n\) has order at most \(-5n+5n/7<-4n\).
+Every earlier nonzero term has order at least \(-6n/8\).
+Hence
+\[
+  F(v)\ne0,\qquad -6n\le v_2(F(v))<-4n,\qquad
+          |F(v)|\le2^{11n},
+\]
+the size estimate following from \(S_i\le2^i\).
+
+Use two discarded columns at indices \(n_1<n_2=n\).
+The positive generator \(f\) of the additive group of their
+two slope sums has binary order between \(-6n\) and \(-4n\).
+Its odd numerator divides the odd numerator of the first
+slope sum and so is at most \(2^{17n_1}\). Thus
+\[
+             2^{-6n}\le f\le2^{17n/8-4n}=2^{-15n/8}.
+\]
+Clearing denominators by \(2^{6n}\) gives integers bounded
+by \(2^{17n}\). B\'ezout's identity gives an integral
+combination \(z\) of the two vectors, with multipliers at
+most \(2^{17n}\) in magnitude, for which \(F(z)=f\).
+Then \(\|z\|_\infty\le2^{27n}\), and the required homogeneous
+equations hold.
+
+For any admissible \(j\), decompose the prefix ending at \(j+i\)
+at positions \(i\) and \(j\) in turn. This gives
+\[
+  U_j(z)=m_j x_j f+
+     m_j\sum_i z_i S_i c_{[j,j+i)} .
+\]
+As \(m_j\le2^{-j/3}\), \(0\le c_W\le4\), the error after
+the main term is at most \(2^{29n-j/3}\).
+For \(j\ge120D\) this is at most \(2^{-11n}\), while
+\(1\le m_jx_j\le x_0+4\le2^M\) and \(n\ge M\).
+This proves the strict target bounds. On an infinite path
+\(m_jx_j=x_0+c_{[0,j)}\) increases to \(\xi\) with error
+at most \(4m_j\), giving the remaining estimate.
+\end{proof}
+
+\paragraph{A failure of unrestricted synchronization.}
+For any fixed finitely supported integer vector with \(X(z)=0\), a nonzero
+rational value \(U_k(z)=u\) can occur only finitely often.
+Indeed
+\[
+ U_k(z)=\sum_i z_i m_{[i,i+k)}x_{i+k}
+                     \quad\Longrightarrow\quad
+                  v_2(U_k(z))\ge 6k
+\]
+for integral coefficients. This also holds for any fixed
+finite menu by taking the union of the finite occurrence
+sets. Simultaneous increments can vanish at arbitrarily
+prescribed positions without entailing exact equality of
+the values across the gaps. In fact for \(0<U_k(z)<1\)
+its denominator divides \(3^{5k}\), so \(v_2(U_k(z))<5k\lgx3\).
+Thus it cannot coincide with a positive value at \(k'\)
+when \(6k'\ge 5k\lgx3\).

@@ -1,0 +1,266 @@
+\section{Simultaneous interval tests from both sides of a boundary}
+\label{sec:joint29}
+
+We count integers in a translated interval when some binary
+precision is supplied by the future and some ternary precision by
+the past. The two tests concern the same integer. A Chinese
+remainder character splits into two factors, with the complementary
+prime power helping to separate the frequencies on the other side.
+The argument works for any fixed translates of the two residue tests.
+
+For a chronological word \(V\) of binary and ternary costs
+\(H,J\), write the forward map on the original boundary as
+\((3^J x+t_V)/2^H\). Thus \(0\le t_V\le4\cdot3^J\).
+Let \(K^+_M\) be the binary residue set of
+\(-3^{-J}t_V\bmod 2^M\), stopping on reaching \(H\ge M\).
+Let \(K^-_K\) be the ternary residue set of \(2^{-H}t_V\bmod3^K\),
+reading words from the end and stopping on reaching \(J\ge K\).
+At zero precision use the unique class modulo one.
+
+Put \(\rho=\lgx3\), \(w=1.44721\) and
+\[
+ (a_m,b_m)=
+ \begin{cases}
+  (0,8+2/15),&m=0,\\
+  (\rho+(m-1)w,8-m),&1\le m\le8 .
+ \end{cases}
+ \qquad d_m=a_m+\rho b_m-\rho .
+\]
+For an interval of length \(X\ge3\), take
+\[
+ L=\left\lceil\frac{\lgx X}{d_m}\right\rceil,\quad
+ M=\lceil a_m L\rceil,\quad
+ K=\lceil b_m L\rceil+4(8-m)+4{\bf1}_{m=0}.
+\]
+
+\begin{theorem}\label{thm:joint29}
+Uniformly in the interval and in \(c_2\in\mathbb Z_2\),
+\(c_3\in\mathbb Z_3\), the number of integers \(x\) in that
+interval satisfying
+\[
+         x+c_2\bmod 2^M\in K^+_M,\qquad
+         x+c_3\bmod 3^K\in K^-_K
+\]
+is \(O(X^{\gamma_m})\), where
+\[
+\begin{array}{c|ccccc}
+ m &0&1&2&3&4\\ \hline
+ \gamma_m&0.09681&0.09789&0.09912&0.10038&0.10167\\[2pt]
+ m&5&6&7&8\\ \hline
+ \gamma_m&0.10300&0.10437&0.10577&0.10720
+\end{array}
+\]
+The constants are ineffective.
+\end{theorem}
+
+With \(c_2=c_3=0\) this applies to boundaries with future
+binary cost at least \(M\) and past ternary cost at least \(K\).
+For example \(m=1\) needs only
+\(\frac17\lgx X+O(1)\) future bits and
+\(\log_3 X+O(1)\) past trits. For \(m=4\) the requirements
+are below \(0.555\lgx X+O(1)\) and \(0.594\log_3 X+O(1)\).
+Neither individual modulus in this last example even reaches \(X\).
+The row \(m=0\) improves the long-past exponent \(0.098\)
+in \emph{Long pasts and small power quotients on expanding
+Collatz paths}, also reducing the required past precision
+from \((92/77)\log_3 X+O(1)\) to
+\((122/107)\log_3 X+O(1)\).
+The row \(m=8\) recovers the forward eighth-moment estimate.
+
+\subsection{A common eighth moment}
+
+Use the independent letter laws \(2^{-\delta e}\)
+and \(3^{-\theta f}\) on the future and past, respectively,
+where \((e,f)=(6,4),(7,5)\) and each pair of probabilities
+sums to one. Use independent words for the two residue sets.
+A string stops at ternary cost \(L\), in the reading direction
+of its side. Its shape \((H,J)\) has \(L\le J\le L+4\).
+For a fixed shape let
+\[
+ F(u)=\sum_V p_V\exp(2\pi\mathrm i t_V u),\qquad
+                 E=\int_0^1 |F(u)|^8\,du ,
+\]
+using unnormalized cylinder masses and chronological translations.
+The following estimates will be used:
+\begin{equation}\label{eq:joint29}
+ \begin{array}{c|cc}
+ &E& 2^H E\\ \hline
+ \mbox{future}&\ll 2^{-0.72011 L}&\ll 2^{0.72710 L}\\
+ \mbox{past}&\ll 2^{-0.72074 L}&
+ \end{array}
+\end{equation}
+
+Here are the details for checking the three finite inequalities.
+The first two use the two-trit calculation of the forward
+eighth-moment argument. We include the third with its own
+certificate. An equality between two sums of four translations
+is an equality for the numerators \(U_V\) of the inverse maps
+in the coordinate \((17x+65)/3888\), since
+\[
+ 17t_V=65(3^J-2^H)-3888U_V,\qquad
+ U_V=\sum_{\mbox{letters B}}2^{H-h-7}3^j ,
+\]
+where \(h,j\) are the costs strictly following that B.
+This follows by composing the two inverse maps
+\(64z/81,(128z+1)/243\).
+Relax to congruence of the numerator sums modulo \(3^J\)
+and read all eight words from the end.
+Each next letter has an offset to its next undecoded trit.
+Initially the eight offsets vanish. At each pair of trits let
+\(a,b\) be the numbers of offsets zero and one. At those
+offsets read \(a+b\) bits, B meaning one. The required
+weighted bit sum has a prescribed value modulo nine,
+with coefficients in \(\{1,2,4,5,7,8\}\) on the first
+group and \(\{3,6\}\) on the second, by the formula for \(U_V\).
+Use arbitrary coefficients of these types on impossible choices.
+
+A state is the sorted list of eight offsets in \(\{0,\ldots,4\}\).
+If \(i,j\) bits are one in the two groups, remove those groups,
+reduce the other offsets by two and insert
+\(a-i\) twos, \(i+b-j\) threes and \(j\) fours.
+For each line below the supplied positive vector \(V\)
+satisfies, for every state \(s\), coefficient list and target,
+\[
+ \sum_{\mbox{admitted bits}}p^{a+b-i-j}q^{i+j} V(s')
+                       \le \kappa^2 V(s).
+ \qquad
+ \begin{array}{c|rrr}
+  &10^5p&10^5q&10^5\kappa\\ \hline
+  \mbox{future}&52670&47332&60705\\
+  \mbox{tilted future}&88581&86808&165530\\
+  \mbox{past}&53860&46141&60678
+ \end{array}
+\]
+Here \(p,q\) majorize the two letter probabilities, tilted by
+\(2^{e/8}\) in the middle row. On a fixed shape the tilt
+contributes \(2^H\) across the eight words.
+Iterate for \(\lfloor J/2\rfloor\) steps, before imposing
+the stopping and shape restrictions. No legal word runs out
+at a queried position and the remaining completions cost a
+bounded factor. Thus each bound follows from
+\(O(\kappa^J)\). The file \texttt{joint\_trits.json}
+contains the vectors and \texttt{check\_joint.py} checks
+all 393822 state, coefficient-histogram and target combinations
+per row, as well as the scalar inequalities.
+
+\subsection{Separation at both primes}
+
+Fix preceding costs \(h,j\) on the side of a string of
+costs \(H,J\), with costs measured in the reading direction.
+For an integer frequency \(0\le z<Q=3^L\) on the Chinese
+remainder modulus \(2^M3^K\), the two possible factors of a
+string are \(F(\pm u_z)\) with
+\[
+ u_z=\frac{[z q^{-D}]_{p^R}}{p^R},\qquad
+ \begin{array}{c|cc|cc}
+ &p&q&R&D\\ \hline
+ \mbox{future}&2&3&M-h&K+j+J\\
+ \mbox{past}&3&2&K-j&M+h+H .
+ \end{array}
+\]
+Brackets denote the least nonnegative residue.
+Indeed the Chinese remainder coefficients on the two sides
+are \(3^{-K}\) and \(2^{-M}\), respectively. The preceding
+multiplier and the denominator of the current translation
+give the other powers. On the future side the translation
+has negative sign.
+
+Every used entrance has \(R>0\) for large \(L\).
+On the past side \(R\ge L\). We also have \(q^D\ge Q\).
+For the past this follows from \(M\ge\rho L\) when \(m>0\).
+For \(m=0\) put a preliminary string of ternary threshold
+\(\lceil2L/15\rceil\) before the eight past strings,
+so \(D\ge(7/5)(17/15)L>\rho L\).
+
+Put \(\epsilon=10^{-6}\).
+In any sequence of at most \(p^R\) consecutive frequencies
+in \([0,Q)\), each of the \(Q\) equal half-open bins of
+the unit interval contains at most \(2^{\epsilon L}\) points
+\(u_z\) for large \(L\). Otherwise split the frequency
+range and that bin each into \(\lceil2^{\epsilon L/3}\rceil\)
+equal parts. Two members in one box give integers
+\[
+ q^D v\equiv d\pmod {p^R},\qquad
+ 0<|d|\le Q\,2^{-\epsilon L/3},\qquad
+ 0<|v|\le p^R Q^{-1}2^{-\epsilon L/3}.
+\]
+The points are distinct on the indicated frequency range.
+For \(A=q^D v,B=d\) use the coordinate forms at infinity
+and \(q\), and \(A,A-B\) at \(p\).
+Their product in the respective absolute values is at most
+\[
+                     |vd|p^{-R}\le 2^{-2\epsilon L/3}.
+\]
+The logarithmic height is \(O(L)\). Primitive reduction
+does not increase the product. The Subspace Theorem
+\cite[(1.1)]{EF} therefore restricts such pairs to finitely
+many rational lines, whereas \(0<|B/A|\le2^{-\epsilon L/3}\).
+This proves the claim.
+
+The polynomial \(F^4\) has degree \(O(Q)\). On each bin bound
+its squared supremum by its mean square there plus the integral
+of the absolute derivative of its square modulus.
+Summing, Cauchy--Schwarz and Parseval give \(O(QE)\).
+Partitioning the frequency range into at most \(1+Q/p^R\)
+consecutive parts now gives
+\begin{equation}\label{eq:joint29-f}
+ Q^{-1}\sum_{z<Q}|F(\pm u_z)|^8
+                   \ll 2^{\epsilon L}(1+Q/p^R)E.
+\end{equation}
+
+\subsection{Combining the two directions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint29}]
+Use \(m\) future strings and \(8-m\) past strings, with
+the preliminary string only for \(m=0\).
+The past strings fit by the choice of \(K\).
+At the last future entrance
+\[
+ R\ge \rho L-(m-1)(1.5-w)L-O(1)>0
+\]
+as every string costs at most \(1.5(L+4)\) bits.
+All earlier future entrances have \(R\ge\rho L\).
+If the final string crosses precision \(M\), reading the
+whole string still gives its exact residue. The unused
+tail has a factor of modulus at most one.
+
+For each list of shapes the unnormalized Fourier coefficient
+factors into the indicated eight factors and factors of modulus
+at most one, by independence and composition. The shapes
+specify all preceding costs. Use H\"older with eighth powers
+and \eqref{eq:joint29-f}. The only possible extra loss,
+apart from \(2^{\epsilon L}\) and constants, is the term
+\(Q/2^R\) at the last future entrance. It is bounded by
+\[
+             2^{H_1+\cdots+H_{m-1}-(m-1)wL},
+\]
+where the \(H_i\) are the earlier future binary costs.
+In this term use the tilted estimate of \eqref{eq:joint29}
+for those earlier strings. Since \(w=0.72710+0.72011\),
+this gives exactly the same bound as the unweighted term.
+Summing the polynomial number of shape lists bounds the
+mean absolute Fourier coefficient over \(z<Q\) by
+\[
+ \ll L^9\,2^{(\epsilon-(0.72011m+0.72074(8-m))/8)L}.
+\]
+
+Translate the Chinese remainder law by the negatives of
+the two offsets. The interval of integers modulo \(2^M3^K\)
+is contained in an arc of relative length \(1/Q\), since
+\(2^M3^K\ge XQ\). Center the Fej\'er kernel of order \(Q\)
+on this arc. It is at least \(4Q/\pi^2\) on the arc and its
+Fourier coefficients have magnitude at most one.
+Thus the preceding mean bounds the mass of the interval
+up to a constant. Every hit supplies a distinct Chinese
+remainder class of probability at least
+\(2^{-\delta(M+6)}3^{-\theta(K+4)}\), by independent
+first crossings at \(M,K\).
+The exponent before the polynomial factor is therefore
+\[
+   \frac{\delta a_m+\theta\rho b_m+\epsilon
+                   -(0.72011m+0.72074(8-m))/8}{d_m}
+       <\gamma_m .
+\]
+The strict inequalities follow from
+\(\delta<0.154163,\ \theta<0.140812,\ 1.58496<\rho<1.58497\).
+\end{proof}

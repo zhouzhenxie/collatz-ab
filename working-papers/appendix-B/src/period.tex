@@ -1,0 +1,199 @@
+\subsection{The sharp asymptotic period bound}
+\label{sec:sharp-period}
+
+We sharpen the period estimate of Theorem~\ref{thm:kernel-period}.
+Our argument is related to the independent-coordinate method in
+Higham's work on binary circulants of odd squarefree order
+(P. Higham, \emph{Minimum Rank and Optimal Selector
+Structures of Binary Circulants}, web manuscript, 28 November
+2026, \href{https://movieblow.com/2026/11/28/minimum-rank-and-optimal-selector-structures-of-binary-circulants/}{author's page}).
+Here the sequence itself takes powers of a rational number,
+and its successive ratios have two possible values. This last
+condition forces a factor of two in the Fourier cost of
+independent coordinates. All logarithms in this subsection
+are natural.
+
+\begin{theorem}\label{thm:sharp-period}
+Let \(s=2/3\). Among positive two-sided sequences \(Y\) with
+periodic ratios \(Y_{n+1}/Y_n\in\{1,s\}\), annihilated by a
+nonzero rational polynomial of degree at most \(D\) under the
+forward shift, the largest least period \(p\) of the ratios
+satisfies
+\[
+     \max\log p=\left(\tfrac12+o(1)\right)
+                       (D\log^2 D)^{1/3}.
+\]
+The lower bound allows integer annihilators with coefficient
+norm \(2^{O(D)}\).
+\end{theorem}
+
+\begin{proof}
+Normalize by \(Y_0=1\). Write the frequency of \(s\) as \(a/b\)
+in lowest terms and put \(V_n=s^{-an/b}Y_n\). Then \(V\) has
+least period \(p\), since any period of \(V\) is a period of
+the ratios. Write \(\Omega\) for its Fourier support on
+\(\mathbb Z/p\mathbb Z\), with
+\(\zeta_j=\exp(2\pi\mathrm i/j)\). Each \(k\in\Omega\)
+gives a root \(s^{a/b}\zeta_p^k\) of the annihilator by
+independence of distinct exponentials. In particular
+\(|\Omega|\le D\). The positive mean gives the root
+\(s^{a/b}\), of degree \(b\) by taking norms at two. Thus
+\(b\le D\).
+
+\paragraph{Galois symmetry.}
+The set \(\Omega\) is invariant under multiplication by units
+modulo \(24p\) congruent to one modulo 24.
+To see this, put \(K=\mathbb Q(\zeta_{24p})\), \(r=s^{1/b}\)
+and \(d=[K(r):K]\). The relative norm of \(r\) equals
+\(s^{d/b}\) times a root of unity. Hence \(s^{d/b}\) lies in a
+cyclotomic field. Its degree is \(b/\gcd(d,b)\), again by taking
+norms. That degree is at most two because a real subfield of an
+abelian extension is Galois and the radical has at most two
+real conjugates. Since \(\sqrt{s}=\sqrt6/3\in\mathbb Q(\zeta_{24})\),
+the minimal polynomial over \(K\) is therefore
+\(X^{b/c}-s^{1/c}\), \(c=\gcd(2,b)\). Every indicated
+automorphism extends fixing \(r\), hence fixes each value of
+\(V\). Applying it to the Fourier coefficients gives the
+claimed symmetry. For every prime power \(q^e\Vert p\), some
+\(k\in\Omega\) is prime to \(q\), or \(p/q\) would be a period.
+The symmetry gives at least \(\varphi(q^e)/8\) frequencies,
+so \(q^e\le16D\).
+
+\paragraph{Independent prime coordinates.}
+Take \(y=(D\log D)^{1/3}\) for large \(D\). Discard primes
+\(q\mid p\) with \(q\le y\) or \(q\mid b\), at total cost
+\(O(\pi(y)\log D+\log^2 D)=O(y)\) in \(\log p\).
+Discard also primes \(q>y\) with \(q^2\mid p\), and both
+members of every pair of primes greater than \(y\) simultaneously
+dividing the order of a character in \(\Omega\).
+These last two operations discard \(O(D/y^2)\) primes.
+Indeed each such orbit under the indicated symmetry costs
+at least \(y(y-1)\) or \((y-1)^2\) frequencies respectively,
+by independent conjugation at primes greater than three,
+and no orbit can involve three large primes since
+\((y-1)^3>D\). Their contribution to \(\log p\) is \(O(y)\).
+
+For each remaining prime \(q\) set
+\[
+ N_q=|\{k\in\Omega:q\nmid k\}|,\qquad
+ A_q=\{n: V\mbox{ varies on }n+\langle p/q\rangle\},
+ \qquad B_q=A_q\cup(A_q-1).
+\]
+Then \(\sum_q N_q\le D\). We show that the \(B_q\)'s are
+disjoint. For two remaining primes \(q,l\), every mixed
+difference along the corresponding subgroups vanishes by
+Fourier inversion. Thus each rectangle in those coordinates
+has equal diagonal sums. All four corner values are powers of
+\(s\) up to a common factor, since \(b\mid p/q,p/l\).
+An unordered pair of integral powers of \(s\) is determined
+by its sum, whose order at three is the negative of the
+larger exponent, even for equal powers. Hence two sides from
+one corner cannot both vary, proving \(A_q\cap A_l=\varnothing\).
+If \(n\in A_q\) and \(n+1\in A_l\), then on the entire
+two-coordinate grid based at \(n\) the values of \(V\) vary
+only with the first coordinate, and on its translate by one
+only with the second. This follows from the vanishing mixed
+differences. Their pointwise ratios take at least three values,
+since each positive factor independently takes at least two.
+This contradicts \(V_{n+1}/V_n\in s^{-a/b}\{1,s\}\) and proves
+disjointness.
+
+\paragraph{Two adjacent positions.}
+Suppose at least two primes remain, the other case giving
+\(\log p=O(y+\log D)\). We claim
+\begin{equation}\label{eq:prime-activity}
+            |B_q|/p\ge 2(q-1)/N_q.
+\end{equation}
+Work in the two coordinates modulo \(q\) and \(M=p/q\).
+Fix the first coordinate so that the difference
+\(V_{n+p/q}-V_n\) gives a nonzero function \(f\) of the
+second. Its Fourier support has size \(d'\le N_q/(q-1)\),
+since the difference kills frequencies divisible by \(q\)
+and all primitive first-coordinate conjugates occur for
+each remaining second-coordinate frequency.
+Let \(U\) be the union of the supports of \(f(t)\) and
+\(f(t+1)\). All \(q\) points above each \(t\in U\) belong to
+\(B_q\). The two functions are independent, since otherwise
+\(f\) is nowhere zero and \(B_q\) is the whole group.
+The intersection of the coordinate space supported on \(U\)
+and the space spanned by the \(d'\) Fourier characters thus
+has dimension at least two. The trace of the product of their
+orthogonal projections is \(|U|d'/M\), since normalized
+characters have constant modulus. This trace is at least the
+intersection dimension, by completing an orthonormal basis
+of the intersection inside the coordinate space.
+This proves \eqref{eq:prime-activity}. Cauchy--Schwarz now gives
+\[
+   \left(\sum_q\sqrt{q-1}\right)^2
+      \le \sum_q\frac{q-1}{N_q}\sum_q N_q\le D/2 .
+\]
+By the prime number theorem and partial summation,
+\(\sum_{q\le x}\sqrt{q-1}\sim 2x^{3/2}/(3\log x)\), over primes.
+Take \(x=(1+\delta)(D\log^2 D)^{1/3}/2\) for fixed \(\delta>0\).
+The sum through \(x\) exceeds \(\sqrt{D/2}\).
+Since \(\log q/\sqrt{q-1}\) is eventually decreasing, exchanging
+the weight of any selected primes above \(x\) for the available
+weight below \(x\) can only increase total log weight, allowing
+fractions of primes. Thus \(\log p\le (1+o(1))x+O(y)\).
+Let \(\delta\) tend to zero.
+
+\paragraph{Sharpness.}
+Fix \(0<\epsilon<1/2\) and take all primes \(q\in[\epsilon x,x]\).
+Put \(S=\sum_q\sqrt q\). Assign to each prime a disjoint
+residue class \(j\equiv c_q\pmod{m_q}\) with
+\[
+       m_q\le (1+O(\epsilon))S/\sqrt q,\qquad m_q<\epsilon x.
+\]
+Here is a construction. Split the primes into a fixed number
+of groups by intervals in \([\epsilon x,x]\) with fixed
+positive relative lengths and endpoint ratios at most
+\(1+\epsilon\). Put \(H=\lfloor\sqrt x\rfloor\). Give each
+group \(G\) exactly
+\(h_G=\lfloor H\sum_{q\in G}\sqrt q/S\rfloor\) distinct
+classes modulo \(H\), disjoint across groups. Each assigned
+class splits into \(\lceil |G|/h_G\rceil\) classes with common
+modulus \(m_q=H\lceil |G|/h_G\rceil\). There are enough classes
+to give each prime its own. The stated estimates follow since
+\(h_G\) and \(|G|/h_G\) tend to infinity for fixed \(\epsilon\)
+by the prime number theorem, and all moduli are
+\(O_\epsilon(x/\log x)\).
+
+Form letter pairs indexed by \(j\in\mathbb Z\), taking \(BA\)
+if \(j\equiv c_q\pmod{m_q}\) and \(q\mid j\) for some assigned
+prime, and \(AB\) otherwise. Set \(Y_{2j}=s^j\) and prescribe
+its ratios by these letters. The least period is even by the
+frequency. Every assigned prime divides the period on pairs.
+Otherwise a multiple of that period divisible by all moduli
+would preserve the class for \(q\) while changing its test
+\(q\mid j\), impossible by coprimality. Consequently
+\(\log p\ge(1-\epsilon+o(1))x\).
+
+Subtracting the sequence for the constant pair \(AB\) leaves
+a sum of corrections at odd positions, one per prime.
+The baseline is killed by \(3T^2-2\), and the correction for
+\(q\) by \(3^{m_q q}T^{2m_q q}-2^{m_q q}\).
+The product \(Q\) annihilates \(Y\), with coefficient norm
+\(2^{O(\deg Q)}\) and
+\[
+  \deg Q=2+2\sum_q m_q q
+  \le 2+2(1+O(\epsilon))S^2
+  \le (1+O(\epsilon)+o(1))\frac{8x^3}{9\log^2 x}.
+\]
+Taking \(x=(1-\delta)(D\log^2 D)^{1/3}/2\), with \(\epsilon\)
+sufficiently small in terms of \(\delta>0\), makes this at
+most \(D\). Letting \(\delta\) tend to zero proves sharpness.
+\end{proof}
+
+These examples also occur for constant translation sums on
+arbitrarily long finite legal paths. For the product polynomial
+\(Q\) multiply by \(64X-81\), put \(D'=\deg Q+1\), and take
+\(z_i=3^{b_{D'}}s^{b_i}[X^i]\big((64X-81)Q(X)\big)\).
+This is integral with \(z_0z_{D'}\ne0\), and its polynomial
+\(P_z\) annihilates \(a=(243-48T)Y\). Hence \(U_z(k)=U_z(0)=0\)
+whenever defined. Moreover \(\sum z_i S_i=P_z(\lambda)=0\),
+and \(\sum z_i x_i=0\) follows by summing
+\(x_i=S_i(x_0+C_0(i))\), because
+\(v_i=\lambda^i C_0(i)\) satisfies
+\((T-\lambda)v=\lambda a/243\), so \(P_z(T)v=0\).
+The zero target matters here. This sharpness statement imposes
+no positive-target condition and concerns finite realizations.

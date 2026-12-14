@@ -1,0 +1,82 @@
+\section{A two-dimensional array of carries}
+\label{sec:carry}
+Use the coordinate \(n=(x-911)/3888\) on a positive infinite path
+after deleting two initial letters and restarting at index zero.
+Indeed \(x\equiv -1\bmod16\) before a letter, and
+\(x'+1/4=(p/d)(x+1)\) at every letter with slope \(p/d\).
+Thus \(x'\equiv-1\bmod3\), and after the second letter
+\(x'\equiv-1/4\bmod243\). The rules in this coordinate are
+\[
+ n_{i+1}=(p_i n_i+t_i)/d_i,\qquad
+ (p_i,d_i,t_i)=
+ \begin{cases}
+ (81,64,4)&(w_i=A),\\
+ (243,128,27)&(w_i=B).
+ \end{cases}
+\]
+Conversely integrality at each step recovers legal positive
+boundaries \(x_i=911+3888n_i\) from nonnegative \(n_i\).
+In fact the required \(n_i\) classes are \(60\bmod64\) and
+\(71\bmod128\), respectively. Write \(p_i=3^{f_i},d_i=2^{e_i}\),
+and use \(J_i=\sum_{l<i}f_l,\ E_i=\sum_{l<i}e_l\).
+For this section even a finite path is taken in the \(n\)
+coordinate with integral input and output.
+
+\begin{proposition}\label{prop:carry}
+Every nonempty finite or infinite word generates an integer array
+\(C_{ij}\), \(i\le j\) in the word, by the following rules.
+Start with \(C_{ii}=t_i\). At each cell determine two digits by
+\[
+ C_{ij}=d_j a_{i,j+1}-p_i b_{ij},
+ \qquad 0\le a_{i,j+1}<p_i,\quad 0\le b_{ij}<d_j.
+\]
+Then use \(C_{ij}=a_{ij}-b_{i+1,j}\) for \(i<j\), working with
+successively larger differences \(j-i\).
+An infinite word is realized from a nonnegative integer \(n_0\)
+if and only if \(C_{0j}=0\) for all sufficiently large \(j\).
+In that event there is \(\xi>0\) such that
+\[
+ C_{ij}=0\quad\Longleftrightarrow\quad
+ \left\{\xi\,3^{J_i}2^{-E_{j+1}}\right\}
+                      <1/\max(p_i,d_j)
+\]
+at every cell, with braces denoting the fractional part.
+\end{proposition}
+
+\begin{proof}
+Take first a finite word of length \(m\). It has a realization
+since each additional input class lifts uniquely through the
+preceding odd numerator. Take any such realization and
+\(\xi=n_m/S_m\), where \(S_i=3^{J_i}/2^{E_i}\).
+Then \(y_i=\xi S_i-n_i\) satisfies
+\[
+ y_i=(t_i+d_i y_{i+1})/p_i,\qquad 0\le y_i\le1/4,
+\]
+by backward iteration from zero. For an infinite realization
+use \(\xi=\lim n_m/S_m\), which exists since these quantities
+increase and are bounded by \(n_0+1/4\). In either case
+\[
+ q_{ij}=\left\lfloor\xi 3^{J_i}2^{-E_j}\right\rfloor
+ =\left\lfloor n_i/2^{E_j-E_i}\right\rfloor
+ =\left\lfloor n_j/3^{J_j-J_i}\right\rfloor\qquad(i\le j).
+\]
+Define \(a_{i,j+1}=q_{i+1,j+1}-p_i q_{i,j+1}\) and
+\(b_{ij}=q_{ij}-d_j q_{i,j+1}\). These are the ternary and
+binary digits grouped according to the letter sizes. With
+\(z=\{\xi3^{J_i}2^{-E_{j+1}}\}\) they equal
+\(\lfloor p_i z\rfloor,\lfloor d_j z\rfloor\), respectively.
+The equations for the array follow by expanding
+\(C_{ij}=d_j q_{i+1,j+1}-p_i q_{ij}\).
+Coprimality gives uniqueness of both digits and hence
+independence of the chosen realization. In particular every
+infinite word has a consistent array by taking finite prefixes.
+
+A zero occurs precisely when both digits vanish, giving the
+fractional condition. In any infinite realization the first
+row is therefore eventually zero. Conversely the least
+nonnegative start of the length-\(m\) prefix equals
+\(\sum_{j<m}2^{E_j}b_{0j}\), since the legal input is a single
+class modulo \(2^{E_m}\). Eventual zeros make these least
+starts constant, proving sufficiency.
+\end{proof}
+

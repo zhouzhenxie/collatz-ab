@@ -1,0 +1,90 @@
+\subsection{The finite cutoff and intervals without splits}
+\label{sec:finite-cutoff}
+
+We record a correction to the finite cutoff in the first
+version of the overlap argument. Use the AB reference of
+Section~\ref{sec:local}, obtained by
+prepending A to a suffix with normalized input \(n\) and a genuine
+B predecessor. Write \(F_i=2^{E_i-6}\) for \(i\ge1\).
+Since the suffix starts with B, its next input is
+\((243n+27)/128\). For \(i\ge2\) the quotient formula of
+Proposition~\ref{prop:carry} gives
+\[
+ C_{1i}=d_i\left\lfloor\frac{243n+27}{d_i F_i}\right\rfloor
+           -243\left\lfloor\frac{n}{F_i}\right\rfloor .
+\]
+Thus \(4n<F_i\) suffices for this carry and all subsequent
+ones to vanish. Under \(n<F_{j-1}\) the digit \(b_{1,j-1}\)
+is zero, but vanishing of the carry at that column requires
+\(243n+27<d_{j-1}F_{j-1}\). The distinction matters if one
+uses the size condition alone.
+
+For example, take the suffix
+\texttt{BBAAABBAABABABBABBABAB}.
+Starting with its B predecessor the first four normalized
+inputs are
+\[
+\begin{aligned}
+  &1052982994484801087098983814732670607431,\\
+ n={}&1999022403592239563789477085781554356295,\\
+  &3795019094319642296881585405038419598279,\\
+  &7204606561872445922986134792377624706108.
+\end{aligned}
+\]
+At \(j=22\) we have \(n<F_{21}=2^{131}\), but the first
+two carry pairs at columns 21 and 22 of the AB reference
+are \((53,128)\) and \((35,0)\). This example fails the
+crossing minor bound. In fact, if the reference itself
+passes that bound at \(j-1\), then \(n<F_{j-1}\) already
+suffices. It gives \(C_{1j}=0\) and \(C_{0j}\ne0\), the latter
+by \(4-64n\equiv31\bmod81\) and \(b_{1j}=0\).
+Any nonzero \(C_{1,j-1}\) would be a multiple of \(d_{j-1}\)
+and force \(|\Delta_{j-1}|\ge64\).
+
+\begin{proposition}\label{prop:finite-nosplit}
+For every \(L\ge4\) a finite normalized positive trajectory
+with a B predecessor admits an AB reference ending in \(L\)
+consecutive A letters. Throughout the last \(L-3\) positions
+the second carry row is zero, the reference satisfies the
+crossing bound five, and no alternative of depth one exists.
+The root index can always be one. The initial integer and
+the onset of the tests vary.
+\end{proposition}
+\begin{proof}
+Set \(z=11421\) and choose \(r=15+88m\), \(m\ge0\), with
+\[
+                   17\cdot243^r z\equiv-1\pmod{2^{6L}} .
+\]
+This holds modulo 32 at \(m=0\). Since
+\(v_2(243^{88}-1)=5\), successive squaring supplies every
+higher lift. For \(L=4,5,6\) one may take respectively
+\(r=8915911,1531448263,101926308807\).
+Now \(243\mid z\) and \(128^r z\equiv27\bmod115\).
+Consequently \(n=(128^r z-27)/115\) is a positive integer
+with a positive B predecessor. The next \(r\) letters are B,
+since after \(i\le r\) steps the state
+\((128^{r-i}243^i z-27)/115\) is integral.
+The final state \(N\) of that run satisfies
+\(17N+4=(17\cdot243^r z+1)/115\), divisible by \(64^L\).
+This gives the required A run by iteration about its fixed
+point. The actual word is \(B B^r A^L\), and its reference
+is \(A B^r A^L\).
+
+We have \(4n<128^r64^2\), so the second carry is zero from
+the third A of the run onward. At a later A position \(j\),
+write \(x=C_{0,j-1}\) and \(E=E_j-6\), \(J=J_j-4\).
+Both costs are odd. As \(d_{j-1}=64\), the digit formula
+in Section~\ref{sec:local} gives \(x=[31\cdot2^{-E}]_{81}\),
+so \(x\equiv2\bmod3\) and \(x\ge2\).
+An alternative B requires a digit \(c\) with
+\(3^J c\equiv11\bmod64\). Hence \(c\equiv1\bmod8\).
+The new second carry is \(-[243c]_{128}\), of absolute
+value at least three. The crossing minor has magnitude at
+least six, as claimed.
+\end{proof}
+
+The example and the lifts are checked in
+\texttt{check\_guard.py}. Long finite trajectories alone
+therefore force no split on a long interval of zero second
+carries. This does not decide recurrence on one infinite
+trajectory.

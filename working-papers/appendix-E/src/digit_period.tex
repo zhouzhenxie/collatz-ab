@@ -1,0 +1,33 @@
+\begin{corollary}\label{cor:fixed-period}
+Let \(A,B\ge2\) be multiplicatively independent integers, \(\xi>0\) and
+\(0<\tau<\log_B A\). Fix a positive integer \(p\). In the
+leading \(\lfloor\tau M\rfloor\) base-\(B\) digits of the integers
+\(\lfloor\xi A^i\rfloor\), \(M\le i<2M\), there are in total
+at least \(M^2\exp(-C_1\Psi(M))\) pairs of unequal digits at distance
+\(p\), for some \(C_1=C_1(A,B,\tau)>0\) and all sufficiently large \(M\) depending also on \(\xi,p\).
+\end{corollary}
+\begin{proof}
+Put \(D=B^p-1\), \(r=\lfloor3M/2\rfloor\),
+\(s=\lfloor\log_B(D\xi A^r)\rfloor+2\) and
+\(\eta=D\xi A^r/B^s\in[B^{-2},B^{-1})\).
+Apply Theorem~\ref{thm:independent} with \(\sigma=B^{-2}\),
+\(N=\lfloor\tau M/(4+4\log_B A)\rfloor\).
+Each point yields \(i=r+u\in[M,2M)\), \(j=s-v\) with
+\(\|D\xi A^i/B^j\|\ge\epsilon=\sigma/(2AB)\).
+Choose \(k\) fixed with \(B^{-k}<\epsilon\).
+If the first \(k\) fractional digits of \(\xi A^i/B^j\)
+agreed with those of \(B^p\xi A^i/B^j\), the two fractional
+parts would differ by less than \(B^{-k}\), a contradiction.
+Here expansions terminate in zeros whenever possible.
+Thus for some \(1\le h\le k\) the digits at indices \(j-h\)
+and \(j-p-h\) differ, with the units digit indexed by zero.
+Writing \(L_i=\lfloor\log_B(\xi A^i)\rfloor+1\), we have
+\[
+ j-p-k\ge L_i-(1+\log_B A)N-k-2
+             \ge L_i-\lfloor\tau M\rfloor\ge0
+\]
+for all sufficiently large \(M\). Pairs involving leading
+padding zeros cost \(O_{A,B,p}(1)\) points per row, since they
+require \(L_i<j\le L_i+p+k\). Every remaining pair is counted
+at most \(k\) times. Since \(\Psi(N)\sim\Psi(M)=o(\ln M)\), increasing \(C_1\) absorbs all these losses.
+\end{proof}

@@ -1,0 +1,5 @@
+Distinct pairs, coincidences, ternary ties 250272 1728 13090
+Restricted bases and independent interval choices 6264 7174
+Rounding and minor bounds k=2,...,100
+Converted affine observations and zero boundary sums 6912 256
+Composition and grid estimates m=2,...,9, M=0,...,20

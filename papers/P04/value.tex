@@ -1,0 +1,72 @@
+\section{Polynomial values at inverse slopes}
+\label{sec:two-word-gap}
+
+The long concatenation estimate requires a lower bound for a
+polynomial in two inverse slopes. The switch argument in
+Section~\ref{sec:run-projections} requires a numerical constant
+in one variable. We give the shared one-variable estimate first.
+
+\subsection{An explicit estimate in one variable}
+\begin{lemma}\label{lem:grid-value}
+Let \(P\in\mathbb Z[X]\) have degree \(1\le D\le N\),
+nonzero constant term and coefficients of magnitude at most
+\(2^B\), \(B\ge1\). Suppose \(\tau=2^a3^b\in(0,1]\)
+with integral exponents \(|a|+|b|\le10N\), and \(P(\tau)\ne0\).
+With \(L_d=1+\lgx d\),
+\[
+ -\lgx |P(\tau)|\le2^{42}D^4(B+L_D)L_D L_N .
+\]
+\end{lemma}
+\begin{proof}
+For \(\tau<2^{-B-2}\) the nonconstant terms sum in magnitude
+to less than \(1/2\). Otherwise put \(J=B+L_D\). For each
+primitive irreducible factor \(f\) of degree \(d\) with leading
+coefficient \(c\) and roots \(\alpha_i\), the Mahler measure
+satisfies
+\[
+    \mathcal M(f)=|c|\prod_i\max(1,|\alpha_i|)
+    \le\mathcal M(P)\le(D+1)2^B\le2^J.
+\]
+Indeed the measure is multiplicative, is at least one on
+nonzero integer polynomials and is bounded by the sum of
+absolute coefficients by Jensen's formula. Thus
+\(d\,\mathrm h(\alpha_i)=\ln\mathcal M(f)\le J\ln 2\)
+for absolute logarithmic height. Applying the same bound to
+the reciprocal polynomial gives
+\(|\ln |\alpha_i||\le J\ln 2\).
+
+Distinct roots of \(f\) have separation at least
+\(2^{-d(d-1)/2-(d-1)J}\). In the product for the square root
+of the absolute discriminant, bound each difference except
+the chosen one by twice the product of the corresponding
+root maxima. The discriminant is a nonzero integer, proving
+the claim. At most one root can be closer to \(\tau\) than
+half that separation, and it must be real by conjugation.
+For \(d=1\) take the sole root as exceptional. A negative
+exceptional root costs at most \(B+2\) in the negative
+binary logarithm of distance.
+
+For a positive exceptional root \(\alpha\), apply the real-field
+form of Matveev's theorem \cite[Theorem~2.1]{MatveevForm} to
+\(\Lambda=2^a3^b\alpha^{-1}-1\ne0\) in \(\mathbb Q(\alpha)\).
+Omit zero exponents and bases equal to one. The height
+parameters \(2d,2d,J\) and exponent bound \(10N+1\)
+are admissible by the preceding height estimates. For at most
+three factors the theorem gives
+\[
+ -\ln|\Lambda|\le
+ 1.4\cdot30^6\cdot3^{9/2}d^2(1+\ln d)
+                  (1+\ln(10N+1))\,4d^2 J.
+\]
+Use \(1+\ln d\le L_D\), \(1+\ln(10N+1)\le4L_N\),
+\(1/\ln 2<3/2\) and \(3^{9/2}<141\) to obtain
+\[
+ -\lgx|\tau-\alpha|\le J+
+    24\cdot1.4\cdot30^6\cdot141\,d^4J L_D L_N .
+\]
+The other roots together cost at most
+\(d(1+d(d-1)/2+(d-1)J)\). Integer leading coefficients cost
+nothing. Since \(24\cdot1.4\cdot30^6\cdot141+8<2^{42}\),
+summing over all factors with multiplicities and using
+\(\sum d^4\le D^4\) proves the bound.
+\end{proof}

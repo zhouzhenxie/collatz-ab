@@ -1,0 +1,156 @@
+\section{Effective separation and affine identities}\label{sec:effective-gap}
+
+Let \(S\) be a finite nonempty alphabet of maps
+\[
+ f_s(x)=\frac{p_s x+t_s}{d_s}=a_sx+b_s,
+ \qquad a_s=p_s/d_s>1,\qquad b_s=t_s/d_s,
+\]
+where \(p_s,d_s\) are integers, \(d_s>0\), and \(t_s\in\mathbb Q\). Put
+\(\lambda=\min_{s\in S}a_s\). For a word \(w=s_1\cdots s_n\),
+the letters act in their displayed order, so that
+\[
+ f_w=f_{s_n}\circ\cdots\circ f_{s_1},\qquad
+ f_w(x)=A(w)x+B(w),\qquad A(w)=\prod_{j=1}^n a_{s_j}.
+\]
+The empty word acts as the identity. Write \(S^+\) for the nonempty
+words. Consider a finite path and observations at distinct times
+\(i_1<\cdots<i_m\). Fix rational coefficients \(c=(c_1,\ldots,c_m)\)
+in chronological order, omitting positions with coefficient zero. Write
+\(w_j\in S^+\) for the actual word from observation \(j\) to
+observation \(j+1\). Define
+\begin{equation}\label{eq:gap-observables}
+ R_1=1,\qquad R_j=\prod_{k<j}A(w_k),\qquad
+ G=\sum_{j=1}^m c_jR_j,\qquad D=\sum_{j=1}^m c_jx_{i_j}.
+\end{equation}
+Thus \(G\) is the slope of \(D\) as an affine function of the earliest
+observation \(x_{i_1}\). All statements below are uniform over all finite
+words. Additional admissibility conditions may restrict which words
+are realized by the application.
+
+\begin{lemma}[Locally finite slope spectrum]\label{lem:slope-spectrum}
+For each fixed nonempty coefficient list \(c\), let \(\Sigma(c)\) consist
+of the values of \(G\) in \eqref{eq:gap-observables} for all tuples of
+nonempty spacing words. For every rational \(U\ge0\), the finite set
+\(\Sigma(c)\cap[-U,U]\) can be computed exactly.
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal P=\{A(w):w\in S^+\}\). For any bound \(V\),
+all words with \(A(w)\le V\) can be enumerated, since
+\(A(w)\ge\lambda^{|w|}\). For a one-term list the spectrum consists
+of its sole coefficient. Otherwise
+\[
+ \Sigma(c_1,\ldots,c_m)
+  = c_1+\mathcal P\,\Sigma(c_2,\ldots,c_m).
+\]
+To find the values in \([-U,U]\), put \(V=U+|c_1|\) and enumerate
+the tail spectrum in \([-V,V]\) by induction. Indeed,
+\(|c_1+A y|\le U\) entails \(|A y|\le V\) and \(|y|\le V\).
+A tail value \(y=0\) contributes only \(c_1\).
+For each other tail value, enumerate the words with
+\(A(w)\le V/|y|\) and retain the resulting \(c_1+A(w)y\)
+of magnitude at most \(U\). This proves termination and completeness.
+\end{proof}
+
+\begin{theorem}[Effective separation]\label{thm:effective-gap}
+Let \(\mathcal C\) be a finite nonempty collection of nonempty rational
+coefficient lists and let \(C=\max_{c\in\mathcal C}\sum_j |c_j|\).
+There is a computable rational \(\delta>0\), depending only on
+\(\mathcal C\) and the slopes, such that \(G\ne0\) implies
+\(|G|\ge\delta\). Let \(B\) be a known upper bound on the absolute
+one-step translations and put \(M=B/(\lambda-1)\). For every
+\(c\in\mathcal C\) with \(G\ne0\) one has
+\begin{equation}\label{eq:gap-bound}
+ |D|\ge\delta\bigl(|x_{i_1}|-M\bigr)-CM.
+\end{equation}
+In particular, if \(|x_{i_1}|\ge2M(1+C/\delta)\), then
+\[
+ |D|\ge \tfrac12\delta |x_{i_1}|
+       \ge \tfrac12\delta\min_j |x_{i_j}|.
+\]
+If \(G=0\), then \(|D|\le CM\). These estimates also hold when the
+translations along a path are arbitrary real numbers bounded by \(B\).
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:slope-spectrum} with \(U=1\) to each list.
+Take \(\delta\) to be the minimum of \(1\) and the magnitudes of all
+nonzero outputs. For the affine estimate write
+\(Y=x_{i_m}/R_m\). If the step at time \(n\) is
+\(x_{n+1}=a_n x_n+b_n\), backward substitution gives
+\begin{equation}\label{eq:gap-shadow}
+ x_{i_j}=R_jY+e_j,\qquad
+ e_j=-\sum_{n=i_j}^{i_m-1}
+                 \frac{b_n}{\prod_{u=i_j}^{n}a_u},\qquad
+ |e_j|\le \sum_{k\ge1}B\lambda^{-k}=M .
+\end{equation}
+Therefore \(|Y|\ge |x_{i_1}|-M\) and \(|D-GY|\le CM\).
+These two inequalities give the assertions.
+\end{proof}
+
+For integer coefficient lists, Lemma~\ref{lem:distinct-denominator} below
+also gives a closed numerical bound that does not require enumeration.
+
+\begin{corollary}[Finite identity templates]\label{cor:identity-templates}
+Fix the rational affine maps and a coefficient list \(c\in\mathcal C\).
+There is a computable finite collection of pairs \((T,K)\), with
+\(K\in\mathbb Q\). Each template \(T\) has \(m-1\) spacing slots.
+A slot is either one specified nonempty word or a free choice of
+\emph{any nonempty word}. The choices in different free slots are independent.
+The words covered by these templates are precisely the spacing tuples with
+\(G=0\). On every such tuple the identity \(D=K\) holds as a function
+of the initial observation.
+
+In particular, on every path with
+\[
+                   |x_{i_1}|>M(1+C/\delta),
+\]
+the exact relation \(D=0\) holds if and only if its actual spacings match
+one of the templates labeled \(K=0\). More generally, for a fixed
+\(H\ge0\), if \(|x_{i_1}|>M+(CM+H)/\delta\), all values
+of \(D\) with \(|D|\le H\) belong to the finite set of template constants.
+\end{corollary}
+
+\begin{proof}
+In the algorithm of Lemma~\ref{lem:slope-spectrum}, retain records
+\((y,k,T')\) for the tail, with the meaning that its linear combination
+is \(y x_{i_2}+k\) for every tuple matching \(T'\).
+For a one-term list, the record is \((c_m,0,())\) if it meets the
+requested slope bound. At each recursion use the same tail bound
+\(V=U+|c_1|\) as in the lemma.
+If \(y\ne0\), enumerate \emph{words} \(w\in S^+\) with
+\(A(w)\le V/|y|\), retaining separate words even if their slopes agree.
+Prepend the fixed slot \(w\) and calculate
+\[
+               (G,K)=\bigl(c_1+A(w)y,\ k+B(w)y\bigr).
+\]
+If \(y=0\), prepend a free slot and put \((G,K)=(c_1,k)\), since the
+whole tail is constant for every input. In both cases retain a record
+only if \(|G|\le U\).
+
+Induction proves that every matching tuple has the displayed affine
+function. Conversely, each tuple meeting the bound has a tail record
+by the spectrum argument. Its first spacing is either one of the
+enumerated words or an arbitrary member of \(S^+\) in the zero-tail
+case. This proves completeness and explains why a free connector can
+have any positive length. Starting at \(U=0\) gives exactly the stated
+records. Finally \eqref{eq:gap-bound} excludes \(|D|\le H\) for
+nonzero \(G\) above the displayed cutoff. For state-dependent
+admissibility the equivalences apply to tuples that actually occur
+on a path.
+\end{proof}
+
+\begin{remark}\label{rem:gap-endpoint}
+The height condition uses the earliest participating observation. For
+example, start at \(x_0=1\), take \(n\ge1\) steps \(x\mapsto2x\),
+and then one step \(x\mapsto2x-1\). The balanced relation
+\(x_0-2x_n+x_{n+1}=0\) has \(G=1\) while its last observation is
+arbitrarily large. Fixed translations are relevant to the finite list of
+template constants. For fixed real translations the same finite templates
+give real constants, with each constant an explicit rational linear
+combination of the translations. An exact zero test requires arithmetic
+that can decide equality for these data. If the translation in
+\(x\mapsto2x+b\) may vary
+continuously, the zero-slope difference \(x_1-2x_0=b\) may vary
+continuously as well.
+\end{remark}

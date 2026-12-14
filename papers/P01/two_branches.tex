@@ -1,0 +1,78 @@
+\section{The spectrum of constant differences}\label{sec:constant}
+
+For an integer vector \(c\) on the vertices of a word, its difference
+\(\sum_i c_i x_i\) is affine in the initial variable. It is constant
+precisely when its prefix-slope sum vanishes. An exchange of two equal
+branches gives constant zero. Different types can also produce
+constants. For two branch types the possible balanced constants and the least
+orders for prescribed net coefficients have closed formulas.
+In this section subscripts $1,2$ on the branch data label types.
+We write $s_i$ for the type at edge $i$.
+
+\begin{theorem}\label{thm:two-branches}
+Under the cross-coprimality hypothesis of Section~\ref{sec:flow},
+suppose there are two branch types. Put \(\alpha_i=p_i-d_i\), \(g=\gcd(\alpha_1,\alpha_2)\)
+and \(L=\operatorname{lcm}(\alpha_1,\alpha_2)\). Every balanced
+constant difference is
+\begin{equation}\label{eq:two-defect}
+            q(\alpha_1t_2-\alpha_2t_1)/g,\qquad q\in\mathbb Z .
+\end{equation}
+In the edge representation, \(q\) specifies net coefficients
+\[
+ (U_1,U_2)=(\alpha_2 q/g,-\alpha_1 q/g),\qquad
+ U_s=\sum_{i:\,s_i=s} k_i .
+\]
+For \(q\ne0\), the least order \(h(c)\) realizing this pair over
+all finite words is exactly
+\begin{equation}\label{eq:two-cost}
+                       L|q|+d_1+d_2 .
+\end{equation}
+If the two branches have distinct fixed points, different \(q\)'s
+give different constants. If they have a common fixed point, all
+constants in \eqref{eq:two-defect} vanish.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:flow-kernel}, balancing the vertex coefficients
+amounts to \(\alpha_1U_1+\alpha_2U_2=0\), which gives the displayed
+parameterization. The contribution of edge \(i\) to the actual
+difference is \(-t_{s_i} k_i\), proving \eqref{eq:two-defect}.
+The fixed point of type \(s\) is \(-t_s/\alpha_s\).
+
+Relabel so that \(d_1\le d_2\) and reverse the sign of \(c\) if
+necessary so that \(q>0\). Write \(k=k^+-k^-\) for its coordinatewise
+positive and negative parts. For either nonnegative flow \(k^\pm\),
+write \(v^\pm\) for its vertex coefficients in \eqref{eq:flow-kernel}
+and put \(O_\pm=\sum_i(-v_i^\pm)_+\).
+Both \(v^+\) and \(v^-\) have the same coordinate sum
+\(W=\sum_i\alpha_{s_i}k_i^+=\sum_i\alpha_{s_i}k_i^-\).
+At each vertex \(v_i^+v_i^-\le0\). When both are nonzero, the adjacent
+edges have opposite signs and supply opposite vertex contributions
+before subtraction. The positive part of \(v^+-v^-\) therefore has
+mass equal to the positive mass \(W+O_+\) of \(v^+\) plus the negative
+mass \(O_-\) of \(v^-\). Thus
+\begin{equation}\label{eq:two-overflow}
+                         h(c)=W+O_++O_- .
+\end{equation}
+Let \(u\) be the total negative flow on type 1 and \(v\) the total
+positive flow on type 2. Then \(W=Lq+\alpha_1u+\alpha_2v\).
+The last occupied edge of \(k^+\) ends in a negative vertex coefficient
+of magnitude at least \(d_1\), so \(O_+\ge d_1\).
+Let \(j\) be the last type 2 edge carrying negative flow. Such an edge
+exists since \(U_2<0\). Summing the coefficients of \(v^-\) at
+vertices strictly after this edge's initial vertex gives
+\[
+       -d_2 k_j^-+\alpha_1\sum_{i>j,\ s_i=1}k_i^-
+                         \ \le\ -d_2+\alpha_1u .
+\]
+Hence \(O_-\ge d_2-\alpha_1u\), and \eqref{eq:two-overflow} gives
+\(h(c)\ge Lq+d_1+d_2\).
+For equality, use \(\alpha_2 q/g\) consecutive edges of type 1,
+all with \(k_i=1\), followed by \(\alpha_1q/g\) edges of type 2,
+all with \(k_i=-1\). Here \(W=Lq\), \(O_+=d_1\) and \(O_-=d_2\).
+\end{proof}
+
+The upper bound in this theorem concerns the full word language.
+On an admissible subfamily the lower bound persists. The construction
+also proves sharpness there whenever its word can be realized at
+arbitrarily large heights.

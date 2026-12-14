@@ -1,0 +1,118 @@
+\subsection{The carry triangle between the two lengths}
+\label{sec:target-shadow}
+
+Keep the assumptions of Theorem~\ref{thm:interpolate}.
+For \(2\le i\le K\), set \(n_i=(x_i-911)/3888\). This is an integer for \(i<K\),
+since each input is \(-1\bmod16\) and applying
+\(x_{i+1}+1/4=S_{[i,i+1)}(x_i+1)\) twice gives
+\(x_i+1/4=0\bmod243\).
+Put \(p_i=3^{f_i},\ d_i=2^{e_i}\), using the increments
+of \(J_i,E_i\). Then \(d_i n_{i+1}=p_i n_i+t_i\) with
+\(t_A=4,\ t_B=27\).
+Use the following quotients and carries, to distinguish
+the latter from the translation sums:
+\[
+ q_{ij}=\left\lfloor n_i2^{E_i-E_j}\right\rfloor\quad(i\le j),
+ \qquad
+ \mathcal C_{ij}=d_jq_{i+1,j+1}-p_iq_{ij}.
+\]
+
+\begin{theorem}\label{thm:target-shadow}
+Let \(R=u/(3888F)\) and let \(b\) be the part of its reduced
+denominator prime to six. Then \(1<b\le 2^{O(n)}\).
+For some \(a=O(n)\) all the following statements hold on
+\(I=[L+a,K-a]\).
+\begin{enumerate}
+\item Throughout the triangle \(i,j\in I,\ i\le j\),
+\[
+ q_{ij}=\left\lfloor R3^{J_i}2^{-E_j}\right\rfloor .
+\]
+Every argument of this floor has reduced denominator exactly \(b\).
+
+\item An all-zero rectangle of carries on rows
+\([i,i+h)\) and columns \([j-w,j)\), with all its vertices
+in the triangle, must satisfy
+\[
+ W_{i+h}-W_i+E_j-E_{j-w}
+   -\min\{\lgx p_{i+h-1},\lgx d_{j-w}\}<\lgx b .
+\]
+In particular any consecutive \(\lceil(\lgx b)/6\rceil\) cells
+in one row or column include a nonzero carry.
+
+\item Write \(3^{-4\theta}+3^{-5\theta}=1\), \(\theta>0\).
+Either \(|I|\ll b^\theta/\sqrt{1+\lgx b}\), or the entire
+word on \(I\) (omitting the final vertex) is periodic with
+a period \(\ll b^\theta/\sqrt{1+\lgx b}\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:interpolate},
+\[
+ r_i=RS_i-n_i=(911-y_i)/3888,\qquad
+ d_i r_{i+1}=p_i r_i-t_i.
+\]
+The value \(n_K\) may be rational at a terminal boundary. All \(r_i\) have height at most \(2^{O(n)}\) on \([L,K]\).
+Thus \(b\le2^{O(n)}\) and
+\[
+ v_3(R)+J_L\ge -O(n),\qquad v_2(R)-E_K\ge -O(n).
+\]
+Moving inward by \(a=O(n)\) steps at each end makes
+\(v_3(R)+J_i, v_2(R)-E_j\) nonnegative for every pair
+under consideration. This gives the exact denominator.
+
+Backward iteration on \(r_i\) uses contractions fixing
+\(4/17\) and \(27/115\) with factors at most \(64/81\).
+Hence each \(r_i\) lies within
+\(2^{O(n)}(64/81)^{K-i}\) of \([27/115,4/17]\).
+Increase \(a\) by \(O(n)\) so this is less than \(1/(1955b)\).
+As \(br_i\) is integral, \(r_i\) lies in the closed interval.
+In particular \(b>1\). The floor identity now follows by
+dividing \(n_i+r_i\) by \(2^{E_j-E_i}\).
+
+At a cell \((i,j-1)\), a zero carry implies
+\(q_{i+1,j}=p_i q_{ij},\ q_{i,j-1}=d_{j-1}q_{ij}\).
+Indeed the two left sides are multiples of \(p_i,d_{j-1}\)
+respectively by coprimality and division recovers the common
+quotient. Thus the fractional part at the upper right corner
+of a zero rectangle is multiplied without wrap on paths down
+or to the left as far as either of the two vertices adjacent
+to the lower left corner. Its initial value is at least
+\(1/b\). The larger multiplier gives the stated inequality,
+whose left side is at least \(6\max(h,w)\).
+
+It remains to count the states \(r_i\). Each state determines
+the next letter, if present, by the parity of \(br_i\) in the
+recurrence. It determines the preceding one, if present, by
+whether \(br_i\) is divisible by three. Both maps are therefore
+single-valued. Any repeated state gives a period on the
+whole segment by propagation in both directions.
+
+For completeness we state the input used to bound the number
+of distinct states. The ternary progression theorem in the
+companion manuscript on progression counts and extremal steps
+(Theorem on the order of the maximum for ternary histories)
+gives the following. For \(s\ge1\), in any progression of
+\(3^s\) terms with ternary unit step, at most
+\(O(3^{\theta s}/\sqrt{s})\) terms modulo \(3^{2s}\)
+belong to the image of ternary integers under compositions
+of
+\[
+              z\mapsto 81z/64,\qquad z\mapsto(243z-1)/128
+\]
+stopped when the total ternary exponent first reaches \(2s\),
+reading from the outermost map. Take
+\(s=\lceil\log_3 b\rceil\). Here \(4-17r_i\) follows exactly
+these maps and belongs to the progression
+\(4-(17/b)u\), \(0\le u<3^s\), at \(u=br_i\).
+All except the first \(O(s)\) positions have the requisite
+past. This proves the bound on the number of distinct states.
+For the weaker elementary bound \(O(b^\theta)\) stop instead
+at \(s\) and use that each word fixes one residue, with at most
+\(3^{\theta(s+4)}\) words by the defining equation for \(\theta\).
+\end{proof}
+
+The exclusion of long zero rectangles holds throughout a
+moving triangle. Its left endpoint tends to infinity.
+In particular the forced nonzero entries do not imply
+infinitely many nonzero entries on any one fixed row.

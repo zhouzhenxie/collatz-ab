@@ -1,0 +1,399 @@
+\section{Two moving targets and long runs}
+\label{sec:jointdepth}
+
+The preceding estimates kept the root fixed as the window
+moved. Here the binary test may change from one position to
+the next, and a ternary test at the same position can contribute
+as well. We return to the normalized path and
+\(X_j=127(115n_j+27)\) of
+Section~\ref{sec:cone}. Write
+\[
+ W_j=\rho J_j,\quad G_j=W_j-E_j,\quad
+ m_j=2^{E_j}3^{-J_j},\qquad \rho=\lgx 3 .
+\]
+For a rational number write \(h(\cdot)\) for the logarithm to
+base two of its height. At each \(0\le j\le T\) take the largest
+nonnegative score in each of two tests, allowing zero by default,
+\[
+ \begin{split}
+ b_j^*&=\max v_2(X_j+c-u3^{J_j}),\qquad v_2(u)=0,\\
+ a_j^*&=\max \rho v_3(2^{E_j}(X_j+c)-v),\qquad v_3(v)=0 .
+ \end{split}
+\]
+The maxima are over rational parameters of logarithmic height
+at most \(L\), excluding zero arguments of valuations.
+The parameters, including the shifts \(c\), may be chosen
+independently at every test. The first score includes the binary
+test at any fixed root for sufficiently large \(L\), by taking
+\(c=0,\ u=5635\cdot3^{-J_p}\).
+The second compares the past to a dyadically rescaled target.
+Include also the scores \(\rho q_j\) at ends of all maximal runs
+in the first \(T\) letters, where \(q_j\) is the ternary cost
+of the run. Count coincident positions with multiplicity.
+
+The letter \(B\) in the next bound denotes a dyadic scale
+and is unrelated to the exponential base of
+Section~\ref{sec:allscales}.
+
+\begin{theorem}\label{thm:jointdepth}
+For each sufficiently large integer \(k\), apart from at most
+\(\exp(O(k\ln k))\) nonnegative integers \(n\) depending only on
+\(k\), the following holds with \(B=2^n\).
+Whenever \(T\le B\) and \(\lgx X_0,L\le B/k^8\), the sum of
+all scores of size at least \(B/k\) satisfies
+\[
+                  \sum_{\mathrm{scores}\ \ge B/k}
+                     \mathrm{score}\ \le \lgx X_T+B/k .
+\]
+\end{theorem}
+
+In particular if \(\lgx X_0,L=o(T)\), the sum of all scores
+at least \(\epsilon T\), for any fixed \(\epsilon>0\), is at
+most \(\lgx X_T+o_\epsilon(T)\). Indeed take the next dyadic
+\(B\), first fix \(k>2/\epsilon\), then let \(k\) increase.
+This does not require a common root or matching shifts in the
+two directions. In particular both scores from one cut can
+contribute fully.
+
+\subsection{An interval estimate for fixed forms}
+
+We give the details needed from Evertse and Ferretti
+\cite[Theorem~2.3]{EF}. Discard \(B<2^{10000k}\), costing
+\(O(k)\) indices. Consider nonzero vectors in
+\(\mathbb Z[1/6]^d\), \(2\le d\le4k\). Use bases of coordinate
+forms and signed differences of two coordinates at infinity,
+two and three, with coordinate forms elsewhere. Suppose their
+local log absolute values have upper bounds \(b_{iv}\) in
+\([-100B,100B]\) at the three named places and zero elsewhere,
+with
+\[
+                 A=\sum_{i,v}b_{iv}\le-B/(20k).
+\]
+Suppose also that on every proper rational subspace containing
+the vector with \(\lgx H_2\le4^d\), bases chosen from the
+restrictions at the three places can attain total upper weight
+at most \(A+B/k^4\). Here \(H_2\) is Euclidean subspace height.
+Then such vectors occur on at most \(\exp(O(k\ln k))\) scales,
+uniformly over all the indicated data.
+
+Indeed round \(b_{iv}/B\) upward to multiples of \(k^{-6}\)
+at the three places, subtract each local mean, and divide by
+\(F_0=10^4\). The resulting weights have zero local sums and
+sum of local maxima at most one. All nonzero full determinants
+are signed tree determinants of magnitude one, by adjoining
+a vertex zero for the coordinates. There are at most \(4d\)
+forms. With \(Q=2^{F_0 B}\), the twisted height is at most
+\[
+  2^{(A+3dB/k^6)/d}\le Q^{-1/(1000F_0 k^2)}.
+\]
+The exceptional subspace of \cite[(2.21)]{EF} has nonnegative
+weight and \(\lgx H_2\le4^d\) by
+\cite[Proposition~17.5]{EF}. If it contains the nonzero vector,
+with dimension \(r<d\), its weight times \(F_0\) is at most
+\[
+             (1-r/d) A/B+k^{-4}+3d/k^6<0 ,
+\]
+since the local basis weights in \cite[(2.19)]{EF} are minima.
+For each rounded system the interval theorem now gives at most
+\(\exp(O(k))\) intervals of the form
+\([Q_i,Q_i^\omega)\), \(\omega\ll k^2\ln k\), above the initial
+cutoff \(d^{1000F_0k^2}\), already exceeded here.
+Each interval costs \(O(\ln k)\) choices of \(n\).
+The number of lists of forms and rounded arrays together is
+\(\exp(O(k\ln k))\). We use this estimate only for nonzero
+vectors.
+
+\paragraph{Small sums of powers.}
+Outside this same exceptional set take \(r=4\) or \(7\),
+\(\{p,q\}=\{2,3\}\) and at most \(2k\) nonzero terms
+\(z_i=c_i p^{e_i}\), where
+\[
+ h(c_i)\le B/k^r,\qquad |e_i|\le 10B,\qquad
+                   |e_i-e_j|\ge B/k^{r-1}\quad(i\ne j).
+\]
+For a nonempty list one has
+\begin{equation}\label{eq:jointdepth-small}
+                 (\lgx q)v_q\left(\sum_i z_i\right)<B/(10k).
+\end{equation}
+For this application also allow a single sum of coordinates
+replacing one coordinate at one place in the interval estimate,
+with all other forms coordinates. The same proof applies.
+The full determinants still have magnitude one, and the
+Euclidean height bound is now
+\(\lgx H_2\le 4^d\lgx(2d)\). In this application it suffices
+to exclude every proper subspace up to that larger bound.
+
+For one term the assertion is immediate. Otherwise multiply
+all terms by the product of their denominators in the \(c_i\).
+The sum of the three-place logarithms on the coordinates is
+at most \(2k(2k+1)B/k^r\). If the claimed inequality fails,
+replace a coordinate by the sum at \(q\). This saves at least
+\(B/(10k)-(2k+1)B/k^r\), enough for the interval estimate.
+Use the indicated upper bound on the sum even in case of
+vanishing. The coordinate logarithms lie in the required range.
+No proper subspace of the indicated height contains this vector.
+Indeed any circuit of coordinate restrictions on such a subspace
+has integer coefficients bounded in absolute value by its
+Euclidean height, by extending all but one member to a coordinate
+basis and using primitive Pl\"ucker coordinates in Cramer's rule.
+The gap of the \(p\)-orders therefore forces a unique least
+order after multiplication by those coefficients.
+This proves \eqref{eq:jointdepth-small} after including the
+additional \(\exp(O(k\ln k))\) possible exceptional indices.
+
+\subsection{A separation estimate in each direction}
+
+Use \(L=B/k^8\) as an upper bound throughout. Every score at
+least \(B/k\) occurs at \(j\ge B/(10k)\).
+Indeed \(X_j\le 2^j(X_0+8)\), and clearing denominators in
+either test bounds the logarithm of the nonzero numerator by
+\(8j+4L+O(1)\). Runs satisfy the same assertion.
+
+Positions of two qualifying binary tests are separated by at
+least \(B/k^6\), and the same holds for two ternary tests.
+Suppose \(j<l\) are closer. Write \(P=3^{J_l-J_j}\),
+\(D=2^{E_l-E_j}\), and
+\[
+ R=127H_{[j,l)}+D c_l-P c_j .
+\]
+For two binary tests the number
+\[
+          (D u_l-u_j)3^{J_l}-R
+\]
+has binary order at least \(B/k\), by the trajectory equation.
+For two ternary tests
+\[
+               v_l-P v_j-2^{E_j}R
+\]
+has ternary order times \(\rho\) at least \(B/k\).
+In each case the first coefficient is a unit at the testing
+prime. The coefficients, including \(R\), have logarithmic
+height at most \(B/k^4\), by the gap assumption and
+\(0\le H_{[j,l)}\le P/17\). Both conclusions contradict
+\eqref{eq:jointdepth-small}, omitting a zero second term if
+necessary. No separation between the two types of tests follows
+or is needed.
+
+\subsection{The joint system}
+
+Select any nonempty list of at most \(2k\) qualifying scores,
+with parameters attaining them. Order them by position,
+breaking ties arbitrarily. Use one coordinate
+\[
+                 Y_i=F m_{j_i}(X_{j_i}+c_i)
+\]
+per entry. At an A-run end use \(c_i=127/17\), and at a
+B-run end use zero. At these ends
+\(v_3(X_{j_i}+c_i)\ge q_{j_i}\), since on its own letter the
+shifted coordinate is multiplied by the slope.
+For each binary test add a coordinate
+\(U_i=F u_i2^{E_{j_i}}\) and for each ternary test add
+\(V_i=F v_i3^{-J_{j_i}}\). Here \(F\) is the product of the
+denominators of all coefficients and shifts, including any
+run shifts. Thus \(\lgx F\le 4k(L+5)\) and the vector belongs
+to \(\mathbb Z[1/6]^d\), with \(d\le4k\).
+All its coordinates are nonzero, since
+\(X_{j_i}\ge(81/64)^{j_i}X_0>2^L\).
+
+Write \(C_0=\lgx F+L+10\). At infinity take the first \(Y_i\)
+and successive differences of the \(Y_i\), with log upper bounds
+\[
+       \lgx X_0+C_0,\qquad -G_{j_{i-1}}+C_0\quad(i>1).
+\]
+These follow from \(0\le m_l X_l-m_j X_j\le (127/17)m_j\)
+for \(l\ge j\). At two take \(Y_i-U_i\) on binary tests,
+and \(Y_i\) elsewhere, using bound \(-E_{j_i}\) less the
+binary score if present. At three take \(Y_i-V_i\) on ternary
+tests, and \(Y_i\) elsewhere, using bound \(W_{j_i}\) less
+the ternary or run score if present. The extra coordinates
+are retained at all places. For \(U_i\) use the bounds
+\((C_0+E_{j_i},-E_{j_i},0)\) at infinity, two, three, and
+for \(V_i\) use \((C_0-W_{j_i},0,W_{j_i})\).
+Thus, writing \(S\) for the sum of the selected scores and
+\(j_*\) for the last position, the total is
+\[
+      A=\lgx X_0+G_{j_*}+dC_0-S\le \lgx X_T+dC_0-S .
+\]
+If \(S>\lgx X_T+B/k\) this is below \(-B/(20k)\).
+All bounds lie in the indicated range. A one-dimensional
+system cannot violate the inequality, by the product formula.
+
+\paragraph{The extra coordinates on a small subspace.}
+Let a proper rational subspace of \(\lgx H_2\le4^d\) contain
+the vector. The \(U_i,V_i\) are independent modulo the
+\(Y_i\) on that subspace. Otherwise take a circuit involving
+at least one extra coordinate, with integral coefficients of
+logarithmic magnitude at most \(4^d\).
+If any \(U_i\) participates, the one with largest \(E_{j_i}\)
+dominates the relation in real magnitude, by separation,
+\(h(u_i)\le L\), and the bounds on \(Y_i,V_i\).
+If only \(V_i\)'s participate besides the \(Y_i\), divide by
+\(F\). Every \(Y_i/F\) has binary order at least
+\(E_{j_i}-L>B/(10k)\). The resulting sum of the \(V_i/F\)
+terms with their circuit coefficients contradicts
+\eqref{eq:jointdepth-small} with \(r=7\), by ternary-test
+separation and \(L+4^d\le B/k^7\).
+
+\paragraph{Exchanging basis members at the two finite places.}
+Choose a basis of the restricted \(Y_i\)'s containing all run
+entries. They are independent by their binary orders.
+In fact at each run end before \(T\) the shifted coordinate
+is a binary unit, using the opposite next letter. At \(T\)
+it is binary integral. Successive retained run ends differ
+by at least \(B/(8k)\) positions, so a circuit would have a
+unique minimum binary order. Use this basis as a reference
+at all three places, retaining the extra coordinates throughout.
+
+At infinity take the first selected \(Y_i\) and successive
+differences along the reference basis. Each is a sum of the
+prescribed forms on the intervening range. Expanding the
+nonzero exterior product selects a basis of prescribed forms,
+with at most the same upper bounds as in the preceding display
+of real costs, now using the reference indices. At the finite
+places momentarily charge each reference \(Y_i\) by its
+unimproved costs \(-E_{j_i},W_{j_i}\), subtracting only run
+scores at three. Together with all extra coordinates these
+costs sum to at most \(A\) plus the binary and ternary test
+scores, by telescoping and monotonicity of \(G\).
+
+At two insert all binary-test coordinates \(Y_i\), in
+decreasing order of \(E_{j_i}\). If one is absent, use its
+fundamental circuit with the current basis. Some other member
+\(Y_l\) of that circuit has
+\[
+        E_{j_l}\le v_2(Y_l)
+            \le E_{j_i}+v_2(F)+4^d .
+\]
+Indeed the binary test makes \(v_2(Y_i)=E_{j_i}+v_2(F)\),
+and a unique least order is impossible. The member \(Y_l\)
+cannot be a previously inserted test, by separation.
+Exchange it for \(Y_i\). The increase of unimproved cost is
+at most \(\lgx F+4^d\).
+
+At three start anew from the reference basis and insert all
+ternary tests in increasing order of \(J_{j_i}\).
+Write \(q_l=0\) on entries other than runs, and use the run
+cost in trits on run entries. In a required exchange a member
+\(Y_l\) satisfies
+\[
+        -J_{j_l}+q_l\le v_3(Y_l)
+                    \le -J_{j_i}+v_3(F)+4^d .
+\]
+Again it cannot be a previously inserted test. The cost
+increase, including the possibility of dropping a run, is
+at most \(\lgx F+\rho 4^d\).
+Finally replace each inserted test by the prescribed difference
+with its extra coordinate, which remains in the basis.
+This earns all the test scores. The total upper weight on the
+subspace is at most
+\[
+              A+2k(\lgx F+\rho 4^d)\le A+B/k^4 .
+\]
+The interval estimate rules out the proposed violation.
+
+The selected-list bound proves the theorem. Indeed if at least
+\(2k\) entries qualify, taking \(2k\) of them gives \(S\ge2B\),
+contrary to \(\lgx X_T+B/k<2B\). Thus all qualifying entries
+fit in one list. \hfill\(\square\)
+
+\subsection{A logarithmic average with no omitted lengths}
+\label{sec:jointdepth-average}
+
+Fix a hypothetical infinite integer path and two fixed rationals
+\(u,v\) with \(v_2(u)=v_3(v)=0\). At \(j\ge1\) keep just the
+two scores with these parameters and \(c=0\), assigning zero to
+an exact equality. Include also the run score at \(j\) whenever
+a run of the infinite word ends there. Denote this list of
+at most three scores by \(\mathcal S_j\), with repetitions.
+
+\begin{corollary}\label{cor:jointdepth-average}
+For any positive thresholds satisfying
+\[
+             \frac{D_j\ln\ln j}{j\ln\ln\ln j}\longrightarrow\infty ,
+\]
+one has
+\[
+ \sum_{1\le j\le M}\frac{1}{j}
+           \sum_{\substack{s\in\mathcal S_j\\s\ge D_j}}s
+ \ \le\ \sum_{1\le T\le M}\frac{\lgx X_T}{T^2}+o(\ln M)
+ \ \le\ (5\lgx3-7)\ln M+o(\ln M).
+\]
+In particular one may take \(D_j=o(j)\), for example
+\(D_j=j\sqrt{\ln\ln\ln j/\ln\ln j}\) for large \(j\).
+\end{corollary}
+
+\begin{proof}
+For large \(n\) take \(k_n=\lfloor c_0\ln n/\ln\ln n\rfloor\)
+with \(c_0>0\) sufficiently small. The exceptional indices
+\(n\le N\) number \(O(\sqrt N)\), by summing the exception count
+over \(O(\ln N)\) possible values of \(k_n\). At \(2^{n-1}<T\le B=2^n\)
+let \(S(T)\) count the total of all scores from \(\mathcal S_j\),
+\(j\le T\), of size at least \(D=B/k_n\).
+Every completed run is included with the same length in the
+prefix, which can also have an unfinished run. At ordinary
+indices \(S(T)\le\lgx X_T+D\) for all large \(n\).
+
+For the exceptional indices we give an elementary bound
+\[
+                  S(T)\ll_{u,v,X_0} k_n B(1+\ln n).
+\]
+Indeed each individual score is \(O_{u,v,X_0}(B)\) by clearing
+denominators. Runs above threshold number \(O(k_n)\).
+Partition the positions into \(O(k_n)\) intervals of span at
+most \(D/32\). At most two qualifying binary tests occur in
+one interval. For three in order write \(P_i,D_i',H_i\)
+for the products and translations on the two intervening
+words. Each begins with A since the binary target is a unit.
+Eliminating \(u\) shows that
+\[
+               H_1P_2(D_2'-1)-H_2(D_1'-1)
+\]
+has binary order at least \(D\). This integer lies strictly
+between zero and \(2^D\), by the bounds
+\(1/81\le H_i/P_i\le1/17\), \(D_i'\ge64\) and the span bound.
+
+For ternary tests in the same interval let
+\(j_1<\cdots<j_r\) be all qualifying indices, with the same
+notation on consecutive gaps. Each gap ends with A since its
+right endpoint is a ternary unit, so \(H_i>0\). We have
+\[
+  \rho v_3\big((1-P_i)v-127\cdot2^{E_{j_i}}H_i\big)\ge D .
+\]
+For any two gaps eliminate \(v\) and divide out \(127\)
+and the smaller power of two. The resulting integer is smaller
+in magnitude than \(2^D\), since each product has size at most
+\(2^{(7+8+8)D/32}\) and \(D\) is large. Thus
+\[
+                   \frac{2^{E_{j_i}}H_i}{P_i-1}
+\]
+is constant over all the gaps. For \(r\ge4\) its binary order,
+read at the first gap, is less than \(E_{j_2}\), by the unique
+first A in the sum for \(H_1\). Reading it at gap \(i\) gives
+\[
+        6(j_i-j_2)\le 2+\lgx\big(5(j_{i+1}-j_i)\big),
+             \qquad 2\le i<r,
+\]
+using \(v_2(3^a-1)\le 2+\lgx a\).
+First use \(i=r-1\) to get \(j_{r-1}-j_2=O(n)\), then
+\(i=r-2\) to get \(r=O(1+\ln n)\). This proves the elementary
+bound on the exceptional indices.
+
+It follows that
+\[
+ \sum_{T\le M}\frac{S(T)}{T^2}
+     \le \sum_{T\le M}\frac{\lgx X_T}{T^2}+o(\ln M).
+\]
+Here we can take \(S(T)=0\) for finitely many initial lengths.
+Indeed the ordinary errors cost \(O(1/k_n)\) per dyadic range,
+and the exceptional ranges up to index \(N\) together cost
+\(O(\sqrt N(1+\ln N)^2)=o(N)\).
+Fix any integer \(R\ge2\) and apply this bound through \(RM\).
+For every sufficiently large \(j\le M\), each score at least
+\(D_j\) contributes to \(S(T)\) throughout \(j\le T\le Rj\),
+by the threshold hypothesis. Its weight in the sum is at least
+\((1-1/R)/j\) by integration. The extra right-hand sum from
+\(M\) to \(RM\) costs \(O(1+\ln R)\), since
+\(X_T\le(243/128)^T(X_0+127/17)\).
+Divide by \(\ln M\), take the upper limit and then send \(R\)
+to infinity, proving the assertion.
+\end{proof}

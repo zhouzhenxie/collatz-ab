@@ -1,0 +1,59 @@
+\subsection{All attainable loss proportions}\label{sec:attainable-loss}
+
+Fix pairwise coprime bases \(b_1,\ldots,b_r\). For each \(i\)
+choose a fixed integer radius \(s_i\ge0\). Let \(L_i(z)\) be the
+least fraction of all \(d_{b_i}(d_{b_i}+1)/2\) nonempty intervals
+that must be discarded so that any two remaining intervals of
+equal length have Hamming distance greater than \(s_i\).
+We may additionally require this after complementing either string.
+The choice can be made separately for each base.
+
+\begin{theorem}\label{thm:attainable-loss}
+The set of limit vectors of \((L_i(z))_{i=1}^r\) along sequences
+of positive integers tending to infinity is exactly
+\[
+      \left\{(x_1,\ldots,x_r)\in[0,1]^r:
+                            \sum_{i=1}^r\sqrt{x_i}\le1\right\}.
+\]
+For each vector, the same realizing sequence works for every
+fixed choice of radii and complement conventions. Consequently,
+given allowances \(0\le\theta_i\le1\), every large integer has
+some base with \(L_i(z)\le\theta_i+o(1)\) if and only if
+\(\sum_i\sqrt{\theta_i}\ge1\).
+\end{theorem}
+
+\begin{proof}
+Discarding all targets counted by \(B_{b_i}(s_i)\) suffices, so
+\[
+ \sqrt{L_i(z)}\le\frac{\sqrt{2B_{b_i}(s_i)}}{d_{b_i}} .
+\]
+By Corollary~\ref{cor:many}, with radius \(\max_i s_i\),
+the sum of the left sides is at most \(1+o(1)\).
+
+Conversely put \(\lambda_i=\sqrt{x_i}\) and add a prime base
+\(b_{r+1}\) coprime to all original bases with weight
+\(\lambda_{r+1}=1-\sum_{i=1}^r\lambda_i\). Use
+\[
+ n_i=\left\lfloor\frac{\lambda_i T}{\lgx b_i}\right\rfloor,
+ \qquad z(T)=\prod_{i=1}^{r+1}b_i^{n_i}.
+\]
+For the extra base take radius zero. We have \(\lgx z(T)=T+O(1)\).
+In each base the trailing zero count is exactly \(n_i\), including
+when \(\lambda_i=0\). At most one interval of each length within
+the run can remain, so
+\[
+       L_i(z(T))\ge
+       \frac{n_i(n_i-1)}{d_{b_i}(d_{b_i}+1)}
+                          \longrightarrow \lambda_i^2 .
+\]
+The upper bound for the sum of square roots now applied to
+all \(r+1\) bases forces convergence to equality in each component,
+even for zero weights. This construction uses no radii.
+
+If the allowances satisfy the stated inequality, some
+\(\sqrt{L_i(z)}-\sqrt{\theta_i}\) is at most \(o(1)\), as follows
+by averaging. Squaring gives the claim. Otherwise increase every
+\(\sqrt{\theta_i}\) by the same positive amount to make their sum
+one. Realizing the squares of these new values gives a sequence
+exceeding every allowance by a fixed positive margin.
+\end{proof}

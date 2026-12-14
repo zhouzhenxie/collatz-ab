@@ -1,0 +1,378 @@
+\section{Products of shifted boundaries in a growing window}
+\label{sec:shift-products}
+
+We now consider a restricted family of trajectories and allow
+arbitrary fixed integer shifts. From this section onwards
+\(r\) denotes the rank of the indicated ratios after deletion,
+with the contribution of deleted primes recorded separately.
+
+\subsection{The two blocks and the local rank theorem}
+\input{blocks}
+
+Fix a finite nonempty set \(F\) of integer shifts, write \(b=|F|\),
+and fix \(\mathcal S\supseteq\{2,3\}\). Write \(h(z)\) for the
+natural logarithm of the larger of the reduced numerator and
+denominator of a positive rational \(z\).
+Set \(J_i=\log_3 P_i\) and \(E_i=\log_2 D_i\).
+Implied constants in this section may depend on \(F,\mathcal S\).
+
+For a word \(U\) write \(f_U(z)=(P_Uz+t_U)/D_U\), including at
+negative arguments. Consider the condition
+\begin{equation}\label{eq:avoid}
+ f_U(-s)\ne -t\qquad(s,t\in F,\quad U\ne\varnothing).
+\end{equation}
+The same shift may occur on both sides.
+
+\begin{theorem}\label{thm:shift-products}
+Take any legal segment \(x_0=X,x_1,\ldots,x_m\), put \(H=\ln X\),
+and form the \(bm\) positive integers
+\[
+ Y_{i,s}=x_i+s,\qquad 1\le i\le m,\quad s\in F,
+\]
+where \(H\) is sufficiently large in terms of \(F,\mathcal S\).
+Select any one as reference and let \(r\) be the multiplicative
+rank of the \(bm-1\) ratios to that reference after deletion.
+
+Group indices by equality of the numbers
+\[
+ z_{i,s}=(t_i+D_i s)/3^{J_i},\qquad Y_{i,s}=S_i(X+z_{i,s}).
+\]
+Within each class the values \(Y_{i,s}^*\) agree since the
+slopes are supported on two and three. Let \(n\) count the
+classes. For \(1\le m\le H\) we have
+\[
+       \delta:=n-1-r\ll_{F,\mathcal S}
+                 m\ln H\left(\frac1H+\frac{m^2}{H^2}\right).
+\]
+In particular the \(n-1\) ratios using one representative per
+class are multiplicatively independent when
+\(m\le c_{F,\mathcal S}(H^2/\ln H)^{1/3}\) for a sufficiently
+small positive constant. For \(m=o(H/\sqrt{\ln H})\) the
+deficiency is \(o(m)\).
+
+Condition \eqref{eq:avoid} implies \(n=bm\) on every segment.
+Conversely, if \eqref{eq:avoid} fails, there is a fixed length
+\(m\) with dependent ratios for arbitrarily large legal inputs.
+The condition can be tested by a finite search.
+\end{theorem}
+
+\begin{corollary}\label{cor:shift-cosets}
+For any subgroup of \(\mathbb Q_{>0}^{\times}\) of rank \(d\),
+each coset contains the values \(Y_{i,s}^*\) of at most
+\(d+1+\delta\) classes. At least \(n-1-\delta\) distinct primes
+outside \(\mathcal S\) divide the product of all \(Y_{i,s}\).
+In the independence range the bounds are \(d+1\) and \(n-1\).
+\end{corollary}
+\begin{proof}
+The ratios for any reference generate the same group.
+If a coset meets \(q\ge1\) classes, use one as reference.
+The other \(q-1\) ratios in the coset comparison have rank at
+most \(d\), so \(r\le d+n-q\). Each prime counted in the
+second assertion supplies at most one valuation row, and all
+other rows vanish.
+\end{proof}
+
+On an infinite path one can take \(X=x_N\), since
+\(H\ge N\ln(81/64)\). These bounds supply necessary conditions
+for such a path.
+
+\subsection{An effective test for the shifts}
+
+If \(f_U(-s)=-t\), take a word consisting of one initial letter
+followed by \(U\). For every legal start,
+\[
+                   x_{1+|U|}+t=S_U(x_1+s).
+\]
+Thus the two indexed values coincide after deletion. The
+word has arbitrarily large legal starts in its residue class,
+which proves the converse.
+
+Set \(R=\max_{s\in F}|s|\). Choose an integer \(L\ge1\)
+with \(R\lambda^{-L}<1\). For any word \(V\) of length \(L\)
+and any \(t\in F\),
+\[
+        |f_V^{-1}(-t)|\le R\lambda^{-L}+4<5.
+\]
+If this preimage were an integer, its residue modulo \(D_V\)
+would be the unique legal class for \(V\), by invertibility
+of \(P_V\) modulo \(D_V\). No integer in \([-4,4]\) lies in
+either first-letter class. Consequently
+\[
+                 v_3(t_V+D_V t)<J_V,\qquad P_V=3^{J_V}.
+\]
+Here \(v_3(0)=+\infty\). For any \(U=WV\) ending in those
+\(L\) letters we have
+\[
+ t_U+D_Ut-P_Us=P_V(t_W-P_Ws)+D_W(t_V+D_Vt).
+\]
+Since \(D_W\) is a 3-adic unit, the valuation of this expression
+is less than \(J_V\le5L\). Thus only lengths \(1,\ldots,L-1\)
+need to be checked in \eqref{eq:avoid}. In fact, for each \(s\)
+iterate from \(-s\), taking the unique letter whose image is
+integral whenever one exists. A witness must follow this
+iteration, since an integral final image forces the starting
+residue for the whole word. Thus at most \(b(L-1)\) steps
+and membership tests in \(-F\) suffice.
+
+Taking the maximum of \(5L\) and all finite valuations for the
+shorter words gives a constant \(C=C_F\) such that
+\begin{equation}\label{eq:shift-uniform}
+                v_3(t_U+D_Ut-P_Us)\le C\qquad
+                 \mathrm{if}\quad t_U+D_Ut-P_Us\ne0.
+\end{equation}
+Include here the empty word for \(s\ne t\), with \(t_U=0\)
+and \(P_U=D_U=1\).
+
+\subsection{Detecting the first surviving moment}
+
+Use the prefix exponents \(P_i=3^{J_i}\), \(D_i=2^{E_i}\)
+and translations \(t_i\) from the block formulas. Write
+\[
+ Y_{i,s}=S_i(X+z_{i,s}),\qquad
+ z_{i,s}=(t_i+D_i s)/3^{J_i},\qquad |z_{i,s}|\le R+4 .
+\]
+For \(i\le j\) and the intervening word \(U=w[i,j)\),
+\[
+ z_{j,t}-z_{i,s}=\frac{D_i}{3^{J_j}}
+                       (t_U+D_Ut-P_Us).
+\]
+Thus distinct indices coincide as nodes exactly when the
+intervening word takes \(-s\) to \(-t\). This proves the
+assertion about \(n=bm\) under \eqref{eq:avoid}. For arbitrary
+\(F\) retain just one index per class, including the reference.
+By \eqref{eq:shift-uniform} each retained pair of distinct
+nodes has difference valuation between \(-J_j\) and \(-J_j+C\).
+All subsequent arrays and products in the rank proof are over
+these representatives.
+
+\begin{lemma}\label{lem:shift-moments}
+For integers \(k\ge2bC+3\) put \(M=2\cdot 3^{k^2}\) and
+\(D=b(k+1)\). For every nonzero integer array \((a_{i,s})\)
+with \(\sum a_{i,s}=0\) and \(\max |a_{i,s}|\le M\), some
+\(1\le l\le D\) satisfies
+\[
+       \left|\sum_{i,s} a_{i,s} z_{i,s}^l\right|
+                                        \ge 3^{-lJ_m}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose all moments through \(D\) vanish, including the
+constant moment. Choose an occupied node \(z_*\) with coefficient
+\(a_*\) in the last occupied layer \(j\).
+Form a monic polynomial \(P\) with roots all other occupied
+nodes in layer \(j\) and all occupied nodes in the \(k\) most
+recent earlier occupied layers, or all earlier ones if fewer.
+Its degree is at most \(D-1\). Therefore
+\(\sum a_{i,s}P(z_{i,s})=0\).
+If no earlier nodes survive this contradicts \(a_*P(z_*)\ne0\).
+
+For each surviving earlier node \(w\) and root \(z\) in layer
+\(i\), we have
+\[
+ v_3(w-z)-v_3(z_*-z)\ge J_j-J_i-C.
+\]
+The \(h\)-th earlier occupied layer contributes at least one
+root with \(J_j-J_i\ge4h\). Accounting for the loss \(C\)
+at every root, we obtain
+\[
+ v_3(P(w))-v_3(P(z_*))\ge 2k(k+1)-Cb(k+1)>\log_3 M .
+\]
+Equation~\eqref{eq:interpolation} now forces
+\(v_3(a_*)>\log_3 M\), impossible.
+The common denominator \(3^{lJ_m}\) for the \(l\)-th powers
+gives the stated real separation.
+\end{proof}
+\subsection{Products and valuation rank}
+
+Put
+\[
+ k=\left\lfloor\frac1{100b}
+                      \min(H^{2/5},H/m)\right\rfloor .
+\]
+For \(k<2bC+3\) we have \(m\gg_F H\) for large \(H\),
+so \(\delta\le bm\) suffices. Assume \(k\ge2bC+3\),
+with \(D,M\) as in the lemma.
+For a nonzero array as in the lemma put
+\[
+       W=\prod_{i,s}Y_{i,s}^{a_{i,s}},\qquad
+       Q=\prod_{i,s} S_i^{a_{i,s}},\qquad
+       \Lambda=\ln(W/Q).
+\]
+Then \(Q\) is supported on two and three. For the first
+nonzero moment \(\mu_l\), apply \eqref{eq:log-expansion}
+with \(A=R+4\). The error
+\(O(bmM((R+4)/X)^{l+1})\) is less than half the main term
+for sufficiently large \(H\). Indeed its relative size
+is \(O(mMD\,(R+4)^{D+1}3^{DJ_m}/X)\), and
+\[
+ D\le2bk,\quad DJ_m\ln3\le10bkm\ln3<.11H,\qquad
+      \ln M=k^2\ln3+\ln2<.01H
+\]
+eventually. Thus
+\[
+                 0<|\Lambda|\ll m M/X<e^{-H/2}.
+\]
+
+For clarity, this implies the quantitative separation
+\begin{equation}\label{eq:shift-height}
+                  h(W^*)\gg_{F,\mathcal S}
+                        \frac{H}{1+\ln(mM)}.
+\end{equation}
+We use the weighted logarithm bound of Matveev
+\cite[Theorem~2.1]{Matveev} in the form given in
+\cite[Theorem~3.1]{BGGL}.
+Indeed \(h(W/Q)\ll m M H\) since \(m\le H\).
+Use the primes of \(\mathcal S\) with nonzero exponents
+in \(W/Q\) and the last base \(W^*\) with exponent one if
+\(W^*\ne1\). These bases are multiplicatively independent
+by considering primes outside \(\mathcal S\).
+With fixed prime height parameters \(1+\ln p\) and last
+parameter \(K=1+h(W^*)\) if the last base occurs, the result
+over \(\mathbb Q\) has weighted coefficient parameter
+\(O_{\mathcal S}(1+mMH/K)\), since the variable base is last.
+It gives
+\[
+    H/2<-\ln|\Lambda|
+           \ll_{F,\mathcal S} K\ln(2+mMH/K).
+\]
+When \(W^*=1\) set \(K=1\) and use only the fixed primes.
+The single-base case follows directly from
+\(|j\ln(a/b)|\ge|\ln(a/b)|\ge1/\max(a,b)\) for distinct positive integers \(a,b\) and nonzero integer \(j\).
+If \(K<H\), division by \(K\) gives
+\(H/K\ll_{F,\mathcal S}\ln(2+mM)+\ln(H/K)\),
+hence \(K\gg_{F,\mathcal S} H/(1+\ln(mM))\), also true for
+\(K\ge H\). Since \(\ln(mM)=O(H^{4/5}+\ln H)=o(H)\),
+the added one in \(K\) is negligible. This proves
+\eqref{eq:shift-height}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:shift-products}]
+List the \(n\) representatives as \(Y_1',\ldots,Y_n'\),
+starting with the reference. The ratios of consecutive
+terms, after deletion, have the same rank \(r\) as in the
+theorem by telescoping. All products
+\[
+       \prod_{j=1}^{n-1}
+          \left(\frac{(Y_{j+1}')^*}{(Y_j')^*}\right)^{b_j},
+                       \qquad 0\le b_j<3^{k^2},
+                       \quad b_j\in\mathbb Z ,
+\]
+are distinct. Indeed subtracting two digit lists gives a
+quotient \(W^*\) with a nonzero exponent array of sum zero
+and absolute values at most \(2\cdot3^{k^2}\).
+Use \eqref{eq:shift-height}.
+
+Choose \(r\) prime valuations projecting the valuation
+space injectively, by taking independent rows. Each selected
+valuation of a product is an integer of size \(O(mMH)\).
+Consequently
+\[
+           (n-1) k^2\ln3\le r(k^2\ln3+O(\ln H)).
+\]
+The defect is \(O(m\ln H/k^2)\), at most
+\(O(m\ln H(H^{-4/5}+m^2/H^2))\).
+When \(m\le H^{3/5}\) this is less than one for large \(H\),
+so the defect vanishes. Otherwise the second term dominates.
+This proves the claimed bound.
+\end{proof}
+
+\subsection{A longer window for bounded digits}
+
+On the unshifted segment write \(f_i=4,5\) according as the
+letter at \(i\) is A or B.
+For \(X\) sufficiently large and \(3^{J_m}\le X/10^6\),
+all the \(3^{J_m}\) products
+\[
+      \prod_{i=0}^{m-1}
+        \big((x_{i+1}/x_i)^*\big)^{b_i},
+             \qquad 0\le b_i<3^{f_i},\quad b_i\in\mathbb Z ,
+\]
+are distinct. The height of any quotient of two distinct
+products is \(\gg_{F,\mathcal S}H/(1+\ln(2m))\).
+For \(\mathcal S=\{2,3\}\) it is \(\gg H\).
+Such a window can start at \(X=x_N\) and have
+\(m=\lfloor N/24\rfloor\) for all large \(N\), since
+\(3^{5/24}<81/64\).
+
+To prove this, put \(z_0=0,\ z_i=t_i/3^{J_i}\).
+For a digit difference \(a_i\) the logarithm after dividing
+out the slope product is
+\[
+ \Lambda=\sum_{i<m}a_i\ln\frac{X+z_{i+1}}{X+z_i},
+ \qquad
+ \left|\Lambda-\frac1X\sum_{i<m}a_i(z_{i+1}-z_i)\right|
+                                      \le 242\cdot16/X^2 .
+\]
+The error follows by integrating \(1/(X+t)-1/X\) over
+disjoint intervals in \([0,4]\).
+The linear sum is nonzero. At its last nonzero index \(i\),
+the increment has valuation \(-J_{i+1}\), and
+\(v_3(a_i)< f_i\). Thus this summand has lower valuation
+than every earlier one. The sum has magnitude at least
+\(3^{-J_m}\), giving \(0<|\Lambda|\le 968/X\).
+The same logarithm estimate as above proves the first height
+bound. For the second, the exponent costs of the slope
+product are \(O(m)=O(H)\). If the unstripped product quotient
+has no factors two or three the same holds for all the prime
+exponents in the logarithm estimate. This is automatic for
+interior boundaries since a legal input is odd and an output
+is prime to three. At either end the one remaining exponent
+contribution costs \(O(H)\) by the boundary size. Hence the
+estimate becomes \(H\ll K\ln(2+H/K)\), which implies
+\(K\gg H\).
+
+\subsection{A maximal interval and the need for ratios}
+
+Any finite set avoiding \(-20\bmod81\) satisfies
+\eqref{eq:avoid}. Indeed for nonempty \(U\), either last letter
+gives \(4t_U+D_U\equiv0\pmod{81}\). Thus
+\(4(t_U+D_Ut-P_Us)\equiv D_U(4t-1)\pmod{81}\), which is
+nonzero for such shifts.
+
+In particular \(F=\{-19,\ldots,60\}\) gives \(80m-1\)
+independent ratios in the stated range. This interval is
+maximal under inclusion among integer intervals with uniform
+independence. Extending at either end introduces an equality
+after deletion whenever an A occurs between observed layers,
+since on A
+\[
+  x_{i+1}-20=(81/64)(x_i-15),\qquad
+  x_{i+1}+61=(81/64)(x_i+49).
+\]
+The word AA with \(m=2\) supplies both witnesses at \(i=1\)
+for arbitrarily large legal starts.
+
+For the right extension \(F=\{-19,\ldots,61\}\) there is
+also the identity \(x_{i+1}+61=(243/128)(x_i+33)\) on B.
+In fact this extension has exactly \(n=80m+1\) classes on
+every word. The only possible first inputs in \(-F=[-61,19]\cap
+\mathbb Z\) are \(-49,15\) for A and \(-33\) for B. Their
+images are \(-61,20,-61\), respectively, none allowing a
+further letter. Thus exactly one pair coalesces at each of
+the \(m-1\) transitions, and these pairs are disjoint.
+
+The maximality just proved concerns inclusion. Arbitrarily
+long intervals satisfy \eqref{eq:avoid} far from zero. For
+example, for \(a\ge1\) the shifts from \(10a\) to \(11a-1\)
+work since for \(s\ge10a\) we have
+\(-f_U(-s)\ge\lambda(s-4)+4>11a-1\) for every nonempty
+\(U\), by the bound on \(c_U\).
+
+Even in the absence of collisions one cannot uniformly replace
+the ratios by the unscaled \(Y_{i,s}^*\). Fix any nonempty
+prescribed word of length \(m\) and any \(s\in F\). Put
+\[
+   a=\min\{J_m,v_3(t_m+D_ms)\}.
+\]
+Choose arbitrarily large integers \(l\) such that
+\[
+ D_m 2^l\equiv(t_m+D_m s)/3^a\pmod {3^{J_m-a}} .
+\]
+For \(a=J_m\) there is no restriction. Otherwise the right
+side is a unit, and two generates the units modulo each power
+of three, by \(v_3(4^{3^j}-1)=1+j\) from successive cubing.
+Then \(X=(D_m(3^a2^l-s)-t_m)/P_m\) is a positive integer for
+large \(l\) and lies in the unique legal class for the word,
+since \(P_mX+t_m\equiv0\bmod D_m\).
+Its terminal value satisfies \(Y_{m,s}=3^a2^l\), so
+\(Y_{m,s}^*=1\). No continuation from the terminal boundary
+is required.

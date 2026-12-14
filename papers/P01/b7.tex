@@ -1,0 +1,216 @@
+\section{Multiplicity and support in seven-term relations}
+\label{sec:b7-partial}
+
+\begin{theorem}
+Suppose two different seven-term multisets of boundary values on a
+single positive integer \(A/B\) path have the same sum. After cancellation
+of common terms, the largest remaining boundary value occurs once
+on its side of the equality.
+\end{theorem}
+
+\begin{proof}
+The six-term theorem shows that both sides still have seven terms
+after cancellation. By the short-span certificate the first and last
+participating boundaries are separated by at least seventeen blocks.
+Exchange sides if necessary so that the last nonzero coefficient
+is positive, and call it \(c\). Let \(x_*\) be the earliest participating
+boundary, \(x_f\) the last, and \(R_i\) the forward slope from \(x_*\)
+to the \(i\)-th participating boundary, with \(R_f\) the whole slope.
+The affine inverse representation is
+\[
+ x_i=(R_i/R_f)x_f-e_i,\qquad 0\le e_i\le 65/17 .
+\]
+The bound follows by composing the two inverse maps. For either inverse
+map the magnitude of the translation is at most \(65/17\) times one
+minus the slope. The positive and negative coefficient masses are
+both seven, so the necessary normalized-slope condition is
+\[
+ \left|\sum_i c_i R_i\right|
+ \le \frac{7\cdot65/17}{x_f/R_f}
+ \le \frac{7\cdot65/17}{x_*}
+ < \frac{28}{m_{17}} .
+\]
+Here \(m_{17}\) is the minimum input of any legal seventeen-block
+word, as verified in the preceding certificates. We use
+\(28/m_{17}<2^{-89}\).
+
+The search in Section~\ref{sec:b6} applies with both signed budgets
+increased to seven and this new exact terminal tolerance. At each
+step the earlier-sum enclosures depend only on the masses left.
+The same verified tables apply where they are defined; the ordinary
+mass bound applies elsewhere. The exhaustive primary computation
+checks the roots \(c=2,\ldots,7\), splitting \(c=2\) into \(128\)
+first-edge partitions. It processes \(9{,}092{,}748{,}242\) nodes
+with \(127{,}792{,}930\) precision refinements and zero near-slope
+candidates.
+
+The independent fixed-point search of \(c=2\) covers all \(128\)
+partitions and visits \(7{,}556{,}319{,}482\) nodes. It makes
+\(8{,}449{,}519\) exact terminal comparisons and finds zero candidates.
+Its first-edge count uses the exact remaining-mass ratio \(64/81\),
+which differs from the looser primary bound \(13/16\).
+For \(c=3,\ldots,7\) an independent fixed-point run using only the
+ordinary remaining-mass bound processes \(139{,}298{,}996\) nodes,
+makes \(313\) exact terminal comparisons, and finds zero candidates.
+The replay instructions and partition records accompany the paper.
+
+Thus \(c\) cannot have a value from \(2\) to \(7\), and so \(c=1\).
+\end{proof}
+
+\begin{theorem}\label{thm:eight-boundaries}
+Every selection of at most eight boundary values on one positive
+integer \(A/B\) path is a \(B_7\) set, including selections
+containing the final output. Thus any equality of two different
+seven-term multisets has at least nine participating boundaries
+after common terms are cancelled.
+\end{theorem}
+
+\begin{proof}
+Let \(R_i\) be the slopes from the earliest participating
+boundary as above, with indices restarting at zero.
+The signed multiplicities of a putative relation have balanced
+positive and negative masses \(h\le7\). The certificate in
+Section~\ref{sec:short-span-certificate} excludes spans through
+sixteen by padding both sides with common summands.
+For all greater spans, the inverse estimate used above gives
+\[
+         \left|\sum_i c_i R_i\right|
+              <28/m_{17}<2^{-89}.
+\]
+We prove a contradictory lower bound of \(2^{-45}\) for every
+balanced nonzero coefficient list with at most eight occupied
+positions and \(h\le7\), with no restriction on the gaps.
+
+There is a shorter way to check the reduction for this theorem alone.
+The program \texttt{check\_short\_add.py} enumerates the seven-term
+multisets on each word of length one through eight. With the notation
+of Section~\ref{sec:short-span-certificate}, it compares pairs in order
+of slope and stops for a fixed first multiset once \(Km>28D\). No two
+different multisets have equal slope, by reduction modulo the denominator
+of the last differing block. Of the pairs retained, none gives a legal
+positive root. The same program checks all \(2^9\) input classes of
+length nine and finds \(m_9=1109054555607759\). Thus at every larger
+span, including nine, the inverse estimate gives
+\( |\sum_i c_i R_i|<28/m_9<2^{-45}\).
+
+Put \(\epsilon=2^{-45}\). Read observations in reverse order.
+Choose the last coefficient \(c\) positive by changing signs.
+For signed masses \(h,h\), the initial normalized slope sum is
+\(y=c\), with masses \(p=h-c,n=h\) still to place and \(d=7\)
+available positions. This gives 28 roots, \(1\le c\le h\le7\).
+Appending an earlier coefficient \(z\ne0\) across a gap replaces
+\[
+ y\longmapsto y'=z+Ry,\qquad
+ R=(81/64)^u(243/128)^v,\quad u,v\ge0,\quad u+v>0.
+\]
+The gap only needs its two counts. The new budgets are
+\(p'=p-\max(z,0)\), \(n'=n+\min(z,0)\), \(d'=d-1\).
+Require nonnegative budgets and
+\(\mathbf1_{p'>0}+\mathbf1_{n'>0}\le d'\).
+For the final absolute value to be at most \(\epsilon\), it is necessary that
+\[
+ -p-\epsilon\le Ry\le n+\epsilon,\qquad
+ -64p'/81-\epsilon\le y'\le64n'/81+\epsilon .
+\]
+Indeed, measured at the new observation, all still earlier slope
+ratios are at most \(64/81\), while the new coefficient itself has
+ratio one. Passing from the earliest observation to this one can
+only decrease the tolerance. These tests bound gap enumeration
+because \(y\ne0\). The leading coefficient of each suffix is
+nonzero modulo 81 and all later slope ratios belong to
+\(81\mathbb Z_{(3)}\).
+
+\paragraph{Enclosures with a budget of positions.}
+For \(d\le3\) keep an outer cover of those \(y\) that can pass
+the final test with masses \(p,n\) and at most \(d\) further
+observations. Use half-open cells \([i/T,(i+1)/T)\),
+\(T=2^F\). For zero remaining masses mark cells \(-1,0\)
+at every budget, covering \([-\epsilon,\epsilon]\).
+For each possible coefficient \(z\) map the marked cells for
+\((d',p',n')\) by
+\[
+                  t\longmapsto q(t-z),\qquad
+                  q\in\{64/81,128/243\}.
+\]
+At \((d,p,n)\) also close under both maps with \(z=0\).
+This allows any number of additional gap letters. For
+\(q=r/s\) the image of cell \(i\) meets precisely the cells
+from \(\lfloor r(i-zT)/s\rfloor\) through
+\(\lfloor(r(i+1-zT)-1)/s\rfloor\). There are at most two.
+The zero-coefficient maps move towards zero, so a sweep
+from the outside in suffices. Indeed all marked cells lie
+in \([-p-1/T,n+1/T)\), by induction using contraction
+and outward rounding. After a nonempty step their indices
+are between \(-7T\) and \(7T-1\). Thus the finite array and
+the sweep cover every possible completion.
+
+\paragraph{Reproduction.}
+The primary traversal in \texttt{support.cpp} uses \(F=19\).
+It enumerates the count of A and then that of B, multiplying
+interval endpoints at scale \(2^{110}\) by the exact dyadic
+slopes and rounding outwards. A gap loop stops when the
+first inequality fails in the increasing direction of magnitude.
+The second traversal in \texttt{support\_ref.cpp} uses \(F=18\)
+and checks all required cell inclusions, including those
+with zero coefficient, separately from the common table builder.
+It chooses the coefficient first, uses the weaker ratio \(4/5\),
+and searches a sorted list of 6036 outward-rounded slope intervals
+with integer mantissas. The normalized sum is enclosed at
+scale \(2^{55}\). Its interval has strict sign whenever expanded,
+as checked in the run, so \(|y|\ge2^{-55}\). Every needed gap
+has \(R<14\cdot2^{55}\). Each enumeration tail omitted from
+the list begins above this bound. In fact the first omitted
+ratio for a fixed A count has a lower mantissa at least
+\(2^{61}\) over a denominator at most two, and the pure A
+cutoff is checked directly. Candidate leaves are recomputed
+at scale \(2^{110}\) with B factors first.
+
+Both traversals discard a state using its cover only if the whole
+enclosure misses the marked cells. The checks use signed 128-bit
+intermediates. In the primary traversal a scaled endpoint subjected
+to a slope multiplication has modulus at most \(32\cdot2^{110}\).
+In the second traversal a scaled input of modulus below \(8\cdot2^{55}\)
+is multiplied by a mantissa below \(2^{63}\).
+The numbers of nonterminal calls by current support size are
+\[
+\begin{array}{c|rr}
+  &\hbox{gap first}&\hbox{coefficient first}\\\hline
+1&28&28\\
+2&546&558\\
+3&19866&20107\\
+4&607628&615178\\
+5&14470750&14651526\\
+6&234599012&244950878\\
+7&564223806&735321225
+\end{array}
+\]
+The first traversal has no surviving terminal. All 20 coarse
+candidates of the second fail the refined test.
+The replay command is \texttt{sh run\_add.sh}.
+
+\paragraph{Independent inclusion check.}
+The two traversals share a grid builder. To verify its output at both
+precisions, \texttt{export\_runs.cpp} queries every cell and reports
+maximal marked intervals in grid units. The Python checker
+\texttt{verify\_runs.py} verifies the base intervals and each required
+inclusion by integer cross multiplication. For an input interval
+\([a,b)\) and a target interval \([u,v)\), the test is
+\[
+            su\le r(a-zT)<r(b-zT)\le sv .
+\]
+It also tests \(z=0\) at unchanged budgets. These inclusions suffice by
+induction on the number of remaining blocks, whether or not the covers
+are minimal. Across all \(224\) states the check verifies
+\(12{,}479{,}530\) interval images for \(F=18\) and
+\(20{,}324{,}798\) for \(F=19\).
+The driver \texttt{audit\_support.py} additionally checks the \(6036\)
+ratio enclosures against exact fractions and verifies the presence of
+all \(5620\) nonempty gap types with \(R\le14\cdot2^{55}\) by
+enumerating in order of total length. No length beyond \(173\) is
+needed since \((81/64)^{174}>14\cdot2^{55}\). Exact rational
+evaluation rejects all \(20\) coarse terminal candidates.
+This excludes all candidates with absolute normalized sum at most
+\(2^{-45}\), proving the required separation. If cancellation leaves
+at most eight values from a larger set, padding the shorter
+multisets with copies of any surviving value yields the same contradiction.
+\end{proof}

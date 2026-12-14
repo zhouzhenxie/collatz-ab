@@ -1,0 +1,156 @@
+\section{Odd states of unrestricted positive Collatz trajectories}
+\label{sec:pp-orbits}
+
+We now drop the restriction to two blocks. Fix a finite set
+\(\mathcal P\) of \(s\) primes containing two and three.
+For a positive integer \(y\), let \(y^{(\mathcal P)}\)
+denote the integer obtained by removing all factors from
+\(\mathcal P\), with multiplicity. Count \(y\) when \(y^{(\mathcal P)}=z^p\)
+for some integer \(z\ge1\) and some prime \(p\).
+This convention includes integers supported on \(\mathcal P\).
+It also includes all perfect powers. The exponent can vary
+at each visit. Logarithms in this section are natural.
+
+\begin{theorem}\label{thm:pp-orbits}
+Let \(y_0,\ldots,y_{N-1}\) be successive odd states of any
+positive Collatz trajectory. Put \(W=N+\ln y_0\).
+The number of distinct counted values in this list is
+\[
+                           O_{\mathcal P}\big(W/\ln(2W)\big).
+\]
+In particular, on any fixed positive trajectory which is
+not eventually periodic, the counted positions among the
+first \(N\) odd states number \(O_{\mathcal P}(N/\ln N)\).
+\end{theorem}
+
+\begin{lemma}\label{lem:pp-odd-window}
+Start at an odd value \(X\) and inspect the odd inputs
+within the first \(H/100\) shortcut steps, where \(H=\ln X\).
+The number of counted positions is at most
+\[
+       \exp\!\left((\sqrt{116}+o_{\mathcal P}(1))
+                   \sqrt{\ln H\,\ln\ln H}\right)
+                 \qquad(H\to\infty).
+\]
+For each fixed choice of exponent \(p\), the number in this
+window is \(O_{\mathcal P}(1)\), uniformly in \(p\).
+\end{lemma}
+\begin{proof}
+Use shortcut time as index and denote the inputs by \(v_i\),
+with \(v_0=X\). All inputs in the window satisfy
+\(0.99H\le\ln v_i\le1.01H\) since each step multiplies by
+a factor in \([1/2,2]\). Put \(S_i=3^{f_i}/2^i\), where
+\(f_i\) counts odd inputs before time \(i\). For \(i<j\)
+both odd-input times,
+\[
+      0<\ln\frac{v_j/S_j}{v_i/S_i}
+       =\sum_{\substack{i\le h<j\\v_h\ {\rm odd}}}
+                           \ln(1+1/(3v_h))
+       \le H e^{-0.99H}\le e^{-0.97H}
+\]
+for large \(H\). The affine translation numerator on these
+\(j-i\) steps is positive and at most
+\(3^{j-i}-2^{j-i}\), by induction on the parity steps.
+It is divisible by \(\gcd(v_i,v_j)\).
+
+Let \(m\) satisfy \(s+2\le m\le\ln H\) and subdivide the window
+into \(O(m)\) intervals of diameter at most \(H/(500m)\).
+In each interval discard one sampled value maximizing the order
+at each prime of \(\mathcal P\), allowing coincidences.
+As in Theorem~\ref{thm:pp-frequency}, any at most \(m\) remaining
+sampled values are multiplicatively independent modulo
+\(\mathcal P\)-units. Indeed, a maximal-exponent comparison would
+bound one logarithm above by
+\((m-1+s)H\ln(3)/(500m)<0.99H\), using the gcd bound for
+the other values and for the removed maximizers.
+In particular every remaining \(v_i\) has a prime divisor
+outside \(\mathcal P\).
+
+Put \(Z_i=v_i/S_i\). For two distinct products of \(k\)
+such factors with \(1\le k\le p/2\), both parts of their
+reduced quotient are at most
+\[
+        \exp\big(k(1.01H+(H/100)\ln6)\big)\le e^{5pH/8}.
+\]
+If the quotient above one were a rational \(p\)-th power,
+the logarithm of its positive \(p\)-th root would be at
+least \(e^{-5H/8}/2\), yet at most
+\((k/p)e^{-0.97H}\). This is impossible for large \(H\).
+
+For a prescribed exponent use \(m=s+2\) and restrict to
+the positions counted with this exponent. For bounded \(p\)
+the single-factor case gives at most \(p^s\) positions, since
+each \(Z_i\) is a rational \(p\)-th power times a
+\(\mathcal P\)-unit. For sufficiently large \(p\) depending
+only on \(s\), any \(m\) retained positions would give
+\(m\) multiplicatively independent \(Z_i\)'s.
+Put \(L=\lfloor p/(4m)\rfloor\), and group the exponent vectors
+from \(\{0,\ldots,L-1\}^m\) by total and by the orders of
+the product at all primes in \(\mathcal P\) modulo \(p\).
+Since \(L^m>mLp^s\) for large \(p\), there are two vectors
+in one group. This contradicts the preceding quotient bound
+with \(k<mL\). This proves the fixed-exponent assertion.
+
+For the joint bound, retain only positions with chosen
+exponents \(p_i\ge T\) and use the subdivision with a growing
+\(m\). If one interval retains \(m\) positions, put
+\[
+    v_i=z_i^{p_i}\prod_{q\in\mathcal P}q^{b_{iq}},
+         \qquad z_i\ge2,\qquad (z_i,\prod_{q\in\mathcal P}q)=1
+\]
+at those positions. The logarithms of their \(m\) bases and
+the \(s\) fixed primes are independent over \(\mathbb Q\).
+Relative to the first retained position, the \(m-1\) log
+ratios of the \(Z_i\)'s are linear forms in these logarithms
+whose coefficients are \(O(H)\). They have full row rank,
+since each later base occurs in just its own form, and
+their magnitudes are at most \(e^{-0.97H}\). Also
+\(\ln z_i\le1.01H/T\). Applying the same simultaneous estimate
+as in Theorem~\ref{thm:pp-frequency}, now with \(n=m+s\)
+and \(t=m-1\), gives
+\[
+     \ln T\le \frac{\ln H}{m}
+             +\frac{58(m+s)^2}{m}\ln(10(m+s))
+                      +O_{\mathcal P}(\ln\ln H).
+\]
+Only the fixed prime factors in the product of height
+parameters and the number of variables have changed.
+The first parameter choice following \eqref{eq:pp-threshold}
+again violates this bound, since \(s\) is fixed. Thus
+\(O(m^2)\) positions can have exponent at least \(T\).
+Summing the fixed-exponent estimate below \(T\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pp-orbits}]
+It suffices to take \(W\) large. Retain one occurrence of
+each distinct counted odd value, choosing exponent two if the
+part outside \(\mathcal P\) is one. First count globally
+the values with
+\[
+          \ln y\le(\ln W)^2,\qquad z\le\sqrt W .
+\]
+There are \(O_{\mathcal P}(\sqrt W(\ln W)^{2s+2})\) choices,
+since the exponent and all orders at primes of
+\(\mathcal P\) are \(O((\ln W)^2)\). This is \(o(W/\ln W)\).
+
+Each remaining value has logarithm greater than \(\ln W\).
+In chronological order take the first uncovered one as the start
+\(X\) of a window of \(\lfloor H/100\rfloor\) shortcut steps,
+\(H=\ln X\), and repeat until all are covered. The sum of these
+\(H\)'s is \(O(W)\). Indeed the total shortcut time through
+the last listed odd state is at most
+\((\ln y_0+N\ln4)/\ln2\), by telescoping
+\(2^{e_j}y_{j+1}=3y_j+1\le4y_j\). The windows are disjoint,
+and only the final one may extend beyond this time. Its
+starting height is also \(O(W)\).
+
+If \(H>(\ln W)^2/2\), the lemma bounds the window count by
+\(O_{\mathcal P}(\sqrt H)=O_{\mathcal P}(H/\ln W)\).
+Otherwise every value in it has logarithm at most
+\(1.01H<(\ln W)^2\). Each remaining base therefore exceeds
+\(\sqrt W\), forcing \(p\le3H/\ln W\).
+The fixed-exponent bound of the lemma gives the same
+\(O_{\mathcal P}(H/\ln W)\) count. Summing proves the result.
+A repeated odd state forces eventual periodicity, giving
+the last assertion.
+\end{proof}

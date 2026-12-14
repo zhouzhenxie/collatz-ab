@@ -1,0 +1,191 @@
+\section{Two dictionaries for equal or nearby integers}
+\label{sec:jointcost}
+This argument applies to all large integers. A dictionary item
+is a positive integer, and its cost in base \(p\) will be
+\[
+             c_p(C)=\lgx C-v_p(C)\lgx p.
+\]
+This gives credit for trailing zeros. In each representation
+count an item only once, regardless of the number of its uses.
+The two dictionaries are charged separately, even when they
+contain the same integer.
+
+\begin{theorem}\label{thm:jointcost}
+Put \(H=\lgx X\), where \(X\) is a positive integer tending
+to infinity. Suppose \(Y\) is a positive integer with
+\[
+ |X-Y|\le 2^{H-L},\qquad 0\le L\le H .
+\]
+Suppose we have representations
+\[
+       X=\sum_i f_i C_i,\qquad Y=\sum_j g_j D_j ,
+\]
+where the \(C_i,D_j\) are positive integers of logarithm
+\(O(H)\). Here \(f_i\) is a sum of terms \(a2^u\), and
+\(g_j\) a sum of terms \(a3^u\), with integer exponents
+\(|u|=O(H)\), rational \(a\) of height \(o(H)\), and
+a bounded total number of terms. Then
+\[
+              L\le \sum_i c_2(C_i)+\sum_j c_3(D_j)+o(H).
+\]
+In particular the joint cost is at least \(H-o(H)\) for
+exact representations of the same integer.
+\end{theorem}
+
+\begin{proof}
+Pass to a countersequence with a fixed positive normalized
+violation. Use scale \(\lceil H\rceil\) in the limiting field
+of Section~\ref{sec:height} with \(\mathcal S=\{\infty,2,3\}\), with all the indicated units
+included. Set \(\ell=\lim L/H>0\), so
+\(\rho_\infty(X)=\rho_\infty(Y)=1\).
+List all dictionary columns separately, together with \(X,Y\)
+and \(X-Y\) if nonzero. These are rational integers.
+For a column \(Z_i\) put \(\alpha_i=\rho_\infty(Z_i)\).
+
+Normalize the primitive minors on the full list. Among bases
+drawn from \(X\) and the dictionary columns alone, minimize
+\(\sum_{i\in I}\alpha_i-\rho_\infty(P_I)\), using primitive
+maximal minors. We may insist it contain \(X\). Indeed if
+\(X=\sum_{i\in I}l_i Z_i\), then replacing a column by \(X\)
+shows that \(\rho_\infty(l_i)+\alpha_i\le1\) by optimality.
+Some term attains one by the ultrametric inequality on real
+weights, so this exchange preserves optimality.
+Write the basis as \((U,X)\).
+Such bases exist since \(Y\) and \(X-Y\)
+belong to the span of the dictionary columns. All indices
+in \(U\) are dictionary labels.
+Let \(P=P_{U,X}\), \(P'=P_{U,Y}\) with the displayed ordering.
+The two expansions give
+\[
+         P=\sum_i f_i P_{U,C_i},\qquad
+         P'=\sum_j g_j P_{U,D_j}.
+\]
+For every dictionary column \(Z\), minimality gives
+\[
+      \rho_\infty(P_{U,Z})\le \rho_\infty(P)+\rho_\infty(Z)-1.
+\]
+Choose a monomial \(M\) attaining the real weight of \(P\).
+It occurs in at least one summand of the first expansion, so
+\(M=2^u M_2\) as unit classes, for a monomial of \(P_{U,C_i}\).
+Writing \(a=\lim u/H\), the preceding inequality and the
+Laurent Gauss formula yield \(a\ge1-\rho_\infty(C_i)\).
+Here \(C_i\) is outside \(U\).
+
+If \(\rho_\infty(P-P')\ge\rho_\infty(P)\), use \((U,X-Y)\)
+at infinity and \((U,C_i)\) at both finite places.
+The sum of the three minor weights is at least
+\(\rho_\infty(M)+\rho_2(M_2)+\rho_3(M_2)=a\).
+By the primitive-minor inequality, writing
+\(b(U)=\sum_{Z\in U}\sum_{v\in\mathcal S}\rho_v(Z)\),
+\[
+     1-\rho_\infty(C_i)\le a
+          \le b(U)+1-\ell+\rho_2(C_i)+\rho_3(C_i).
+\]
+For each positive integer column its three-place weight sum
+is nonnegative and at most its normalized dictionary cost.
+This proves the required bound in this case.
+
+Otherwise the same maximizing monomial \(M\) occurs in \(P'\).
+Write \(M=3^v M_3\) with \(M_3\) in \(P_{U,D_j}\) for a
+ternary column outside \(U\). Then
+\(b=\lim (v\lgx3)/H\ge1-\rho_\infty(D_j)\).
+Use \((U,X)\) at infinity, \((U,C_i)\) at two and \((U,D_j)\)
+at three. The same argument gives
+\[
+       2-\rho_\infty(C_i)-\rho_\infty(D_j)\le a+b
+          \le b(U)+1+\rho_2(C_i)+\rho_3(D_j).
+\]
+The selected binary and ternary labels are distinct.
+Thus the normalized total cost is at least \(1\ge\ell\).
+Both cases contradict the assumed violation.
+\end{proof}
+
+\subsection{Distinct digit factors in two bases}
+For the base-\(p\) digit string of an integer \(z\), without
+leading zeros, let \(d_p\) be its length. A target is a
+contiguous interval equal to an interval starting strictly earlier.
+Allow also the digitwise complement \(t\mapsto p-1-t\) of
+an earlier interval. For fixed \(0<\epsilon<1\) let \(C_{p,\epsilon}\)
+be the union of all targets of length at least \(\epsilon d_p\).
+
+\begin{corollary}\label{cor:joint-digits-cost}
+For integers \(z\to\infty\),
+\[
+       \frac{|C_{2,\epsilon}|}{d_2}
+       +\frac{|C_{3,\epsilon}|}{d_3}\le 1+o(1).
+\]
+For \(X,Y\) as in Theorem~\ref{thm:jointcost}, the same sum
+for the binary string of \(X\) and ternary string of \(Y\)
+is at most \(2-L/H+o(1)\) whenever \(L/H\) stays bounded
+away from zero.
+\end{corollary}
+\begin{proof}
+For either string of length \(n\), fix \(0<\delta<\epsilon\).
+We construct a bounded
+number of pieces from a dictionary represented on disjoint
+positions of total length at most \(n-|C_{p,\epsilon}|+
+2\delta n/\epsilon\). For the complement variant, keep a
+minimal target cover. To change displacement \(q\) to
+\(q\lceil\delta n/q\rceil\), compose the identity or complement
+the corresponding number of times and trim by the increase
+in displacement. In the subsequent backward translations the
+only labels accumulated are the identity and the complement.
+For completeness we give details of the parse. No three targets
+in an irredundant cover meet, since otherwise one of the three
+would be covered by the others. Thus their number \(t\) is at most
+\(2/\epsilon\). The trimmed displacements \(s_j\) are each at
+least \(\delta n\), and the length removed from the union is at
+most \(t\delta n\). Take as cuts all endpoints of the trimmed
+targets, including also 0 and \(n\), and their translates by
+all nonnegative integer combinations of the \(s_j\) within
+\([0,n]\). The number of cuts is bounded in terms of
+\(\epsilon,\delta\) since no multiplier exceeds \(1/\delta\).
+On each covered elementary interval choose one applicable
+backward translation. Its image lies in one elementary interval,
+since any interior cut in the image would translate forward
+to an interior cut of the original. Iterate until reaching
+the uncovered set, taking at most \(1/\delta\) steps.
+Refine the uncovered intervals at the endpoints of the terminal
+images. Pull back this partition to the covered intervals.
+All pieces are represented by uncovered partition elements
+up to complementation. This proves the parsing assertion.
+
+Use the integer value of each representative as an item.
+A complemented piece of length \(r\) and original value \(c\)
+has value \(p^r-1-c\). Thus one extra item 1 of cost zero
+suffices. Omit any zero terms. Concatenation shifts each term
+by a power of its base, so the hypotheses of the theorem hold
+with a term count bounded in terms of \(\delta,\epsilon\).
+Each original item of length \(r\) costs at most \(r\lgx p\).
+Use \(d_p\lgx p=H+O(1)\) for both strings, divide the joint
+bound by \(H\), and let \(\delta\) decrease to zero.
+\end{proof}
+
+For a fixed integer \(r\ge0\), let \(B_p(r)\) count the
+nonempty digit intervals with an earlier occurrence at Hamming
+distance at most \(r\), also allowing complementation.
+For the two strings of the same \(z\) we obtain
+\[
+      \frac{\sqrt{2B_2(r)}}{d_2}+
+      \frac{\sqrt{2B_3(r)}}{d_3}\le1+o(1).
+\]
+Indeed fix a minimum length \(\epsilon d_p\) and take an
+irredundant subcover of the approximate targets. Each of its
+at most \(2/\epsilon\) intervals lies in \(C_{p,\delta}\)
+apart from at most \(r+(r+1)\delta d_p\) positions, by splitting
+at mismatches. A union of \(m\) positions contains at most
+\(m(m+1)/2\) intervals. Shorter intervals contribute at most
+\(\epsilon d_p^2+O(d_p)\). Apply the corollary, first letting
+\(\delta\) and then \(\epsilon\) tend to zero.
+
+In particular, for every sufficiently large \(z\), in at least
+one of the two bases a fraction at least \(3/4-o(1)\) of
+all nonempty intervals can be retained, with same-length
+strings at pairwise Hamming distance greater than \(r\), even
+after complementation. Indeed discard every counted target.
+The base may depend on \(z\). A diagonal choice allows
+\(r=r(z)\to\infty\) without an effective rate. For \(z=3^n\)
+the ternary coverage already tends to one for any fixed
+\(0<\epsilon<1\), so in binary the retained fraction tends to
+one. The corresponding assertion holds with two and three
+interchanged.

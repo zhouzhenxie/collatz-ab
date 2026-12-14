@@ -1,0 +1,211 @@
+\section{A common obstruction for overlapping factors}
+\label{sec:piece}
+
+Write \(E(U)=\lgx D_U\), \(W(U)=\lgx P_U\),
+\(G(U)=W(U)-E(U)\), and write \(E_i,W_i,G_i\) for prefix
+weights. All three are additive. For \(g=\lgx(243/128)\),
+\[
+        E(U)\ge6|U|,\qquad |U|/3\le G(U)\le g|U|.
+\]
+The scale is \(N\), and \(h_0(N)=o(N)\) is any prescribed
+nonnegative height bound. For fixed positive integers \(d,M\)
+a certificate for \(z\) means a nonzero polynomial vanishing
+at \(z\), of degree at most \(d\), each coefficient a sum of
+at most \(M\) terms
+\[
+                 q2^u3^v,\qquad h(q)\le h_0(N),
+                 \quad q\in\mathbb Q,\quad u,v\in\mathbb Z .
+\]
+The exponents may be arbitrary. Call an interval certified
+when its normalized translation \(c_U\) has a certificate.
+Equivalently one may test \(t_U\), by rescaling the argument
+by the power \(P_U\) of three. The certifying polynomials,
+their degrees and all terms may vary separately at each
+interval within the stated bounds.
+
+\begin{theorem}\label{thm:piece-cover}
+Fix \(\tau>0\) and a positive integer \(s\). On any positive
+legal path of length \(O(N)\) with \(\lgx x_0=O(N)\), let
+\([a,b)\) be the convex hull of at most \(s\) certified
+intervals with \(a\ge\tau N\). Suppose the intervals leave
+at most \(o(N)\) letters of their hull uncovered. Then
+\[
+                        E([a,b))\le\lgx x_a+o(N).
+\]
+This is uniform for fixed bounds in the hypotheses. If all
+intervals have length at least \(\epsilon N\) for fixed
+\(\epsilon>0\), their number can be arbitrary.
+\end{theorem}
+
+The single-interval estimate has appeared in the argument on
+separate polynomial equations in the companion work
+\emph{Polynomial equations with separate variables}. We give
+a proof below. The new step concerns the union. In general the
+translation of the overlap is unknown even if the two larger
+translations are given.
+
+\subsection{Shifting powers by an algebraic element}
+Use the limiting field of Section~\ref{sec:height} and
+\(\mathcal S=\{\infty,2,3\}\). We may include all finitely
+many required units of exponents \(O(N)\) in its construction.
+All sequences used as column entries below have common
+denominator outside \(\mathcal S\) of logarithm \(o(N)\)
+for each fixed finite list. In particular this holds for
+the original translations and any fixed number of operations
+of addition and multiplication on them.
+
+For clarity, any bounded list of certified values of height
+\(O(N)\) becomes algebraic over \(F\) after extraction, even
+with the unrestricted exponents above. For each nonzero
+value expand the equation and split the terms into minimal
+vanishing subsums. One subsum uses at least two distinct
+degrees since the original polynomial is nonzero. Fix the
+pattern on a subsequence. Divide by the unit of one term.
+If the maximum remaining absolute exponent \(H\) is not
+\(O(N)\), take \(H/N\to\infty\). At scale \(H\) all factors
+other than the units have height \(o(H)\). At least one
+unit lies outside the trivial class, which also occurs.
+Independence of distinct classes by Lemma~\ref{lem:gauss}
+gives a proper vanishing subsum, impossible. The reduced
+subsum gives a nonzero polynomial since no group at one
+degree can vanish. The zero value is already algebraic.
+
+\begin{lemma}\label{lem:piece-shift}
+Suppose \(X,Y\) are nonzero elements represented by sequences
+with denominators outside \(\mathcal S\) of logarithm
+\(o(N)\). Assume \(X-Y\) is algebraic over \(F\).
+If \(X\) is transcendental over \(F\), then
+\[
+          \sum_{v\in\mathcal S}\min(\rho_v(X),\rho_v(Y))\ge0.
+\]
+If instead \(\rho_\infty(X-Y)<\rho_\infty(X)\), the same
+inequality holds regardless of algebraicity of \(X\).
+\end{lemma}
+
+\begin{proof}
+For transcendental \(X\) take the power basis \(Z_i\)
+of \(F(X-Y)/F\), of size \(r\). For each fixed \(k\) the
+two lists
+\[
+        X^j Z_i,\qquad Y^j Z_i\qquad (0\le j<k,\ 0\le i<r)
+\]
+are bases over \(F\) of the same space. Indeed \(X\)
+remains transcendental over this finite extension, and
+putting \(Y=X-(X-Y)\) gives a block triangular change of
+basis with identity diagonal. The two primitive basis
+minors are equal up to sign. By Lemma~\ref{lem:gauss}
+their common sum of weights is nonnegative, by considering
+one monomial. At each place use the basis corresponding to
+the smaller weight. Theorem~\ref{thm:height} gives
+\[
+    0\le r\binom k2\sum_v\min(\rho_v(X),\rho_v(Y))
+                 + k\sum_{i,v}\rho_v(Z_i).
+\]
+Divide by \(k^2\) and let \(k\) grow.
+
+It remains to consider algebraic \(X,Y\) with
+\(z=Y/X\) satisfying \(\rho_\infty(z-1)<0\).
+We include the norm argument for this case. If \(z=1\)
+the conclusion follows from the product formula. Otherwise,
+let \(r=[F(z):F]\) and \(Z_i=X^{r-1-i}Y^i\) for \(0\le i<r\).
+For any \(L'=\sum c_iZ_i\ne0\) over \(F\),
+\[
+             \rho_\infty(c_i)\le\rho_\infty(L')+O(1)
+\]
+uniformly in the coefficients. Clear their Laurent
+denominators by \(D\), and append \(DL'\) to the list of
+\(Z_i\). The original basis minor is one and its replacement
+minor at index \(i\) is \(Dc_i\) up to sign, all primitive
+together. Use that replacement for \(c_i\ne0\) at infinity
+and the original basis at both primes. The terms in \(D\)
+cancel in Theorem~\ref{thm:height}, giving the bound.
+
+For the matrix \(A\) of multiplication by \(z-1\) in the
+power basis of \(F(z)\), apply the last bound to
+\((z-1)^k Z_i\). Every entry of \(A^k\) has weight at
+most \(k\rho_\infty(z-1)+O(1)\) at infinity. In the identity
+\[
+ \det(I-tA)\det\left(\sum_{i=0}^{k-1}t^iA^i\right)
+                         =\det(I-t^k A^k)
+\]
+give a polynomial \(\sum c_i t^i\) the weight
+\(\max_i(\rho_\infty(c_i)+i\eta)\), for
+\(0<\eta<-\rho_\infty(z-1)\). This is additive on products
+by taking the largest maximizing indices. For large \(k\)
+the right side has weight zero. Both factors have constant
+term one, so both have weight zero. Evaluating the first
+at \(-1\) shows
+\(\rho_\infty(\operatorname{Norm}(z)-1)<0\).
+
+Now use the two bases \((X^k Z_i)_i,(Y^k Z_i)_i\).
+Their primitive minors \(P,Q\) satisfy
+\(Q/P=\operatorname{Norm}(z)^k\) in the displayed order.
+Hence \(\rho_\infty(Q-P)<\rho_\infty(P)\), and by
+Lemma~\ref{lem:gauss} they share a real maximizing
+monomial. Its weights sum to zero. Thus any choices of
+these two bases at the three places give a nonnegative
+sum of minor weights. Choosing the smaller entry weights
+as before yields
+\[
+    0\le kr\sum_v\min(\rho_v(X),\rho_v(Y))
+                     +\sum_{i,v}\rho_v(Z_i).
+\]
+Again let \(k\) grow.
+\end{proof}
+
+\subsection{Intersections and unions}
+
+\begin{lemma}\label{lem:piece-cross}
+For three consecutive nonempty words \(U,V,T\), suppose
+\(c_{UV},c_{VT}\) are algebraic over \(F\). Include all
+slope units in \(F\). Then each of \(c_U,c_V,c_T,c_{UVT}\)
+is algebraic over \(F\).
+\end{lemma}
+\begin{proof}
+If any piece has length \(o(N)\), its translation belongs
+to the small field. The composition formula then gives all
+the assertions. Otherwise work with positive limiting length
+ratios. Put
+\[
+    X=c_U,\qquad Y=m_{UV}c_T,\qquad
+    X-Y=c_{UV}-m_U c_{VT}.
+\]
+The last expression is algebraic. If \(X\) were transcendental,
+Lemma~\ref{lem:piece-shift} would give
+\[
+ 0\le\rho_\infty(Y)+\rho_2(Y)+\rho_3(X)
+ \le \lim\frac{-G(UV)-E(UV)+W(U)}N
+ =-\lim\frac{W(V)}N<0.
+\]
+Here each translation is bounded in real magnitude by four,
+is two-adically integral and has denominator dividing its
+ternary product. Thus \(X\) is algebraic, giving all
+claims by composition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:piece-cover}]
+Suppose there were a sequence of violations by a fixed
+positive multiple of \(N\). When each interval has length
+at least \(\epsilon N\), take a minimal subfamily with the
+same union. Ordered by left endpoints its right endpoints
+increase strictly, and intervals two steps apart are
+disjoint, since otherwise the middle one is redundant.
+Thus the number retained is bounded by twice the path
+length divided by \(\epsilon N\). Insert the uncovered
+gaps of the hull as further intervals. Their translations
+have height \(o(N)\). Extract as above and include all
+units at interval endpoints.
+
+Each member now has translation algebraic over \(F\).
+Merge adjacent members by composition and crossing members
+by Lemma~\ref{lem:piece-cross}, dropping contained intervals.
+The hull \(I=[a,b)\) therefore has algebraic translation.
+For \(X=x_a\) and \(Y=m_I x_b=X+c_I\) we have
+\(\rho_\infty(X)>0\) since \(a\ge\tau N\). The second
+case of Lemma~\ref{lem:piece-shift} gives
+\[
+  0\le\rho_\infty(X)+\rho_3(X)+\rho_2(Y)
+       \le\lim (\lgx x_a-E(I))/N ,
+\]
+a contradiction.
+\end{proof}

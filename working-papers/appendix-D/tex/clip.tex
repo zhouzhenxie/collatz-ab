@@ -1,0 +1,143 @@
+\section{Clipping the triangles at the last column}
+\label{sec:clip}
+
+Write \(r=(5\rho-7)/7\), and put
+\[
+                 c_*=\frac{r}{1+2r}.
+\]
+The following strengthens Theorem~\ref{thm:carry-area} for the
+same sets. It also permits a smaller cutoff at most observation
+lengths.
+
+\begin{theorem}\label{thm:clip}
+On any fixed infinite positive path, let \(\mathcal Z_N\)
+consist of cells of \(\mathcal A_N\) in components of zero
+carries of diameter at least \(\epsilon N\), for fixed
+\(\epsilon>0\). Then
+\[
+ \limsup_{N\to\infty}\frac{\mu(\mathcal Z_N)}{\mu(\mathcal A_N)}
+       \le c_*<0.10451,\qquad
+ \limsup_{N\to\infty}\frac{|\mathcal Z_N|}{|\mathcal A_N|}
+       \le \frac{35 c_*}{24+11c_*}<0.14544 .
+\]
+The same bounds hold with diameter cutoff
+\(C N\ln\ln\ln N/\ln\ln N\) for a sufficiently large absolute
+constant \(C\), after excluding a set of dyadic intervals
+\((2^{k-1},2^k]\) with \(O(\sqrt{\ln X})\) such intervals
+meeting \([1,X]\). This exceptional set is independent of
+the path.
+\end{theorem}
+
+\begin{proof}
+First take \(N\le T<2N\) with \(T\) a power of two for which
+Theorem~\ref{thm:leg-budget} holds at parameter \(M\), and
+\(h\le T/2\). For now use \(\mathcal Z_N\) for the set with diameter cutoff
+\(N/M\), with \(N\ge4M\). The containing triangle of a component
+in Section~\ref{sec:carry-area} has leg at least \(6N/M\),
+so \(L_R\ge 6N/M-8\ge2T/M\).
+There are fewer than \(M\) distinct labels, with
+\begin{equation}\label{eq:clip-total}
+                 \sum_R L_R\le G_N+h+2N/M .
+\end{equation}
+
+Interpolate \(G_i\) linearly as a function \(F\) of \(E_i\)
+on \([0,E_N]\), without scaling. The slopes lie in \((0,r]\).
+Put \(D=E_N\) and
+\[
+               w(y)=D-F^{-1}(y),\qquad 0\le y\le G_N .
+\]
+Then \(w\) decreases at rate at least \(1/r\) and
+\(\mu(\mathcal A_N)=\int_0^{G_N}w(y)\,dy+O_h(N)\)
+by the same boundary comparison as in
+Section~\ref{sec:carry-area}.
+
+For each label take an observed cell \((i,j)\) and reduce
+its row to the least \(i_0\ge0\) with \(W_{i_0}\ge U\).
+The label persists. Indeed the value at \((i_0,j+1)\)
+is still integral after replacing \(\xi\) by \(R\), and the
+two strict floor-error tests
+\[
+         (\xi-R)2^{W_{i_0+1}-E_{j+1}}<1,\qquad
+         (\xi-R)2^{W_{i_0}-E_j}<1
+\]
+are preserved. Thus \(H\le G_{i_0}-\lgx60\) by the
+positive input residue. If \(i_0>0\), then
+\(W_{i_0}<U+8\).
+
+\paragraph{A bound for each prefix of the ordered lengths.}
+Intersect the covering triangle with \(v\le D\).
+The resulting leg length and its truncation are
+\[
+        l_R=(H+8+\min(V,D)-U)_+,\qquad
+        a_R=(l_R-16)_+\le L_R .
+\]
+Whenever \(a_R>0\), we have
+\begin{equation}\label{eq:past-clipped}
+                         H\le F(D-a_R) .
+\end{equation}
+Indeed, if \(i_0>0\) then
+\(E_{i_0}=W_{i_0}-G_{i_0}<U+8-H\le D-a_R\).
+If \(i_0=0\), we have \(H<0\) and \(a_R\le h\le D\).
+
+List the positive \(a_R\) in decreasing order, allowing ties,
+as \(a_1,\ldots,a_m\). Put \(S_k=\sum_{j\le k}a_j\),
+\(e=h+2N/M\), and \(s_k=(S_k-e)_+\), with \(s_0=0\).
+Apply Theorem~\ref{thm:leg-budget} to the first \(k\)
+labels. By \eqref{eq:past-clipped},
+\[
+               S_k\le F(D-a_k)+e,\qquad w(s_k)\ge a_k .
+\]
+For \(d_k=s_k-s_{k-1}\le a_k\), this gives
+\[
+ \int_{s_{k-1}}^{s_k} w(y)\,dy
+       \ge d_k a_k + \frac{d_k^2}{2r}
+       \ge \left(1+\frac1{2r}\right)d_k^2 .
+\]
+No overlap among the integration intervals is charged twice.
+The total loss \(\sum(a_k-d_k)\) is at most \(e\).
+Also \(\sum_R l_R=O_h(N)\) by \eqref{eq:clip-total}
+and \(M\le N/4\). Therefore
+\[
+  2\mu(\mathcal Z_N)\le\sum_R l_R^2
+    \le\sum_k d_k^2+O_h(N^2/M+N)
+    \le \frac{2r}{1+2r}\mu(\mathcal A_N)+O_h(N^2/M+N).
+\]
+Since \(\mu(\mathcal A_N)\gg N^2\), the area fraction is at
+most \(c_*+O_h(1/M+1/N)\). The count bound follows from the
+cell areas in \([24\rho,35\rho]\), by comparing the cells
+inside and outside the selected set. For the decimals one
+may use \(3^{306}<2^{485}\).
+
+For the first claim take fixed \(M\ge1/\epsilon\), then
+let \(N\) and subsequently \(M\) tend to infinity.
+For the second take
+\(M=\lfloor c\ln\ln T/\ln\ln\ln T\rfloor\) for large \(T\)
+and a sufficiently small absolute \(c>0\).
+By Theorem~\ref{thm:leg-budget}, summing the exception counts
+over all \(M\) up to this choice at \(T\le2X\) gives
+\(O(\sqrt{\ln X})\) excluded intervals. Increasing \(C\)
+ensures the asserted cutoff is at least \(N/M\).
+\end{proof}
+
+\paragraph{A one-dimensional consequence.}
+At any of the permitted lengths with \(N/M\to\infty\),
+take all distinct labels of cells in \(\mathcal A_N\)
+with \(L_R\ge 4N/M\). Those with \(H\le z\), for any \(z\ge0\),
+satisfy
+\[
+              \sum_{H\le z} L_R\le z+h+2N/M .
+\]
+This follows directly by applying
+Theorem~\ref{thm:leg-budget} to the sublist. In particular,
+the same bound up to \(O(M)\) holds for the sum of the lengths
+of their row projections, with overlapping projections counted
+separately. The same is true of the column projections.
+These estimates leave unrestricted the total area of labels
+whose leg lengths are below the cutoff.
+
+\paragraph{Sharpness of the profile comparison.}
+The abstract constraints \(S_k\le F(D-a_k)\) alone give
+no smaller area constant. Take \(F(v)=rv\) on \([0,D]\),
+\(q=r/(1+r)\) and \(a_k=Dq^k\) for \(k\ge1\). Every constraint
+is an equality, and \(\sum_{k\ge1}a_k^2/(rD^2)=c_*\).
+This is an example for the comparison of real lengths only.

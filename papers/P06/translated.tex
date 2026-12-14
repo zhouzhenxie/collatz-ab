@@ -1,0 +1,168 @@
+\section{Affine tests on general odd orbits}
+\label{sec:translated}
+
+Retain the odd states, the prime set \(\mathcal P\), and
+\(W=N+\ln y_0\) from Theorem~\ref{thm:pp-orbits}.
+Let \(b>0,c\) be relatively prime integers. We test the integer
+\(by-c\), counting only positive values. For a nonempty
+shortcut parity word \(U\) write
+\[
+ F_U(x)=(3^f x+t)/2^d,
+\]
+where \(d\) is its length, \(f\) its number of odd steps, and
+the individual maps are \((3x+1)/2\) and \(x/2\). Here \(F_U\)
+denotes formal composition on rational numbers, without any
+parity assumption on the argument.
+
+\begin{theorem}\label{thm:translated}
+The following conditions are equivalent.
+\begin{enumerate}
+\item No shortcut word \(U\) starting with an odd step satisfies
+\(F_U(c/b)=c/b\).
+\item Among the first \(N\) odd states of every positive
+Collatz trajectory, the number of distinct \(y\) with \(by-c>0\)
+and \((by-c)^{(\mathcal P)}=z^p\) for some integer \(z\ge1\)
+and prime \(p\) is \(O_{b,c,\mathcal P}(W/\ln(2W))\).
+\item The same bound holds when the test is \(by-c=z^p\)
+for some integer \(z\ge2\) and prime \(p\).
+\end{enumerate}
+If the first condition fails, there are varying starts with
+\(\gg_{b,c} W\) distinct hits even in the third test.
+\end{theorem}
+
+\begin{proof}
+Assume the first condition. We adapt
+Lemma~\ref{lem:pp-odd-window} with a fixed number of logarithms.
+Start at an odd \(X\) with \(H=\ln X\) sufficiently large.
+Let \(v_i\) be the input at shortcut time \(i\) and put
+\(S_i=3^{f_i}/2^i\), where \(f_i\) counts the preceding odd
+steps. At odd inputs in \(0\le i\le H/100\) write
+\[
+               V_i=bv_i-c,\qquad Z_i=V_i/S_i .
+\]
+Since a shortcut step changes a positive integer by a factor
+in \([1/2,2]\), we have \(0.99H\le\ln V_i\le1.01H\).
+
+For odd-input times \(i<j\) write \(P=3^f,D=2^d\) for the
+products on the intervening word, \(d=j-i\). We have
+\(0<t\le3^d-2^d\) by induction. The hypothesis gives
+\[
+     0\ne D V_j-P V_i=bt+(P-D)c,\qquad
+       \frac{Z_j}{Z_i}=1+\frac{bt+(P-D)c}{PV_i}.
+\]
+Consequently
+\[
+ \gcd(V_i,V_j)\le(b+2|c|)3^d,\qquad
+          0<|\ln(Z_j/Z_i)|\le e^{-0.97H}.
+\]
+The sign of the logarithm is immaterial.
+
+Put \(s=|\mathcal P|\) and \(m=s+2\ge4\).
+Divide the window into \(O_{\mathcal P}(1)\) intervals of
+diameter at most \(H/(500m)\). From any selected positions
+in one interval discard a maximizer of \(v_q(V_i)\) for each
+\(q\in\mathcal P\), allowing ties to be broken arbitrarily.
+Any at most \(m\) retained values are multiplicatively
+independent modulo \(\mathcal P\)-units. Indeed the
+maximal-exponent comparison of Theorem~\ref{thm:pp-frequency}
+would otherwise give, for one retained \(V_i\),
+\[
+ \ln V_i\le(m-1+s)
+      \big(\ln(b+2|c|)+H\ln(3)/(500m)\big)<0.99H.
+\]
+For the primes in \(\mathcal P\) this uses their discarded
+maximizers, and for the other primes it uses only the values
+participating in the relation.
+
+For each fixed prime \(p\), the number of positions with
+\(V_i^{(\mathcal P)}=z^p\) is \(O_{b,c,\mathcal P}(1)\)
+uniformly in \(p\). To see this, apply the selection above to
+those positions. A quotient of two unequal products of \(k\)
+normalized factors \(Z_i\), each product having \(k\) factors
+with repetitions allowed, cannot be a rational \(p\)-th power
+if \(1\le k\le p/2\). Both reduced parts of the quotient are at most
+\(\exp(k(1.01H+(H/100)\ln6))\le e^{5pH/8}\).
+A positive rational \(p\)-th root above one would have
+logarithm at least \(e^{-5H/8}/2\) and at most
+\((k/p)e^{-0.97H}\), a contradiction after taking the larger
+quotient. For bounded \(p\) the \(k=1\) test allows at most
+\(p^s\) positions per interval, by the orders of \(Z_i\)
+modulo \(p\) at the specified primes. For large \(p\), any
+\(m\) retained indices would give independent \(Z_i\)'s.
+With \(L=\lfloor p/(4m)\rfloor\), the \(L^m>mLp^s\) vectors
+in \(\{0,\ldots,L-1\}^m\) give two different products with
+equal exponent sum \(k<mL\) and equal orders modulo \(p\)
+at those primes. The resulting quotient contradicts the same
+test, since the orders outside \(\mathcal P\) are multiples
+of \(p\).
+
+Now select all positions with an exponent \(p_i\ge\sqrt H\)
+and perform the deletions on this joint set. If \(m\) positions
+remain in one interval, write their values as
+\(V_i=z_i^{p_i}\prod_{q\in\mathcal P}q^{a_{iq}}\) with \(z_i\)
+prime to \(\mathcal P\). Independence implies \(z_i\ge2\),
+and \(\ln z_i\le1.01\sqrt H\). The logarithms of the \(m\)
+bases and the \(s\) primes are independent. Taking ratios
+\(Z_i/Z_{i_0}\) relative to the first retained position gives
+\(m-1\) nonzero logarithmic forms of full row rank, since
+each later base appears only in its own row. Coefficients are
+\(O(H)\). With \(n=m+s\) and \(t=m-1\), the specialization
+of Gaudron's Theorem~5.1 used in
+Theorem~\ref{thm:pp-frequency} gives
+\[
+ H\ll_{b,c,\mathcal P}
+       (\ln H)^{1+1/(m-1)}H^{m/(2(m-1))},
+\]
+impossible since \(m>2\). Thus there are only \(O_{b,c,\mathcal P}(1)\)
+positions with such large exponents. Summing the fixed-exponent
+estimate below \(\sqrt H\) bounds the whole window by
+\(O_{b,c,\mathcal P}(\sqrt H)\).
+
+Apply the covering argument of Theorem~\ref{thm:pp-orbits}
+to one occurrence of each distinct hit, using exponent two for
+a stripped value of one. Those with \(\ln y\le(\ln W)^2\)
+and \(z\le\sqrt W\) give
+\(O_{b,c,\mathcal P}(\sqrt W(\ln W)^{2s+2})\) choices, since
+the full observation determines \(y\). Each remaining start
+has height \(H\ge\ln W-O_{b,c}(1)\).
+The disjoint shortcut windows still have total starting
+height \(O(W)\). At \(H>(\ln W)^2/2\) use the square-root
+bound. At smaller \(H\), all remaining hits in the window
+have \(z>\sqrt W\), so \(p\le3H/\ln W\) and the fixed-exponent
+bound suffices. Both cases give \(O_{b,c,\mathcal P}(H/\ln W)\)
+hits per window, proving the second condition. This implies
+the third.
+
+Conversely suppose \(F_U(c/b)=c/b\). Then
+\(bt=(2^d-3^f)c\), so \(b\mid 2^d-3^f\) and \((b,6)=1\).
+Fix a prime \(p\nmid\varphi(b)\). For arbitrarily large
+multiples \(K\) of \(p\), take \(1\le z\le b\) with
+\(2^K z^p\equiv-c\bmod b\). This is possible since raising to
+\(p\) is bijective on the units, and for \(b=1\) take \(z=1\).
+Put \(v_0=(c+2^Kz^p)/b>0\). For \(jd\le K\) we have
+\[
+         bF_{U^j}(v_0)-c=2^{K-jd}3^{jf}z^p .
+\]
+The right side plus \(c\) is divisible by \(b\) because
+\(3^f\equiv2^d\bmod b\). Thus the formal endpoint is integral.
+For any shortcut word, integrality of the endpoint at an
+integer input forces legality of the entire word. Indeed
+integrality of the first step follows by reducing the numerator
+modulo two, since every later multiplier is odd, and induction
+then applies. In particular each input at times \(jd\le K/2\)
+is odd, for large \(K\), by taking one further copy of \(U\).
+For \(p\mid j\) the display gives an integer \(p\)-th power
+greater than one. These hits are distinct since \(3^f\ne2^d\).
+With \(N=f\lfloor K/(2d)\rfloor+1\) both \(W\) and the number
+of exhibited hits are of order \(K\), contradicting the third
+condition.
+\end{proof}
+
+When \(2\mid b\) or \(3\mid b\) there is no exceptional word.
+For \(b=1\) the exceptions are precisely the odd integer
+periodic points for the signed shortcut map. The criterion
+does not classify all such points. The varying starts in the
+construction do not show a positive frequency on one fixed orbit.
+Coprimality matters, for example \(1/5\) is fixed by \(OEE\),
+but \(25y-5\) always has 5-adic order one and cannot be
+a power after deletion of just two and three.

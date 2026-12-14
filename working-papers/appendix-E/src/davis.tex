@@ -1,0 +1,29 @@
+\paragraph{Related estimates for the distribution over rows.}
+In a public note on
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/}
+{binary digit changes and the Erd\H{o}s essential-component conjecture},
+Cinna Davis gives a near-quadratic lower bound using just the
+lowest \(m\) bits of \(a3^j\), \(0\le j<m\), uniformly over
+odd positive integers \(a\). The note's
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/reciprocals/}
+{reciprocal estimates (1)--(3)} give, for multiplicatively
+independent integer bases \(b,c>1\), writing \(D_b(n)\) for the
+number of adjacent unequal digits in the canonical numeral,
+\[
+  \sum_{j=1}^{m}\frac1{1+D_b(c^j)}
+        \ll_{b,c,\varepsilon} m^\varepsilon
+      \qquad(\varepsilon>0).
+\]
+This controls exceptional rows and already gives the
+near-quadratic exponent for the aggregate over whole numerals
+by Cauchy--Schwarz. Our estimates concern boxes centered at
+arbitrary real multiples with a nonintegrality condition at
+the center. They give a uniform loss \(\exp(C\Psi(N))\) and
+localize prescribed words to leading windows, including
+bounded perturbations. In Section~\ref{sec:lead} we adapt the reciprocal
+method to a moving window anchored at the leading end,
+with a different quantitative loss. This concerns the number
+of residue tests passed on a row. The prescribed-word
+estimate in Section~\ref{sec:digit-words} is still aggregate. Both methods use rational
+labels and the Subspace Theorem. We use the quantitative
+theorem to bound the number of exceptional scales.

@@ -1,0 +1,95 @@
+\subsection{Two inverse slopes}
+
+Let \(U,V\) have lengths \(u,D\) in blocks, respectively,
+with \(u\le D\). Write \(b_U,b_V\) for their B counts and
+\[
+ m_W=2^{6|W|+b_W}3^{-4|W|-b_W},\qquad W\in\{U,V\}.
+\]
+Write \(\mathcal H(a/b)=\max(|a|,b)\) for a reduced rational
+with positive denominator.
+
+\begin{lemma}\label{lem:two-word-gap}
+Let \(D\) be sufficiently large, \(K=\lfloor D^{1/4}/\lgx D\rfloor\)
+and \(1\le u\le D\). Suppose
+\[
+    \mathcal H(m_U^{h_1}m_V^{h_2})> K^{12}
+       \quad\hbox{for every } h\in\mathbb Z^2,\quad
+                             0<\|h\|_\infty\le3K .
+\]
+For every nonzero \(P=\sum_e c_e X^{e_1}Y^{e_2}\in\mathbb Z[X,Y]\)
+of degree at most \(3K\) in each variable, with
+\(\max_e|c_e|\le K^{12}\), put
+\[
+                 M=\max_e |c_e|m_U^{e_1}m_V^{e_2}.
+\]
+There is an effective absolute \(C\) such that
+\[
+       |P(m_U,m_V)|\ge M\,2^{-C K^4\lgx^2(3K)\lgx(2D)}
+                             =M\,2^{-o(D)}
+\]
+uniformly in the words and polynomial.
+\end{lemma}
+
+\begin{proof}
+Put \(g=(-\lgx m_U,-\lgx m_V)\), with \(g_1>0\)
+and \(g_2>D/3\), and choose a support point
+\(e_0\) minimizing \(g\cdot e\). Write \(M_0=2^{-g\cdot e_0}\),
+so \(M\le K^{12}M_0\). If every other support point satisfies
+\(g\cdot(e-e_0)>32\lgx(3K)\), the other terms have total
+absolute value at most
+\(M_0(3K+1)^2 K^{12}(3K)^{-32}<M_0/2\).
+
+Otherwise take \(h\in\mathbb Z^2\) primitive along a difference
+\(e-e_0\) violating this strict inequality, in the direction of
+that difference. Put \(H=\max(|h_1|,|h_2|)\) and
+\[
+ \tau=m_U^{h_1}m_V^{h_2}=2^a3^{-b},\qquad
+ |a|+|b|\le24DH.
+\]
+Since \(H\le 3K\), the hypothesis gives \(\mathcal H(\tau)>K^{12}\).
+In particular \(\tau\ne1\), hence \(0<g\cdot h\le32\lgx(3K)\).
+All support points on the line through \(e_0\) in direction
+\(h\) are \(e_0+jh\) with \(j\) a nonnegative integer.
+Their contribution divided by \(M_0\) is \(Q(\tau)\), where
+\(Q\in\mathbb Z[X]\) has degree \(1\le L\le3K/H\), nonzero
+constant term and coefficients bounded by \(K^{12}\).
+The rational root theorem gives \(Q(\tau)\ne0\).
+
+For any other support point, write \(d=e-e_0\). The determinant
+of \(h,d\) has absolute value at least one. Thus
+\[
+ H(g\cdot d)\ge
+ |h_1(g\cdot d)-d_1(g\cdot h)|-|d_1|(g\cdot h)
+       \ge D/3-96K\lgx(3K)\ge D/4 .
+\]
+The total off the line divided by \(M_0\) is at most
+\((3K+1)^2 K^{12}2^{-D/(4H)}\) in absolute value.
+
+\paragraph{Estimating the leading line.}
+Apply Lemma~\ref{lem:grid-value} to \(Q\), using degree \(L\),
+coefficient bit bound \(12\lgx K\) and scale \(8DK\).
+Indeed \(|a|+|b|\le24DH\le72DK\). The lemma gives
+\[
+                |Q(\tau)|\ge
+                 2^{-O(L^4\lgx^2(3K)\lgx(2D))}.
+\]
+
+Finally \(L^4\lgx^2(3K)\lgx(2D)=o(D/H)\) uniformly,
+since \(L\le3K/H\) and \(K^4\le D/(\lgx D)^4\).
+The sum off the line therefore costs at most half the
+absolute value of the line contribution for large \(D\).
+Returning to \(M\) proves the stated bound.
+\end{proof}
+
+\paragraph{Equal lengths.}
+When \(u=D\), the height hypothesis is equivalent to
+\(3^\delta>K^{12}\) for \(\delta=|b_U-b_V|\).
+Indeed write \(m_U^{h_1}m_V^{h_2}=2^a3^{-b}\).
+If \(h_1+h_2\ne0\), then
+\(a-b=2D(h_1+h_2)\), so its height is at least
+\(2^{\max(|a|,|b|)}\ge2^D\). Otherwise the height is
+\(3^{\delta|h_1|}\).
+The criterion is sharp for this polynomial class. If
+\(b_V\ge b_U\) and \(3^\delta\le K^{12}\), the linear
+polynomial \(3^\delta Y-2^\delta X\) vanishes at the two
+inverse slopes. Interchange the words for the other order.

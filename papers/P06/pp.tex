@@ -1,0 +1,236 @@
+\section{Simultaneous logarithms and the frequency of perfect powers}
+\label{sec:pp-frequency}
+
+Write \(\mathcal D=\{z^d:z,d\in\mathbb Z,\ z,d\ge2\}\).
+We use natural logarithms in this section. The simultaneous
+estimate of Gaudron \cite[Theorem~5.1]{GaudronPP} allows a
+growing number of power representations to be tested at once.
+The argument also counts positions near perfect powers, with
+a separate term for the propagation of an integer error along
+the same affine branches.
+
+\begin{theorem}\label{thm:pp-frequency}
+On any positive legal path take \(1\le a<b\le2a\), put
+\(H=\ln x_a\), and let \(H\to\infty\). Uniformly for \(R\ge0\),
+\[
+ \#\{i\in[a,b]:\operatorname{dist}(x_i,\mathcal D)\le R\}
+ \ \le\ \exp\!\left((\sqrt{116}+o(1))
+               \sqrt{\ln H\,\ln\ln H}\right)
+                 +O\big(\ln(2+R)\ln\ln H\big).
+\]
+In particular, on any fixed infinite path the number of
+perfect powers among \(x_0,\ldots,x_N\) is at most
+\[
+           \exp\!\left((\sqrt{116}+o(1))
+                       \sqrt{\ln N\,\ln\ln N}\right)=N^{o(1)} .
+\]
+For every nonnegative sequence \(r_i\) with
+\(\ln(2+r_i)=o(i/\ln\ln i)\), the indices where
+\(\operatorname{dist}(x_i,\mathcal D)\le r_i\) have natural
+density zero.
+\end{theorem}
+
+\begin{proof}
+Put \(\rho=\ln(2+R)\). We may assume
+\(\rho\le H/10000\), since \(a\ll H\) and otherwise the
+second term suffices. At each counted index fix just one
+representation
+\[
+        Y_i=x_i-\Delta_i=z_i^{p_i},\qquad
+         |\Delta_i|\le R,\quad z_i\in\mathbb Z_{\ge2},
+                        \quad p_i\ \mathrm{prime}.
+\]
+Write \(S_i=S_{[0,i)}\). Group the indices by equality of
+\(Y_i/S_i\). Call each part of this partition a class.
+
+\paragraph{Distinct classes.}
+For \(i<j\), with interval subscripts suppressed,
+\[
+                 D Y_j-P Y_i=t+P\Delta_i-D\Delta_j .
+\]
+For distinct classes this is a nonzero integer of absolute
+value at most \((4+2R)3^{5(j-i)}\).
+Let \(2\le m\le\ln H\), with \(\rho\le H/(500m)\).
+Partition \([a,b]\) into \(O(m)\) intervals of diameter at
+most \(w=H/(500m)\). In one such interval choose one
+representative from each class present. For any two of them,
+\[
+                  \ln\gcd(Y_i,Y_j)\le H/(50m).
+\]
+Discard a representative maximizing the binary valuation
+and one maximizing the ternary valuation. Each remaining
+representative has both its binary and its ternary parts
+of logarithm at most \(H/(50m)\).
+
+Any at most \(m\) of the remaining values are multiplicatively
+independent modulo powers of two and three. Indeed, in any
+nontrivial relation supported on these two primes choose an
+index \(i\) attaining the largest absolute exponent.
+Invert if necessary to make that exponent positive.
+For each prime \(q\ge5\), comparing valuations gives
+\[
+              v_q(Y_i)\le\sum_{j\ne i}v_q(\gcd(Y_i,Y_j)).
+\]
+This holds immediately if another valuation reaches \(v_q(Y_i)\).
+Otherwise use the maximality of the chosen exponent.
+Summing over the primes and adding the two omitted parts gives
+\(\ln Y_i\le(m+1)H/(50m)\), contradicting
+\(\ln Y_i\ge H-1\). In particular, for \(m=4\) we see
+that only \(O(1)\) classes can be supported on two and three
+alone. Prime orders outside these two primes are constant
+within a class.
+
+\paragraph{A fixed exponent.}
+For each prime \(p\), only \(O(1)\) distinct classes can
+contain a representative with \(p_i=p\), uniformly in \(p\).
+We give the details because the errors may be different at
+every index. Apply the preceding selection with \(m=4\)
+to representatives of this exponent only. On a short interval
+starting at \(\ell\), put \(X=x_\ell\), \(H_0=\ln X\), and
+\[
+           Z_i=Y_i/S_{[\ell,i)}
+                   \in[X-R,X+4+R].
+\]
+Two distinct products of \(k\) such factors, allowing repetitions
+and \(1\le k\le p/2\), cannot have a quotient which is a
+rational \(p\)-th power. Indeed the numerator and denominator
+of the reduced quotient are both bounded by
+\[
+           \exp(k(H_0+1+20w))\le X^{5p/8}.
+\]
+Here \(x_i\le 2^w X\), \(D_{[\ell,i)}\le 2^{7w}\) and
+\(P_{[\ell,i)}\le 3^{5w}\). If the quotient above one is
+\((u/v)^p\) in lowest terms, we obtain
+\[
+    \tfrac12 X^{-5/8}\le\ln(1+1/v)\le\ln(u/v)
+           \le \frac{k}{p}\ln\frac{X+4+R}{X-R}
+           \ll \exp(\rho-H_0),
+\]
+which is impossible for large \(H\).
+
+For bounded \(p\) the case \(k=1\) gives at most \(p^2\)
+representatives per interval, by taking the two slope exponents
+modulo \(p\). For large \(p\), suppose four representatives
+remain after the two deletions. Their \(Z_i\)'s are
+multiplicatively independent. With \(L=\lfloor p/16\rfloor\)
+group exponent vectors from \(\{0,\ldots,L-1\}^4\) by their
+total and by the two total slope exponents modulo \(p\).
+Since \(L^4>4Lp^2\) for large \(p\), two distinct vectors
+agree on these data. This gives distinct products with a
+common total \(k<p/2\) and a rational \(p\)-th power quotient,
+a contradiction. This proves the assertion.
+
+\paragraph{Several large exponents.}
+Take a threshold \(T\ge2\), and apply the selection of distinct
+classes to indices with \(p_i\ge T\). If one interval retains
+at least \(m\) representatives, write their indices as
+\(i_1<\cdots<i_m\), abbreviating \(z_{i_j},p_{i_j}\) to
+\(z_j,p_j\) in this paragraph only. The \(n=m+2\) logarithms
+of \(z_1,\ldots,z_m,2,3\) are independent over \(\mathbb Q\).
+The following \(t=m-1\) forms have full row rank, by their
+coefficients on \(\ln z_2,\ldots,\ln z_m\).
+\[
+ \Lambda_j=p_j\ln z_j-p_1\ln z_1+E_j\ln2-F_j\ln3,
+ \qquad 2\le j\le m,
+\]
+where \(2^{E_j}=D_{[i_1,i_j)}\) and \(3^{F_j}=P_{[i_1,i_j)}\).
+They are logarithms of ratios of the normalized values \(Z_i\).
+Consequently
+\[
+        0<|\Lambda_j|\ll\exp(\rho-H).
+\]
+
+For clarity, the specialization of Gaudron's published
+Theorem~5.1 to homogeneous forms with integer coefficients,
+positive integer bases \(\alpha_1,\ldots,\alpha_n\ge2\),
+independent logarithms and full row rank is
+\[
+  \ln\max_j |\Lambda_j|
+  \ge -(10n)^{58n^2/t}\,A^{1/t}(B+A)
+                    \prod_{h=1}^n(1+L_h)^{1/t}.
+\]
+Here take \(L_h=\mathrm e\ln\alpha_h\),
+\(B=1+\ln\max(1,\max|\beta_{jh}|)\) for the integer
+coefficients \(\beta_{jh}\), and
+\(A=1+\lfloor\ln(\mathrm e+1+\sum_h L_h)\rfloor\).
+Indeed the field is \(\mathbb Q\), the auxiliary real
+parameter is \(\mathrm e\), the logarithmic height parameters
+are \(L_h,B\) in the notation of his Theorem~2.1, and the
+constant terms are zero.
+
+Since \(\ln x_b\le4H\), all coefficients are \(O(H)\),
+\(T\ll H\), and \(\ln z_j\le5H/T\). Thus \(A,B\ll\ln H\),
+and the two fixed bases contribute bounded factors. We obtain
+\[
+ H\ll (10n)^{58n^2/t}(\ln H)^{1+1/t}
+                                      (H/T)^{m/t},
+\]
+with an absolute implied constant, using \(m/t\le2\).
+Taking logarithms and multiplying by \(t/m\) gives
+\begin{equation}\label{eq:pp-threshold}
+      \ln T\le \frac{\ln H}{m}
+          +\frac{58(m+2)^2}{m}\ln(10m+20)
+          +O(\ln\ln H).
+\end{equation}
+When \(\rho\le H^{2/3}\), set
+\[
+ m=\left\lfloor\sqrt{\frac{\ln H}{29\ln\ln H}}\right\rfloor,
+ \qquad
+ \ln T=\left(\sqrt{116}+(\ln\ln H)^{-1/3}\right)
+                     \sqrt{\ln H\,\ln\ln H}.
+\]
+These parameters violate \eqref{eq:pp-threshold} for large
+\(H\). Indeed \(\ln(10m+20)=\tfrac12\ln\ln H+
+O(\ln\ln\ln H)\), so the right side divided by
+\(\sqrt{\ln H\,\ln\ln H}\) is
+\(2\sqrt{29}+O(\ln\ln\ln H/\ln\ln H)\).
+For \(\rho>H^{2/3}\) use \(m=2\), \(T=H^{3/5}\),
+which again violates \eqref{eq:pp-threshold}.
+In both cases \(\rho\le H/(500m)\) for large \(H\).
+Hence there are only \(O(m^2)\) classes having a representative
+with exponent at least \(T\).
+
+\paragraph{Repeated normalized values.}
+If \(i<j\) belong to one class, then
+\[
+            D\Delta_j=P\Delta_i+t .
+\]
+The oddness of \(P\) implies that \(\Delta_i\) belongs to
+the unique legal starting residue of the intervening word,
+also for negative integers. Thus \(|\Delta_i|\ge15\) and
+\[
+             R\ge|\Delta_j|
+                      \ge(15-4)\lambda^{j-i}.
+\]
+Each class has diameter \(O(\rho)\). If both exponents equal
+\(p\), then \(P/D=Y_j/Y_i\) is a rational \(p\)-th power.
+The ternary exponent is a positive multiple of \(p\), so
+\(5(j-i)\ge p\). Therefore there are only \(O(1+\rho/p)\)
+occurrences of a given exponent per class. Summing over
+primes below \(T\), the fixed-exponent bound gives
+\[
+                O\big(T+\rho\ln\ln T\big)
+\]
+positions, using \(\sum_{p<T}1/p\ll 1+\ln\ln T\) from
+the elementary prime-counting upper bound by partial summation.
+
+The classes supported on two and three account for
+\(O(\rho)\) positions in all. In every other class fix a prime
+\(q\ge5\) dividing one value \(Y_i\). Its order is the same
+positive integer at all positions in the class, and is \(O(H)\).
+Every assigned prime exponent divides that order. Thus there
+are \(O(\ln H/\ln T)\) distinct assigned prime exponents at
+least \(T\) in this class. All large exponents together
+contribute at most
+\[
+          O\left(\rho+m^2(1+\rho/T)\frac{\ln H}{\ln T}\right)
+                        = O(\rho+(\ln H)^3).
+\]
+Combining the counts proves the asserted uniform bound,
+since \(T\le\rho\) in the second parameter range.
+On a fixed infinite path \(H\asymp a\). For exact powers
+sum over dyadic windows, absorbing the logarithmic factor in
+the \(o(1)\) of the exponent. For the last assertion use
+\(R=\max_{a\le i\le2a}r_i\) on each dyadic window.
+The bound there is \(o(a)\), which gives natural density zero.
+\end{proof}

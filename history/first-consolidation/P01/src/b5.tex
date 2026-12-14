@@ -1,0 +1,81 @@
+\section{Five-term multiset sums on paths of arbitrary length}
+\label{sec:b5}
+
+Every finite positive integer $A/B$ path is a $B_5$ set at its
+block boundaries. The proof combines the short-span calculation
+of Section~\ref{sec:short-span-certificate}, the $B_4$ result, and
+a separate finite search over possible slope sums. In the case of
+a putative failure cancel common terms. It suffices to consider
+remaining positive and negative coefficient masses both equal to 5.
+Let $R_i$ be the product of the forward slopes from the earliest
+participating point to $i$, and $\Gamma=\sum_i c_iR_i$. If the
+support span is at least 17, the earliest point is at least
+\[
+ m_{17}=22265218824390426280160580303.
+\]
+The cylinder recursion computing this minimum is the one in
+Section~\ref{sec:short-span-certificate}. Applying it exhaustively
+to the $2^{17}$ words and minimizing gives the value above.
+The zero-terminal inverse translates of the $x$ branches lie in
+$[-65/17,0]$, so their signed sum has absolute value at most
+$5(65/17)<20$. Consequently a collision necessarily has
+\[
+             |\Gamma|<20/m_{17}<2^{-89}.
+\]
+
+Negate all coefficients if necessary to make the latest weight positive.
+The search starts at this weight $c$, with $y=c$ and unused positive
+and negative masses $5-c$ and $5$. Its state variable $y$ is the
+slope sum of the processed suffix relative to the earliest occupied
+point of that suffix. Prepending a coefficient $c'$ across a gap of
+$l\ge1$ blocks, including $b$ occurrences of $B$, changes the variable to
+\[
+ y'=c'+\frac{3^{4l+b}}{2^{6l+b}}y.
+\]
+All orders of the letters within this gap yield the same slope. If
+the remaining positive and negative masses after choosing $c'$ are
+$p,n$, an admissible continuation requires
+\[
+ -p(64/81)-2^{-89}\le y'\le n(64/81)+2^{-89}.
+\]
+Indeed all earlier weights divided by the slope at the current
+earliest position are at most $64/81$, and the allowed $\Gamma$ is
+divided by that slope, which is at least one. Replacing $64/81$ by
+$13/16$ enlarges the search interval. Each partial slope is nonzero because
+its coefficient at the earliest occupied point is nonzero of
+magnitude at most five and all later terms vanish modulo 81 in
+$\mathbb{Z}_{(3)}$.
+
+The finite implementation stores all gap slopes through length 512
+in increasing order, with certified enclosing intervals. At every node
+it tests that the upper bound for an admissible next slope is smaller
+than a lower bound for $(81/64)^{513}$. This verifies completeness
+of the fixed table in this calculation. Subtracting $c'$ and
+dividing by the interval for $y$ then finds the contiguous range
+of possible gap slopes. The signed budgets decrease at each move,
+so at most nine gaps are used. When the budgets are exhausted, a
+span of at least 17 and a candidate still meeting the tolerance are
+checked directly with the exact integer numerator and power-of-two
+denominator of $y$.
+
+The real-interval run uses binary64 intervals with outward rounding
+and a rational-arithmetic fallback when they are wide. Its node counts
+by recursion depth for latest coefficient $1$ are
+\[
+ (1,68,2266,51612,806206,8303174,54018779,
+ 196432030,286869103,15751).
+\]
+For latest coefficient $2$ the nonzero counts are
+\[
+ (1,22,383,5873,49824,239430,512564,61416),
+\]
+and for coefficient $3$ they are $(1,7,64,375,711,27)$.
+Coefficients $4,5$ stop at the root.
+No complete candidate of span at least 17 meets the exact tolerance.
+Thus the short- and long-span arguments cover every possible collision.
+
+An independent calculation uses integer dyadic enclosures, the exact
+factor $64/81$ in the remaining-mass test, and exact rational refinement.
+Its largest branch visits $531{,}437{,}224$ nodes and makes $7{,}937$
+terminal rational comparisons, with no value below the cutoff. It
+separately covers the smaller surviving orders two through four.

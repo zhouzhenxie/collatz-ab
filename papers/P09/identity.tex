@@ -1,0 +1,35 @@
+
+Write \(s=2/3\), \(\epsilon_i=b_{i+1}-b_i\), and set
+\[
+ y_i=s^{b_i},\qquad a_i=y_i(195+16\epsilon_i)=243y_i-48y_{i+1},
+ \qquad Y_i=y_ix_i.
+\]
+Then \(S_i=\lambda^i/y_i\) and
+\(Y_{i+1}=\lambda(Y_i+a_i/243)\).
+For \(i,k\ge0\) define \(C_i(k)=c_{[i,i+k)}\) whenever the
+word is available, with \(C_i(0)=0\).
+The one-letter translations are \(195/243\) and \(211/243\).
+Composition therefore gives
+\[
+ C_i(k+1)-C_i(k)=\frac{a_{i+k}}{243\lambda^k y_i}.
+\]
+Let \(z=(z_0,\ldots,z_D)\) be a nonzero real vector. Its
+translation sum, boundary sum and associated polynomial are
+\[
+ U_z(k)=\sum_{i=0}^D z_i C_i(k),\qquad
+ X_z=\sum_{i=0}^D z_i x_i,\qquad
+ P_z(X)=\sum_{i=0}^D z_i s^{-b_i}X^i.
+\]
+Using the forward shift \((Ta)_k=a_{k+1}\), we obtain
+\begin{equation}\label{eq:translation-difference}
+   243\lambda^k\Delta U_z(k)=(P_z(T)a)_k,
+   \qquad \Delta U_z(k)=U_z(k+1)-U_z(k).
+\end{equation}
+Also \(X_z=(P_z(T)Y)_0\). In particular, when
+\(P_z\) is proportional to a recurrence polynomial for \(a\),
+the same factor relates the boundary sum to its evaluation on \(Y\).
+We use \(\|\cdot\|_1\) and \(\|\cdot\|_\infty\) for the sum
+and maximum of absolute coefficients, respectively. An integer
+vector or polynomial is primitive if its coefficient gcd is one.
+We write \(\lgx\) for base-two logarithms and \(\log\) for
+natural logarithms.

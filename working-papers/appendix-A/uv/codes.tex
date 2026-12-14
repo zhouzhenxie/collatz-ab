@@ -1,0 +1,97 @@
+\section{A two-adic test and a count of possible BA prefixes}
+\label{sec:uv-code}
+
+Use the two states \(U,V\) of Proposition~\ref{prop:ba-obstruction}.
+Let \(F\) be a fixed prefix beginning with BA, of length \(a\).
+Write \(u_a\) for the endpoint of the least normalized prefix
+input and \(P_a=3^{J_a}\). For a word \(W\) write \(r(W)\)
+for its least normalized input, viewed modulo \(D_W\), and
+\(z(W)\) for the digits \(5d_i/64\) packed from the least
+significant end. For an infinite word use the consistent
+two-adic limits. Put
+\[
+                   H_J(W)=r(W)-3^J z(W).
+\]
+
+\begin{proposition}\label{prop:uv-code}
+For two words first differing immediately after a common
+prefix \(C\), and \(J\ge0\),
+\[
+ v_2(H_J(W)-H_J(W'))=E_C+1+
+          {\bf1}_{J+J_C\ {\rm odd}} .
+\]
+A continuation \(W\) of \(F\) stays in the two states exactly
+when it has no AA, its first new column is the prescribed
+state, and
+\[
+                    u_a=H_{J_a}(W)
+\]
+in the two-adics (modulo \(D_W\) for finite nonempty \(W\)).
+In particular each prefix admits at most one such continuation
+of any specified length.
+\end{proposition}
+
+\begin{proof}
+Removing the common prefix multiplies the difference by
+\(D_C/P_C\) in the expression for the original difference,
+with \(J\) changed to \(J+J_C\) in the suffix code. This
+follows by inverting the affine map of \(C\) and using
+\(z(CX)=z(C)+D_Cz(X)\). For suffixes starting with A and B
+the difference modulo eight is
+\(5\cdot3^{J+J_C}-11\), equal to two or four as claimed.
+
+Extending the least prefix input by the specified top digits
+adds \(P_a z(W)\) to the state at \(a\). Thus the equation
+is equivalent to these top digits throughout. The outgoing
+ternary digit pairs of \(U,V\) are \((19,22),(19,10)\). Thus after
+the prescribed first state the incoming top digit is 19, and
+dividing \(19+243b\) by the next radix for \(b=5,10\) respectively
+gives remainders 18 and 17. Hence the next top carries are
+one and two. The second carries on the transitions
+\(UU,UV,VU,VV\) are respectively \(14,-97,-50,-97\).
+This proves the test. Two different words of the same length
+cannot both pass, since each has binary cost at least
+\(E_C+6\) at the first disagreement.
+\end{proof}
+
+\begin{theorem}\label{thm:uv-prefix-count}
+Among all length-\(a\) prefixes beginning with BA, at most
+\(O(2^{0.781a})\) have a two-state continuation of binary
+cost greater than \(\log_2(2P_a)\). In particular this bounds
+those admitting \(\lceil(8a+1)/6\rceil\) further two-state
+columns. The prefix itself need not satisfy any minor bound.
+\end{theorem}
+\begin{proof}
+Fix the B count \(b\) in the prefix, hence \(P_a\).
+Stop the continuation at its first cost at least
+\(L=\lfloor\log_2(2P_a)\rfloor+1\). Each stopped word
+specifies a single residue for \(u_a\) modulo a number
+exceeding \(2P_a\), so gives at most one endpoint in
+\([0,2P_a]\). The endpoint recovers the whole prefix backwards.
+The last normalized output modulo three is one after A and
+zero after B. Invert that letter and repeat on the same
+integer realization.
+
+Let \(2^{-7\theta}+2^{-13\theta}=1\) with \(\theta>0\).
+All stopped words extend to concatenations of B and AB
+by appending a B if necessary. The resulting strings determine
+disjoint cylinders in this two-symbol alphabet, since the
+stopping rule is prefix-free. Each cylinder has probability
+at least \(2^{-\theta(L+13)}\) under the two displayed
+weights. The count at fixed \(b\) is therefore
+\(O(2^{\theta(4a+b)\log_2 3})\).
+
+For \(b\le0.769a\), sum this geometric bound.
+For \(b>0.769a\), sum the binomial counts, bounded together
+by \(2^{a h(0.769)}\) using independent B probability
+\(0.769\), where \(h\) is binary entropy. Both exponents
+are strictly below \(0.781a\), since
+\(\theta<0.10331\), \(\log_2 3<1.585\) and
+\(h(0.769)<0.780\). The arithmetic is verified by
+\texttt{check\_codes.py}.
+\end{proof}
+
+The test leaves the intersection of the two-adic image
+with the admissible integer endpoints unresolved. The count
+concerns the onset of a two-state interval and does not
+control arbitrary BA continuations.

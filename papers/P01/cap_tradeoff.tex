@@ -1,0 +1,74 @@
+\subsection{A cap on the multiplicity of each boundary}
+\label{subsec:cap-tradeoff}
+
+For \(q\in\mathbb Z\setminus\{0\}\) and an integer \(M\ge0\), let
+\(h(q,M)\) be the least order \(h(c)\) of a constant balanced difference
+\(D(c)=3888q\) on an \(A/B\) word with \(\max_i|c_i|\le M\).
+The cap counts multiplicities after cancellation. Set \(h(q,M)=\infty\)
+if no such word exists.
+
+\begin{proposition}\label{prop:cap-tradeoff}
+Put \(h_0=1955|q|+192\). The minimum under a multiplicity cap is
+\begin{center}\normalfont
+\begin{tabular}{c|c|c}
+\(M\) & \(h(q,M)\) & Initial positive \(A\)-edge flows for \(q>0\)\\ \hline
+\(0\le M\le114\)   & \(\infty\) & ---\\
+\(115\le M\le161\) & \(h_0+51\) & \((1,2)\)\\
+\(162\le M\le178\) & \(h_0+34\) & \((2)\)\\
+\(179\le M\le242\) & \(h_0+17\) & \((1)\)\\
+\(243\le M\)       & \(h_0\)    & \(\varnothing\)
+\end{tabular}
+\end{center}
+Every finite minimum is attained at arbitrarily high legal starts.
+\end{proposition}
+
+\begin{proof}
+Reverse all signs to reduce to \(q>0\). In the convention
+\(D(c)=-65U_A-211U_B\), balance and the prescribed difference give
+\((U_A,U_B)=(-115q,17q)\). Write \(k_i^+=(k_i)_+\) and
+\(k_i^-=(-k_i)_+\). The local coefficient is
+\(c_i=p_i k_i-d_{i-1}k_{i-1}\), with missing edge terms zero.
+If \(M\le114\), induction from the first vertex shows that every
+nonzero edge is an \(A\) with \(|k_i|\le2\). Indeed the incoming
+term then has magnitude at most 128, so
+\(|p_i k_i|\le128+114<243\). This rules out \(U_B>0\).
+
+For the other rows use \eqref{eq:two-overflow}, with
+\(W=1955q+17\sum_{i:s_i=A}k_i^++115\sum_{i:s_i=B}k_i^-\).
+The last negative edge gives \(O_-\ge64\). Let \(j\) be the last
+positive \(B\) edge. Summing the vertex coefficients of the positive
+flow strictly after vertex \(j\) gives
+\(-128k_j+17\sum_{i>j:\,s_i=A}k_i^+\). Hence
+\[
+ h(c)\ge h_0+17\sum_{i<j:\,s_i=A}k_i^+ .
+\]
+In particular, the cost of \(A\) edges before the first positive \(B\)
+is additional to the terminal cost already paid at or after the last
+positive \(B\).
+
+If \(M<243\), the first positive \(B\) must immediately follow a
+positive \(A\). If \(M<179\), this \(A\) must carry at least two units,
+since \(243-64=179\). If also \(M<162\), it must itself follow a
+positive \(A\), since starting with two units would cost at least
+\(2\cdot81=162\). Thus the positive \(A\)-flow preceding the first
+positive \(B\) is at least \(1,2,3\), respectively. This proves the
+tabulated lower bounds.
+
+For attainment, take the positive \(A\)-flow list in the third column,
+followed by \(17q\) positive unit \(B\) edges. When \(M<128\), append
+one positive unit \(A\) edge. Its incoming coefficient is \(81-128=-47\)
+and its terminal coefficient is \(-64\), both within the cap.
+Insert a zero-flow edge, then a run of negative unit \(A\) edges of
+length \(115q\) plus the total positive \(A\)-flow. This gives the
+required net counts and separates the two signs at the vertices.
+The nonempty initial lists enter the first \(B\) with coefficient
+\(243-128=115\) or \(243-64=179\). Starting \(A\) with flow two
+costs 162, and the transition from \(A\) flow one to two costs 98.
+Consecutive unit \(B\) edges cost 115. These coefficients meet each
+row's cap. The negative run contributes \(O_-=64\). The positive run contributes
+\(O_+=128\) when it ends in a \(B\). Appending an \(A\) instead gives
+\(O_+=47+64=111\) and adds \(17\) to \(W\), leaving \(W+O_+\) unchanged.
+Thus the only increase above \(h_0\) is 17 times the sum of the
+initial \(A\)-flow list. Every constructed word has arbitrarily
+large legal inputs by Section~\ref{sec:collatz}.
+\end{proof}

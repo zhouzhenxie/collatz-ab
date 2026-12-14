@@ -1,0 +1,198 @@
+\section{A joint bound for repeated linear targets and copied words}
+\label{sec:kernelcost}
+
+Fix a function \(r(T)=o(T)\).
+An interval \(I=[L,K)\subset[0,T)\), \(K=L+h\), qualifies
+if the path is legal through boundary \(K+D\) for some
+\(D\ge0\) and at least one of the following holds.
+\begin{enumerate}
+\item For a nonzero real vector \(z\) on \([0,D]\),
+\[
+   \sum_{i=0}^{D}z_i C_i(k)\quad\mbox{is constant for }
+                      k=L,\ldots,K.
+\]
+Here \(D\le r(T)\), without any coefficient bound.
+\item Two integral vectors \(z^{(L)},z^{(K)}\) on \([0,D]\),
+each with \(D+\lgx\|z^{(j)}\|_1\le r(T)\), satisfy
+\[
+ \sum_i z_i^{(L)}(x_i+C_i(L))
+   =\sum_i z_i^{(K)}(x_i+C_i(K))\ne0.
+\]
+Here no intermediate length is tested. In particular this
+includes a common nonzero translation at two lengths when
+both boundary sums vanish.
+\end{enumerate}
+Vectors and targets may change between intervals.
+
+\begin{theorem}\label{thm:kernel-union}
+Fix \(0<\eta<1\) and an integer \(k_0\ge0\).
+Take any positive legal path through boundary \(T\).
+Form \(B\) from the union of any number of qualifying
+intervals of length at least \(\eta T\). Also include in
+\(B\) the targets of any number of copies within the prefix
+of length \(T\), each of length at least \(\eta T\) and with
+at most \(k_0\) mismatches. Then uniformly
+\[
+ W(B)\le\lgx x_0+G([0,T))+o(T),\qquad
+ (6+g)|B|\le\lgx x_0+gT+o(T).
+\]
+\end{theorem}
+
+\begin{proof}
+We first check the only additional property needed in the
+parsing argument of Lemma~\ref{lem:union-copycost}. For
+every subinterval \(V=[n,n+l)\) of a qualifying interval,
+\begin{equation}\label{eq:kernelcost-split}
+       c_V=A-m_V A'
+\end{equation}
+with \(A,A'\) rational of logarithmic height \(o(T)\),
+uniformly. We check this separately for the two tests.
+
+\paragraph{Constant sums.}
+Put \(s=2/3\), \(y_j=s^{b_j}\), \(a_j=y_j(195+16(b_{j+1}-b_j))\),
+and use \(R\) for forward shift.
+The first differences of the constant sums, multiplied by
+\(243\lambda^j\), give
+\((P(R)a)_j=0\) throughout the original interval, where
+\(P(X)=\sum_i z_i s^{-b_i}X^i\).
+For \(D=0\) this is impossible by positivity. For \(D>0\)
+consider the matrix
+\[
+        (a_{L+t+j})_{0\le t<h-D,\ 0\le j\le 2D}.
+\]
+Here \(h>D\) for large \(T\). The \(D+1\) independent
+polynomials \(X^i P(X)\), \(0\le i\le D\), annihilate its rows.
+Select at most \(D\) rows spanning the row space, and scale
+each by \(3^{2D}/y_{L+t}\). All entries are now integers
+in \([0,211\cdot3^{2D}]\). With \(M=2^{8D}\) digits per column
+there are at most
+\[
+           \big(212(2D+1)3^{2D}M\big)^D<M^{2D+1}
+\]
+images. A nonzero difference gives an integral recurrence
+of degree at most \(2D\) on \([L,K-D)\), with sum of
+absolute coefficients at most \((2D+1)M\le2^{10D}\).
+
+We may remove factors \(64X-81\) one at a time.
+The quotient \(Q\) is integral by primitivity and
+\(17\|Q\|_1\le\|(64X-81)Q\|_1\) by the triangle inequality.
+Now \(v_t=(Q(R)a)_{L+t}/y_L\) satisfies
+\(v_{t+1}=\lambda v_t\) for \(0\le t<h-D\).
+The integer \(3^{2D} v_0\) has size at most
+\(211\cdot3^{2D}2^{10D}=2^{o(T)}\) and is divisible by
+\(2^{6(h-D)}\), since \(v_{h-D}\) has odd denominator.
+Hence \(v_0=0\) for large \(T\), as required.
+
+For the final polynomial \(Q(X)=\sum q_iX^i\),
+\(Q(\lambda)\ne0\). Put \(V_j=\sum q_i\lambda^i C_j(i)\).
+First suppose \(V=[n,n+l)\subset[L,K-D)\).
+Summing the recurrence with weights
+\(\lambda^{-t}/(243y_n)\) at \(n+t\), \(0\le t<l\), gives
+\[
+ 0=\sum_i q_i\lambda^i\big(C_n(i+l)-C_n(i)\big)
+    =Q(\lambda)c_V+m_V V_{n+l}-V_n .
+\]
+The three coefficients \(Q(\lambda),V_n,V_{n+l}\) have
+denominators dividing \(2^{12D}3^{2D}\) and magnitudes at most
+\(4\lambda^{2D}\|Q\|_1\), proving \eqref{eq:kernelcost-split}.
+Appending a suffix \(U\) of at most \(D\) letters changes
+\(A'\) to \(S_U(A'-c_U)\), still of height \(o(T)\).
+Intervals entirely inside the last \(D\) positions satisfy
+the assertion directly.
+
+\paragraph{Two equal totals.}
+Write \(u\ne0\) for the common value. For \(j=L,K\), put
+\[
+ F_j=\sum_i z_i^{(j)}S_i,\qquad
+ H_j=\sum_i z_i^{(j)}S_i C_j(i).
+\]
+Identity \eqref{eq:interpolate-total} gives \(u=m_j(F_jx_j+H_j)\).
+Both coefficients have logarithmic height \(o(T)\), since
+their denominators divide \(2^{7D}3^D\) and their magnitudes
+are at most \(4\cdot 2^D\|z^{(j)}\|_1\).
+In particular \(F_K\ne0\). Indeed the denominator of \(u\)
+at \(L\) divides \(P_L3^D\), and at \(K\) its binary order
+is at least \(\lgx D_K-7D\). If \(F_K=0\), then
+\[
+   (D_K/P_L)2^{-o(T)}\le |u|\le(D_K/P_K)2^{o(T)},
+\]
+impossible since \(P_K/P_L\ge3^{4h}\).
+
+Comparing the two expressions gives
+\[
+ (F_L-F_K)x_L=F_Kc_I+m_I H_K-H_L .
+\]
+If \(F_L\ne F_K\) this forces \(\lgx x_L=o(T)\).
+Consequently \(c_I=A-m_I A'\) with
+\[
+ A=((F_L-F_K)x_L+H_L)/F_K,\qquad A'=H_K/F_K
+\]
+both of logarithmic height \(o(T)\), including the case of
+equal slopes. Start a rational trajectory at \(-A\) at
+\(L\), so that it ends at \(-A'\) at \(K\). After clearing
+the two endpoint denominators, every intermediate value
+is integral, by forward iteration with binary denominators
+and backward iteration with ternary denominators.
+The unscaled values have magnitudes at most \(4+|A'|\)
+by the suffix formula. Their negatives at the endpoints
+of each \(V\) therefore give \eqref{eq:kernelcost-split}.
+
+\paragraph{Combining intervals.}
+Keep an inclusion-minimal subcover of \(B\). No position
+belongs to three retained intervals, since among three
+intervals sharing a position one is covered by the others.
+Thus at most \(2/\eta\) intervals remain. Apply the parsing
+in Lemma~\ref{lem:union-copycost} to the retained copy targets,
+losing at most \(O_{\eta,k_0}(\epsilon T)+O_{\eta,k_0}(1)\)
+letters at a fixed shortening parameter \(\epsilon>0\).
+In the complement of the shortened targets, refine further
+at all endpoints of the retained qualifying intervals and
+pull those cuts back to all represented occurrences.
+There are still boundedly many pieces. Every piece represented
+in a qualifying interval satisfies \eqref{eq:kernelcost-split}
+in every occurrence, since all three word quantities
+\(c_V,m_V,P_V\) are determined by its type.
+
+In \eqref{eq:union-parse} these types can be omitted from
+the sum of distinct costs. Indeed, in the proof replace
+each such type's column \(u^s c_V\) by two columns
+\(u^s A,u^s A'\), and include the corresponding \(m_V\)'s
+among the generators of the unit group. In the replacement
+at two, the added terms have multipliers equal to the
+inverse slopes up to the beginning or end of the piece.
+Both have nonpositive real weight. The two new coefficients
+have nonpositive real weight as well and cost at most zero
+in the sum over places, by their height bounds. Zero columns
+are dropped. A common denominator of size \(2^{o(T)}\)
+clears the additional rational coefficients at negligible
+cost for each fixed box. Thus the strict comparison with the
+initial-state columns, after removing a small initial segment,
+and the basis argument are unchanged. When that removal splits
+a type, its two subpieces inherit \eqref{eq:kernelcost-split}
+from the original representative. This proves the claimed
+omission. The remaining types have representatives outside
+\(B\) or in the lost portion. Letting \(\epsilon\) decrease
+to zero proves the first estimate, and the second follows
+as in Lemma~\ref{lem:union-copycost}.
+\end{proof}
+
+\begin{corollary}\label{cor:kernel-starts}
+On a fixed infinite positive path, fix \(\alpha>0\) and put
+\(h=\lceil\alpha N\rceil\). Let \(S\subset[N,2N)\)
+consist of all integer starts of qualifying intervals of
+length \(h\) under the hypotheses of
+Theorem~\ref{thm:kernel-union} at \(T=2N+h\).
+If \(S\ne\varnothing\), then
+\[
+    |S|\le\frac{2g-6\alpha}{6+g}N+o(N).
+\]
+For \(\alpha>2g/(12+g)\), these starts lie in a single interval
+of at most the displayed size. For \(\alpha>g/3\)
+there are no such starts at large \(N\).
+\end{corollary}
+\begin{proof}
+The union has size at least \(h+|S|-1\). When
+\(\alpha>2g/(12+g)\), the bound on the union is strictly less
+than \(2h\) for large \(N\), forcing every pair to overlap.
+Then its size is \(h+\max S-\min S\). The claims follow.
+\end{proof}

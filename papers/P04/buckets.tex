@@ -1,0 +1,281 @@
+\section{Signed partitions of the switch positions}
+\label{sec:signed-buckets}
+
+Here \(m\) counts internal switches. An interval with \(m\)
+switches has \(m+1\) runs in the preceding section's notation.
+Consider a legal interval of \(N\) blocks starting at \(X\), with
+\(X+4\le2^{.925N}\). List its internal switch positions as
+\(s_1<\cdots<s_m\), indexed locally. Let \(v_i=(e_i,j_i)\)
+be the binary and ternary prefix exponents up to \(s_i\).
+The following theorem tests the three lists
+\[
+      p_i=e_i,\qquad p_i=j_i,\qquad p_i=j_i\lgx3-e_i
+\]
+separately. All logarithms in the bounds are to base two.
+Put \(L=1+\lgx\max(1,m)\).
+Let \(\mathcal R(p)\) consist of all nonzero
+\(q\in\mathbb Z^m\) with
+\[
+ \sum_i q_i=0,\qquad |q\cdot p|\le900L,\qquad
+ \|q\|_1\le402m,\quad \|q\|_2\le50002\sqrt m,
+ \quad \|q\|_\infty\le8002L.
+\]
+
+\begin{theorem}\label{thm:signed-buckets}
+Suppose \(N>2\cdot10^6 L+10^4 m\).
+For every one of the three lists, \(\mathcal R(p)\) is
+nonempty. If \(s\) is the smallest number of nonzero coordinates
+of any vector in this set, then
+\[
+    \dim_{\mathbb Q}\langle\mathcal R(p)\rangle\ge10^{-16}s,
+    \qquad \lgx |\mathcal R(p)|\ge10^{-16}s.
+\]
+More precisely, for any \(k\ge1\), assign each switch to
+one of \(k\) classes and give it either sign. There exists a
+vector in \(\mathcal R(p)\) for which the sum of the absolute
+values of the signed class sums is at most \(402k\).
+\end{theorem}
+
+For example, on any fixed infinite positive path, every sufficiently
+late window \([N,2N)\) either has \(m\ge N/20000\), or passes
+all three tests. In the latter case, if no relation for one list
+uses fewer than \(\eta m\) switch positions, the same individual
+window supplies \(\gg\eta m\) independent relations for that list.
+The signs and partition may be chosen after seeing the window.
+
+\subsection{Counting the indices}
+
+Write \(B(d,R)=\{u\in\mathbb Z^d:\|u\|_1\le R\}\)
+and \(b(d,R)=|B(d,R)|\). For \(R=200d\), \(d\ge1\),
+\[
+ b(d,R)=\sum_{a=0}^d2^a\binom da\binom Ra,\quad
+ \frac{b(d,R+1)}{b(d,R)}\le\frac{200}{199},\quad
+ b(d,R)\le 2^d\binom{201d}{d}<2^{11d}.
+\]
+Count first by support size and then by absolute values.
+The ratio follows termwise. In this ball discard points
+with \(\|u\|_2>25000\sqrt d\) or
+\(\|u\|_\infty>4000(1+\lgx d)\). The discarded fraction
+is below \(.004\).
+
+Indeed, for \(1\le r\le200d\), the mean support size
+under uniform measure on \(B(d,r)\) is at least
+\(dr/(d+r)\) when conditioning on absolute values and then
+weighting the unsigned compositions by \(2^a\).
+The unsigned mean is exactly \(dr/(d+r)\), since a given
+coordinate is positive with probability \(r/(d+r)\).
+Weighting by an increasing function can only raise the mean.
+As \(\binom{r-1}a/\binom ra=1-a/r\), this gives
+\(b(d,r-1)/b(d,r)\le1-1/(201)\).
+Hence \(\Pr(|u_i|\ge t)\le2\exp(-t/400)\) for positive
+integral \(t\), by subtracting \(t\) from the absolute
+value of that entry. The union bound on the maximum costs
+less than \(.001\), and
+\[
+ \mathbb E u_i^2\le4\sum_{t\ge1}t\exp(-t/400)
+                         \le4\cdot401^2.
+\]
+Markov's inequality proves the assertion.
+
+\subsection{Sampling with a prescribed signed partition}
+
+Let \(H:\mathbb Z^m\to\mathbb Z^k\) send each coordinate
+unit vector \(f_i\) to a signed coordinate unit vector.
+For the growth list keep the whole interval.
+For the binary list cut the interval on the right at \(s_m\).
+For the ternary list cut on the left at \(s_1\) if
+\(s_1\ge2\), and at \(s_2\) otherwise.
+The constant-run bound in Corollary~\ref{cor:run-window}
+shows these cuts exist and each retained length \(n\)
+satisfies \(n\ge .73N\). In detail, a run of length \(r\)
+starting at position \(t\) satisfies
+\(6r\le .925(N+t)+7\), ruling out one or two runs here.
+The new initial integer \(X'\) satisfies
+\(X'+4\le2^{1.27n}\).
+
+Let \(I\) be the set of switches strictly inside the retained
+interval, \(d=|I|\). The switch at a cut endpoint is called
+the boundary switch and does not belong to \(I\).
+Write \(u_i\) for the local exponent vector at switch \(i\)
+after cutting, including any boundary switch. All \(u_i\)
+are the corresponding \(v_i\) minus the same vector.
+Use the integer samples and the two polygons of
+Section~\ref{sec:run-projections} at length \(n\).
+Specifically the samples at integral
+\[
+ w=(a,b),\quad 0\le a\le3.84n,\quad
+            a/7\le G(w)\le .885n
+\]
+are positive integers \(Z_w\) between
+\(1955X'2^{G(w)}\) and \(1955(X'+4)2^{G(w)}\).
+They are sums modulo \(2^{\lceil2.16 n\rceil}\)
+of signed terms \(3888 M(u_i-w)\), where \(i\in I\),
+\(M(e,j)=2^e3^{-j}\), and each active difference lies in
+the output polygon of that section.
+
+Take integral parameters \(z\in\mathbb Z^2\),
+\(h\in\mathbb Z\), \(y\in\mathbb Z^k\).
+Use indices \(a'\) in the retained portion of \(B(d,200d)\),
+extended by zeros outside \(I\), for which
+\[
+  \sum_i a'_i=h,\qquad Ha'-y\in B(k,200k),\qquad
+  w=z+\sum_i a'_i u_i\quad\mbox{lies in the input polygon}.
+\]
+An active term has label \(b'=f_i-a'\) in \(B(d,200d+1)\),
+with sum \(1-h\) and \(Hb'+y\in B(k,200k+1)\).
+The output point \(-z+\sum_i b'_i u_i\) is determined
+by this label.
+
+Sum the input and possible label counts over all three
+parameters. Each input index contributes one choice of \(h\),
+\(b(k,200k)\) choices of \(y\) and at least
+\(2.34n^2/\lgx3\) choices of \(z\), by the polygon
+estimate already proved. Each label contributes one choice
+of \(h\), \(b(k,200k+1)\) choices of \(y\) and at most
+\(2.25n^2/\lgx3\) choices of \(z\).
+Since
+\[
+    .996\cdot 2.34>1.02\cdot 2.25(200/199)^2,
+\]
+some triple has more than \(1.02\) times as many inputs as
+labels. Dimension zero is impossible here, since a retained
+interval without switches contradicts the constant-run bound.
+
+Use \(\lfloor800L\rfloor\) bits per input digit.
+Each label receives at most \(m\) terms, as \(i\) and the
+label determine the input index, so the corresponding integer
+coefficient has at most \(2^{800L+13+\lgx m}\) possibilities.
+Now
+\[
+ 1.02\lfloor800L\rfloor>800L+13+\lgx m,\qquad
+ 800L+11m+11<.005n.
+\]
+There are at most \(2^{11m}\) input indices. The first
+inequality gives a digit collision, the second keeps the
+integer sums strictly below the modulus. Thus there is an
+exact zero relation on these sample values, with nonzero
+coefficient list bounded in absolute value by \(2^{800L}\).
+
+For the growth list, the number of indices need not be small compared to
+\(2^{900L}\). Instead, if no two occupied indices are within
+\(900L\), sum the resulting geometric series from the top.
+The ratio of the other terms combined to the leading one
+is at most \(5\cdot2^{800L}/(2^{900L}-1)<1\).
+Thus some two indices have growth within \(900L\).
+Their difference has sum zero and satisfies all the claimed
+norm bounds, including \(\|Hq\|_1\le400k\).
+
+For the binary and ternary lists expand the same relation
+at the corresponding cut endpoint as in
+Section~\ref{sec:run-projections}. Every term has formal
+index \(f_i-a'\) for an interior or boundary switch.
+Group equal indices. The correction coefficients have
+absolute value at most \(3888m2^{800L}\).
+Each occupied boundary index is alone, since the input
+indices have zero boundary coordinate. Its coefficient
+has binary order at most \(800L+4\) for a right cut
+or ternary order at most \(800L+5\) for a left cut.
+If all distinct remaining indices had projected values
+separated by more than \(900L\), there would be a unique
+least order, impossible. The sign of the projected values
+is reversed when taking ternary orders. Taking the difference
+of the resulting distinct indices gives the desired \(q\).
+It has coordinate sum zero, so the common change of origin
+in the exponents has no effect. The two unit vectors add
+at most two to each norm bound and to \(\|Hq\|_1\).
+This proves the assertion for every prescribed partition.
+
+\subsection{From signed partitions to independent relations}
+
+We give the probabilistic argument in detail since counting
+all possible coefficient vectors directly would lose a factor
+depending on \(m\). Take \(k\) a positive multiple of 100,
+and assign each index independently and uniformly to one of
+the \(k\) classes with an independent fair sign.
+For a fixed integer vector with at least \(10^{14}k/2\)
+nonzero entries, consider its signed sums in any experiment
+with between \(.99k\) and \(k\) available classes, all
+equally likely. The probability that at least \(.49k\) of
+the sums have absolute value at most 1608 is at most
+\(2^{-2k}\).
+
+Indeed, the chance that at least \(.1k\) classes each contain
+fewer than \(10^{12}\) nonzero entries is at most
+\(2^k\exp(-10^{11} k)\). For each fixed set of that many
+classes the combined count has binomial mean at least
+\(5\cdot10^{12}k\), and we use the elementary bound
+\(\Pr(Z\le\mu/2)\le\exp(-\mu/8)\) for a binomial
+variable of mean \(\mu\), by applying Markov's inequality
+to \(2^{-Z}\).
+In a class with \(b\ge10^{12}\) nonzero terms the
+conditional probability, given the assignments, of any
+one value is at most
+\[
+         2^{-b}\binom b{\lfloor b/2\rfloor}\le1/\sqrt{b+1}.
+\]
+After absorbing signs into the random choices, the subsets
+of positive terms yielding a fixed sum form an antichain.
+A random ordering has at most one such initial subset, giving
+the binomial bound. The last inequality follows by induction
+on even \(b\) using the ratio \((b+1)/(b+2)\) to the next
+even index, then by the same ratio for the intervening odd
+index. There are 3217 allowed values, so the probability is
+below \(2^{-8}\). The signs of different classes are independent.
+The remaining event therefore costs at most
+\(2^k 2^{-8\cdot .39k}\), proving the stated probability.
+
+Now write \(V=\langle\mathcal R(p)\rangle_{\mathbb Q}\)
+and \(r=\dim V\). We prove \(s<10^{16}r\).
+Otherwise use \(k=100r\). For every assignment the
+signed partition assertion gives some \(q\in\mathcal R(p)\).
+At least \(k/2\) classes have both
+\[
+ |(Hq)_a|\le1608,\qquad
+ |\{i:q_i\ne0,\ i\mbox{ assigned to }a\}|
+                \le4|\operatorname{supp}(q)|/k.
+\]
+This follows by discarding at most a quarter for each
+condition. Choose a basis of the restrictions to \(V\) of
+these good rows from among themselves. It uses a set \(J\)
+of at most \(r\) classes.
+
+For fixed \(J\), expose only the membership and signs in
+these classes and guess the integer values on them, each
+in \([-1608,1608]\). Whenever possible choose, in a fixed
+ordering, a vector \(q'\in\mathcal R(p)\) giving those
+values and having at least \(s/2\) nonzero entries outside
+the exposed classes. For the actual basis and values, such
+a vector exists because the original vector lost at most
+\(4r/k\) of its support. Every remaining good row is a
+linear combination on \(V\) of the exposed rows. Hence for
+this choice, the new vector gives the same values on at least
+\(.49k\) other classes. Conditional on the exposure, the
+unassigned indices go independently and uniformly to the
+other classes, with fresh signs. The preceding probability
+bound applies to \(q'\), which is fixed given the exposure
+and guesses. Taking the union over the choices costs at most
+\[
+                  2^k\cdot3217^{k/100}\cdot 2^{-2k}<1.
+\]
+This is impossible since a suitable choice exists for every
+assignment, proving the rank bound.
+
+Finally, if \(s\ge10^{16}\), take
+\(k=100\lfloor s/10^{16}\rfloor\). For each fixed candidate
+the probability bound applies with no exposed classes, while
+some candidate must work for every assignment. Thus
+\(|\mathcal R(p)|\ge2^{2k}\).
+For smaller \(s\) use any one relation and its negative.
+This proves Theorem~\ref{thm:signed-buckets}.
+
+\paragraph{Why a count of compositions does not suffice.}
+For a fixed word, while the first and last switch of a moving
+window stay unchanged, all interior run lengths are identical.
+Only the two end lengths vary. Every relation supported on
+interior runs then persists, including the three independent
+ones in Corollary~\ref{cor:run-window}. Thus the composition
+fraction in Corollary~\ref{cor:run-count} cannot be multiplied
+over such translates. In the signed partition test a relation
+of small support can likewise survive many choices of signs.
+The bounds leave open whether the switch count in every late
+dyadic window has a specified divergent lower rate.

@@ -1,0 +1,90 @@
+\subsection{A larger count from the first two sets of starts}
+\label{sec:forceplus}
+
+The preceding construction allows a stronger count for sublinear
+\(h\). Set \(\rho=\lgx3\) and \(B_0=b_L\), the number of \(B\)-letters
+in the initial \(L\) blocks.
+\begin{corollary}\label{cor:forceplus}
+Under the first hypothesis of Theorem~\ref{thm:force}, with
+the same support and coefficient bounds, one can obtain at least
+\[
+     2^{(12-4\rho)L-(\rho-1)B_0-o(L)}
+            \ \ge\ 2^{(13-5\rho)L-o(L)}
+\]
+distinct positive pairs in \eqref{eq:force}.
+\end{corollary}
+\begin{proof}
+Take the same \(R=\lceil\sqrt{LH}\rceil\) and the same sets of starts.
+Here \(R/H\to\infty\) and \(n\to\infty\). On the first two
+sets alone there are \(2^{2R}\) digit choices with distinct
+\(t\)'s and \(|u|\le2^{R+7H+1}\).
+Two yield \(u\)'s in the same half-open interval of length \(1/2\).
+Their difference satisfies \(0<|t_*|<Q\), so \(u_*\ne0\)
+by \eqref{eq:force-lattice}. Orient this difference to have
+\(0<u_*<1/2\).
+
+All starts used so far are \(o(L)\), since \(\tau,R,H=o(L)\)
+and each step increases the logarithm by at least \(\lgx\lambda\).
+Thus \(\lgx |t_*|=o(L)\). On these starts let \(m,M\) be
+the minimum and maximum length-\(L\) counts of \(B\)-letters.
+Both are \(B_0+o(L)\). With
+\[
+       P_*=3^{4L+M},\qquad Q_*=2^{6L+m}
+\]
+we have \(P_*u_*\in\mathbb Z\), \(Q_*\mid P_*(t_*+u_*)\).
+We claim that
+\[
+         u_* \ \ge\ (Q_*/P_*)\,2^{-o(L)} .
+\]
+Otherwise on a subsequence with a fixed exponential loss,
+take \(X=P_*t_*\), \(Y=P_*(t_*+u_*)\) in the same
+three pairs of forms as in Lemma~\ref{lem:force-order}.
+Their product is at most
+\((P_*/Q_*)|t_*|u_*\), exponentially small.
+The primitive height is at most \(2^{O(L)}\). As before
+the Subspace Theorem leaves finitely many fixed rational
+lines, impossible since \(0<|(X-Y)/X|=u_*/|t_*|\to0\).
+This proves the claim.
+
+Use all \(2^{R(n-2)}\) digit choices on the remaining sets.
+Retain the most populated strip of \(u\)-width \(u_*\),
+containing at least
+\[
+             2^{R(n-2)}u_* /(4n2^{R+7H})
+\]
+choices. From every choice except the one with smallest
+\(t\) in the strip, subtract that smallest choice and add
+the oriented difference from the first two sets.
+The fractional part now lies strictly between zero and
+\(2u_*<1\). The integer part is positive because its last
+differing digit lies beyond the first two sets and dominates
+all earlier digits, by the ratio \(2^{R+2}\).
+The resulting vector is still a difference of two full
+digit choices, so all size bounds hold, including \(t<Q\).
+The integer parts remain distinct. Substituting
+\(Rn=6L-o(L)\) and
+\(\lgx(P_*/Q_*)=(4\rho-6)L+(\rho-1)B_0+o(L)\)
+gives the asserted count.
+\end{proof}
+
+\begin{corollary}\label{cor:forceprefix}
+Fix \(0<\varepsilon\le 1\), and
+\(n_0=\lfloor(1+\varepsilon)L\rfloor\).
+Suppose \(h=o(L)\), \(\lgx x_0=o(L)\), and the path is legal
+through boundary \(n_0+L+h\). The same coefficient and support
+bounds hold with starts confined to \([0,n_0]\), with at least
+\[
+        2^{\lgx(x_{n_0}/x_L)-o(L)}
+             \ \ge\ 2^{\varepsilon L\lgx\lambda-o(L)}
+\]
+positive pairs.
+\end{corollary}
+\begin{proof}
+Replace the upper height \(6L-R-9H-4\) in the construction
+by \(\lgx x_{n_0}-R-9H-4\). This is smaller, since
+\(x_{n_0}\le 2^{n_0}x_0\), and all sets fit by
+\(x_{n_0-D}\ge 2^{-D}x_{n_0}\). Then
+\(Rn=\lgx x_{n_0}-o(L)\) whereas the first two sets still
+have the same bound for \(u_*\). Since
+\(\lgx(P_*/Q_*)=\lgx x_L+o(L)\), the preceding proof applies.
+\end{proof}

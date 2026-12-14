@@ -1,0 +1,143 @@
+\subsection{Weighted minors of polynomial convolution}
+\label{sec:volume}
+
+Let \(F\) be a field with a logarithmic non-Archimedean absolute
+value \(\rho\), so that \(\rho(0)=-\infty\),
+\(\rho(xy)=\rho(x)+\rho(y)\) for nonzero elements and
+\(\rho(x+y)\le\max(\rho(x),\rho(y))\).
+We allow the trivial absolute value. For a real number \(\tau\)
+put
+\[
+ \rho_\tau\Bigl(\sum_l f_l t^l\Bigr)
+       =\max_l\bigl(\rho(f_l)+l\tau\bigr).
+\]
+This extends to \(F(t)\) by subtraction on quotients. Indeed in a
+product of two nonzero polynomials the largest maximizing indices
+of the factors give the unique contribution of maximal weight
+at their sum. This proves multiplicativity in logarithmic notation.
+
+\begin{lemma}\label{lem:volume}
+Let \(K\in F[t]^{c\times n}\) have row rank \(c\ge1\) over
+\(F(t)\). Fix nonnegative integers \(d_1,\ldots,d_c\) and
+real weights \(\beta_1,\ldots,\beta_n,\tau\).
+Form \(K_T\) with rows the coefficient vectors of
+\(t^s K_j\), where \(K_j\) is row \(j\) of \(K\) and
+\(0\le s\le T-d_j\). Its columns \((i,l)\) pick the coefficient
+of \(t^l\) in component \(i\). Include all degrees occurring,
+allowing additional zero columns. Write
+\[
+ W_T=\sum_{j=1}^c\sum_{s=0}^{T-d_j}s\tau.
+\]
+For integral \(T\to\infty\),
+\begin{align*}
+ &\max_J\left(\rho\bigl(\det (K_T)_J\bigr)
+                 +\sum_{(i,l)\in J}(\beta_i+l\tau)\right)-W_T\\
+ &\qquad=(T+1)\max_I\left(\rho_\tau(\det K_I)
+                 +\sum_{i\in I}\beta_i\right)+O(1).
+\end{align*}
+The subscripts select columns forming square matrices with all
+rows. The implicit constant may depend on the fixed data.
+\end{lemma}
+
+\begin{proof}
+For coordinate weights \(q=(q_i)\) write
+\[
+ w_q(x)=\max_i(\rho(x_i)+q_i),\qquad
+ D_q(R)=\max_J\left(\rho(\det R_J)+\sum_{i\in J}q_i\right)
+\]
+for a row vector \(x\) and a matrix \(R\) of independent rows,
+respectively. Take \(D_q\) of the empty row list to be zero.
+Adjoining a row \(x\) outside the row space gives
+\begin{equation}\label{eq:volume-distance}
+ D_q\binom{R}{x}-D_q(R)
+    =\min_{u\in\operatorname{row}R}w_q(x+u).
+\end{equation}
+Indeed one may add \(u\) to the last row without changing any
+maximal minor. Expansion along that row gives the upper bound
+by \(w_q(x+u)\). Choose \(J\) attaining \(D_q(R)\) and use the
+rows of \(R\) to make \(x+u\) vanish on \(J\). Adjoin a column
+attaining \(w_q(x+u)\) to \(J\). The resulting minor attains the
+bound, proving also that the minimum exists.
+
+Suppose an injective linear map \(A\) between weighted coordinate
+spaces with weights \(p,q\) satisfies
+\[
+       |w_q(xA)-w_p(x)|\le C\qquad(x\ne0).
+\]
+Its volume change on a subspace with row basis \(R\) is
+\(D_q(RA)-D_p(R)\). A change of basis adds the same logarithmic
+determinant to both terms. By \eqref{eq:volume-distance} each
+extra independent row changes this difference by at most \(C\).
+Thus restriction to a subspace of codimension \(b\) changes
+the volume change by at most \(bC\). For composable injections,
+the volume change of the composite is the sum for the first map
+and the second map restricted to the image of the first. This
+follows by inserting the intermediate row basis in the difference.
+
+We apply these facts to right multiplication by \(K\) on polynomial
+row vectors. The input weight is \(\max_j\rho_\tau(x_j)\) and
+the output weight is \(\max_i(\rho_\tau(y_i)+\beta_i)\).
+These give the stated coefficient weights in every finite degree
+range. The difference of weights on nonzero inputs is bounded
+independently of the degree. The upper bound follows from the
+entries of \(K\), and the lower bound from a fixed right inverse
+over \(F(t)\). The left side in the lemma is the volume change
+on the indicated degree ranges. Replacing all \(d_j\) by zero
+changes it by \(O(1)\), since this adds only \(\sum_j d_j\)
+input rows.
+
+Choose \(I\) attaining the maximum on the right and put \(B=K_I\).
+The coordinate projection \(xK\mapsto xB\) preserves the output
+weight on the entire image. In fact the column \(K_{\bullet i}\) of index
+\(i\notin I\) is a combination of the selected columns with
+coefficient of column \(a\in I\) having \(\rho_\tau\) at most
+\(\beta_a-\beta_i\), by Cramer's rule and maximality.
+Thus each omitted coordinate has weighted size bounded by the
+retained maximum. By \eqref{eq:volume-distance}, an isometry
+preserves \(D_q\) of every independent row list, as one sees
+by adjoining its rows in order. We may therefore use the square
+matrix \(B\).
+
+Let \(D\) bound the degrees of its entries. The image of inputs
+of degrees at most \(T\) has dimension \(c(T+1)\) in \(c\)
+components of degrees at most \(T+D\). In any maximal minor
+each component contributes at most \(T+D+1\) columns and hence
+at least \(T+1-(c-1)D\). Dropping the component weights on the
+output therefore subtracts
+\((T+1)\sum_{i\in I}\beta_i+O(1)\) from the volume change.
+It remains to show that with only the degree weights on both
+sides the volume change \(V_T(B)\) is
+\((T+1)\rho_\tau(\det B)+O(1)\).
+
+For another nonsingular square polynomial matrix \(C\) of the
+same size we have
+\[
+ V_T(BC)=V_T(B)+V_{T+D}(C)+O(1)
+        =V_T(B)+V_T(C)+O(1).
+\]
+Indeed the intermediate image has codimension \(cD\) in the
+space of degrees at most \(T+D\). Restricting multiplication by
+\(C\) to this image or to the space of degrees at most \(T\)
+costs \(O(1)\) by the degree-independent bound above. Extra
+zero coordinates on the output have no effect.
+
+A fixed number of row and column swaps and additions of polynomial
+multiples reduce \(B\) to a diagonal matrix. To see this, move a
+nonzero entry to the leading position and use Euclidean division
+to clear its column and row. Each nonzero remainder can be moved
+to the leading position, decreasing the pivot degree. Once the
+column and row are clear, continue on the smaller square.
+For a diagonal matrix with entries \(f_j\), each component map
+shifts all nonzero weights by \(\rho_\tau(f_j)\). Using
+\eqref{eq:volume-distance} in each component gives the desired
+formula exactly. A permutation preserves the weight. Finally
+consider a shear sending the unit row \(\mathbf e_i\) to
+\(\mathbf e_i+f\mathbf e_j\), \(i\ne j\), and fixing the others.
+For \(f\ne0\) take all unchanged input rows first. For
+\(s\le T-\deg f\) the added \(t^sf\mathbf e_j\) can be removed
+using these rows. Hence these shifts contribute zero to the
+volume change. The remaining at most \(\deg f\) rows contribute
+\(O(1)\) by the restriction bound. These elementary operations
+have determinants of logarithmic absolute value zero.
+The composition formula now proves the square case and the lemma.
+\end{proof}

@@ -1,0 +1,134 @@
+\section{Overlap tails at a fixed root}\label{sec:tails}
+
+Keep the notation of Section~\ref{sec:cone}. Fix one root \(p\)
+and a window \(I=[a,a+N)\) of \(N\ge2\) positions after \(p\)
+on a finite or infinite trajectory. Write \(t_j=t_{p,j}\)
+at marks and \(t_j=0\) elsewhere. Put
+\[
+ M_I(T)=\#\{j\in I:j<T\le j+t_j\},\qquad
+ L=\left\lceil\lgx(20N)/7\right\rceil,\qquad
+ F=\#\{j\in I:t_j\ge L\}.
+\]
+Set \(b=\sqrt{1+7/(5\lgx3)}\) and let
+\(2^{-6\delta}+2^{-7\delta}=1\).
+
+\begin{theorem}\label{thm:tails}
+Uniformly in the trajectory, root and window, \(F\ll N^\delta\).
+For real \(s\ge0\),
+\[
+ \#\{a<T\le a+N:M_I(T)\ge\log_b(1+F)+s\}
+            \ll N(1+s)b^{-s}.
+\]
+Including contributions past the right edge, we have
+\[
+ \sum_{j\in I}\min(t_j,N)\le N\log_b(1+F)+O(N),\qquad
+ \sum_{j\in I}\min(t_j,N^{1-\delta})\ll N.
+\]
+\end{theorem}
+
+\begin{proof}
+For \(1\le k\le L\), stop each suffix after its first
+\(7k\) bits of cost have been reached or exceeded. As in
+Section~\ref{sec:local-realization}, each stopping word permits
+at most one residue of \(J_j-J_p\) modulo \(2^{7k-2}\)
+when \(t_j\ge k\). There are at most \(2^{(7k+6)\delta}\)
+stopping words. Allowing \(O(k)\) terminal positions without
+enough letters on a finite trajectory gives
+\[
+ \#\{j\in I:t_j\ge k\}\ll
+ N2^{-7(1-\delta)k}+2^{7\delta k}.
+\]
+At \(k=L\) this proves the bound for \(F\). Summing up to
+\(L\) and charging the rest to \(F\) proves the shorter
+truncation estimate.
+
+Call contributions with \(t_j\ge L\) deep and the rest
+shallow. For any \(m\ge1\) contributing marks at one \(T\),
+their largest distance from \(T\) is at least \(b^{m-2}\)
+times their smallest, by the three-mark elimination in
+Theorem~\ref{thm:cone}. Hence if the deep count is at least
+a real \(u>0\), some deep mark lies within \(Nb^{2-u}\)
+of \(T\). This bounds the number of such horizons by
+\(FNb^{2-u}\).
+
+For the shallow count \(S(T)\) and any real \(v\ge0\),
+\[
+ \#\{a<T\le a+N:S(T)>v\}
+ \ll N\exp(-c b^v)+N^\delta
+\]
+for an absolute \(c>0\). Indeed some shallow distance \(k\)
+must satisfy \(b^{v-2}\le k<L\). For each \(k\), count
+\(T=j+k\) by the preceding stopping-word estimate and sum.
+The left side vanishes if \(b^{v-2}\ge L\).
+
+Take \(v=\log_b(C_0(1+s))\) with \(C_0\) a sufficiently
+large absolute constant. The shallow exceptional set then
+has size \(O(Nb^{-s})\), since \(cC_0\ge\ln b\) and whenever
+\(C_0(1+s)<b^2 L\) one has \(s\le(1-\delta)\log_b N\).
+Outside it use the deep bound at
+\(u=\log_b(1+F)+s-v\), or the trivial count \(N\) when
+\(u\le0\). This proves the tail estimate.
+
+Summing the tail over integer thresholds gives the first
+moment bound up to \(T=a+N\). For \(T=a+N+r\) with
+\(1\le r\le N\), the distances range between \(r\) and
+\(2N\), so at most \(2+\log_b(2N/r)\) marks contribute.
+Their sum over \(r\) is \(O(N)\), which covers the remaining
+terms in the longer truncation.
+\end{proof}
+
+Fix an infinite trajectory. Let \(P(q)\) count its distinct factors
+of length \(q\), and define the factor entropy by \(h=\limsup_q q^{-1}\lgx P(q)\).
+Since \(2^{7L-2}\ge5N\) exceeds the range of the exponents,
+the deep marks have distinct stopping words, hence
+\(F\le P(\lceil7L/6\rceil)\). Uniformly in the root and
+window, this gives
+\[
+ \limsup_{N\to\infty}\frac{\sum_{j\in I}\min(t_j,N)}{N\ln N}
+       \le\frac{\min(\delta,h/6)}{\ln b}.
+\]
+In particular zero factor entropy gives \(o(N\ln N)\),
+and polynomial factor complexity gives \(O(N\ln\ln N)\).
+For windows starting at \(p+1\) with \(p\) fixed, the same
+asymptotics hold without truncation by
+Proposition~\ref{prop:cone-single}.
+
+\begin{corollary}\label{cor:tails-mass}
+Fix an infinite positive trajectory and root \(p\), and take
+\(a=p+1\). Let \(G_N\to\infty\) satisfy \(F=O(G_N)\), for
+instance \(G_N=N^\delta\). Then for each \(1<r<b\),
+\[
+ \sum_{a<T\le a+N}r^{M_I(T)}
+                  =o\big(N G_N^{\log_b r}\big).
+\]
+Consequently \(\log_b G_N-N^{-1}\sum_{j\in I}t_j\to+\infty\).
+\end{corollary}
+\begin{proof}
+Choose \(T\) uniformly on \(a<T\le a+N\). For fixed
+\(0<\eta<1\), the contribution from \(t_j\ge\eta N\)
+has expected value bounded by an absolute constant as
+\(N\to\infty\), independently of \(\eta\).
+Indeed apply Theorem~\ref{thm:mass} at endpoint \(a+N\),
+using threshold fraction \(\eta/2\) since
+\(a+N+\lgx X_0=N+O(1)\), and
+\(\lgx X_{a+N}\le(5\lgx3-7)N+O(1)\).
+The shallow contribution has bounded expectation as well.
+For the remaining marks \(L\le t_j<\eta N\) the nearest-mark
+argument bounds the probability of at least \(u>0\) contributions
+by \(F\eta b^{2-u}\).
+
+Fix \(z>0\) and \(R>0\). Markov's inequality on the first
+two parts and the last bound at \(u=\log_b G_N-z-R\) give
+\[
+ \limsup_{N\to\infty}\Pr(M_I(T)\ge\log_b G_N-z)
+       \ll R^{-1}+\eta b^{z+R}.
+\]
+First let \(\eta\) tend to zero, then let \(R\) tend to
+infinity. Thus \(r^{M_I(T)-\log_b G_N}\) tends to zero in
+probability. Theorem~\ref{thm:tails} bounds its moment of
+order \(1+\epsilon\) uniformly whenever \(r^{1+\epsilon}<b\).
+This proves the asserted little-oh estimate by uniform
+integrability. Jensen's inequality gives the final claim,
+using the \(O(N)\) right-edge estimate and
+Proposition~\ref{prop:cone-single}.
+\end{proof}

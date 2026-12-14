@@ -1,0 +1,53 @@
+\paragraph{Comparison with earlier estimates.}
+For \(3^0,\ldots,3^{m-1}\), count changes of consecutive binary
+digits and sum over the rows. Padding each row with one zero at
+either end changes this sum by at most \(2m\).
+Fuchs \cite[Theorem~3 and Corollary~3]{FuchsDigits} gives a lower
+bound of order \(m(\log m)^{3/2-\varepsilon}\) from low digits,
+with a stronger conclusion on fixed block frequencies there.
+Stephan \cite[Theorem~A]{StephanDigits} gives a pointwise lower
+bound of order \(\log n/\log\log n\) for breaks of each fixed
+period in \(3^n\). The December 2026 preprint of Liu
+\cite[Theorem~8]{LiuDigits} gives \(m^{3/2}/35\) with padding, by
+tracking the evolution of constant runs under multiplication by
+three. Theorem~\ref{thm:ratebox} gives \(m^{2-o(1)}\),
+even when only a fixed leading fraction in a dyadic interval of
+exponents is counted. This is an aggregate lower bound. The aggregate bound alone gives no frequency law.
+\input{davis}
+
+\paragraph{Geometry of the proof.}
+The present manuscript extends our earlier draft
+\emph{Triangular packings and digit words in powers of coprime
+integers}, in which the exponent was \(33/20\). We retain its
+elementary packing argument and replace the arithmetic estimate.
+The geometric exponent \(\log_2 3\) used in Section~\ref{sec:packing} already occurs in Eggleston's theorem on the
+Hausdorff dimension of the residual set of an equilateral triangle
+packed by oppositely oriented equilateral triangles
+\cite{EggTriangle,MaioTriangle}. An affine change of coordinates
+identifies the shapes. Here we need a uniform area estimate after
+erosion at each scale, localized near an uncovered point, with
+triangles allowed to cross the boundary of the observation window.
+The dimension theorem alone does not give this estimate.
+Maio and Ntalampekos \cite{MaioTriangle} obtained quantitative
+dimension bounds for packings by smooth curves with a lower
+curvature bound, a hypothesis that excludes triangles.
+The decomposition of near-integer sites into triangles is related
+to Tao's description of the black set
+\cite[Lemma~7.4]{TaoTriangle} in the Syracuse problem.
+
+\paragraph{Words along individual orbits.}
+The rStation preprint \cite[Theorem~D]{FreelanDigits} addresses
+how many states of a shortcut \(3n\pm1\) orbit show a prescribed
+word at least once. Given \(\varepsilon>0\), it bounds the
+proportion of omissions by \(\varepsilon\) in a suitable fixed
+window of sufficiently large states, using a fixed number of
+leading digits. For radices that are powers of two, the window
+counts consecutive odd inputs. This gives high coverage of
+sufficiently long segments of large A/B boundary states in
+bases two and three, since block starts are odd and their
+gaps are bounded. Our estimate counts all starting positions
+of the word within each row. For these two radices it gives
+a lower bound growing as \(L\exp(-C_1\Psi(L))\) for the mean number
+of occurrences per boundary state in a leading window of length
+\(L\). It leaves open how these occurrences are distributed
+among the rows.

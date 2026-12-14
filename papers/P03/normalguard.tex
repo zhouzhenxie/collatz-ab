@@ -1,0 +1,81 @@
+\subsection{An exact truncated average under normality}
+\label{sec:normalguard}
+
+Call a word normal if each length-\(m\) factor pattern has
+limiting frequency \(2^{-m}\) on prefixes, for each fixed \(m\).
+On an arbitrary word define \(t_{p,j}\) as the supremum of the
+hit depths in Section~\ref{sec:entropyguard}, taking zero for
+no hit and allowing infinity. The depth tests are nested by
+reduction of their congruences. These are arithmetic lengths. Their interpretation in terms of carry splits requires the
+stabilization hypothesis of Theorem~\ref{thm:local}.
+
+\begin{corollary}\label{cor:normalguard}
+Let \(2^{-6\delta}+2^{-7\delta}=1\) and
+\(\gamma=\delta-0.000317\).
+On a normal word take \(N\to\infty\), an interval
+\(I=[a,a+N)\) with \(a=O(N)\), and any root \(p<a\).
+The window and root may vary. For each fixed \(k\ge1\),
+and any positive integer sequence \(D_N\to\infty\)
+with \(D_N=o(N^{1-\gamma})\), we have
+\[
+ \frac{\#\{j\in I:t_{p,j}\ge k\}}{N}
+       \longrightarrow\frac{1}{27\cdot2^{7k}},
+ \qquad
+ \frac{1}{N}\sum_{j\in I}\min(t_{p,j},D_N)
+                  \longrightarrow\frac{1}{3429}.
+\]
+\end{corollary}
+\begin{proof}
+Normality gives the same fair letter frequencies in the
+windows, by subtracting prefix counts. Fix \(k\). On any
+subsequence extract further limits for the empirical laws
+of the phase \(g_j\) and all fixed-length letter windows.
+The limits are stationary, since shifting a window by one
+changes the empirical averages by at most \(O(1/N)\).
+Use \(\pi,\mu_m\) as before for the limiting laws. For any
+positive integers \(m,r\),
+\[
+  rD(\mu_m\Vert\pi\times U_m)
+   \le D(\mu_{rm}\Vert\pi\times U_{rm})\le\lgx |G| .
+\]
+Indeed by the chain rule each of the \(r\) successive
+blocks is conditioned on at least its current phase, a
+function of the initial phase and preceding letters.
+The last inequality holds because the letter marginal
+is exactly fair, and conditioning on the phase costs at
+most \(\lgx |G|\) bits. Letting \(r\) tend to infinity gives
+\(\mu_m=\pi\times U_m\). The mixing proof of
+Lemma~\ref{lem:entropy-mixing} then gives \(\pi=U\).
+Thus each target phase has limiting BA mass
+\(1/(4|G|)\), proving the first claim even for varying
+roots, since \(G\) is finite.
+
+For the summation we use one additional input from
+\cite[Corollary~7.3]{Progressions}. For any prescribed root
+and any window of \(N\) subsequent letters on a normalized
+integer path, uniformly for
+\(7k\ge1.008\lceil\lgx(5N)\rceil\), the number of positions
+with \(v_2(X_j-C3^{J_j-J_p})\ge7k\) is \(O(N^\gamma)\).
+This finite-window bound also applies to the symbolic test. To test depths up to any
+given finite cutoff, take a prefix extending past the window
+by at least seven binary bits per unit of the cutoff. A positive
+normalized integer realization of that prefix exists by
+successive lifting, and preserves all tested residues.
+The bound in that paper omits the additional marking conditions,
+and imposing those conditions can only decrease the counts.
+
+Put \(M_0=\lceil\lgx(20N)\rceil\). For \(7k<M_0\), the
+stopping-word estimate of Section~\ref{sec:local-realization}
+gives \(O(N2^{-7(1-\delta)k})\) hits. For
+\(M_0\le7k<1.008M_0+7\) there are \(O(N^\delta)\)
+by stopping at cost \(M_0\), and above this range the
+progression bound gives \(O(N^\gamma)\).
+The latter two parts together contribute at most
+\(O(M_0N^\delta+D_N N^\gamma)=o(N)\) to the sum.
+The geometric bound on the first part allows termwise passage
+to the limit, yielding \(\sum_{k\ge1}2^{-7k}/27=1/3429\).
+\end{proof}
+
+In particular the finite-window progression estimate alone
+is compatible with normal symbolic words. An integer realization
+of all their prefixes by a single input does not follow.

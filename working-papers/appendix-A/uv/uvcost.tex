@@ -1,0 +1,264 @@
+\section{A uniform lower bound for the cost of distinct pieces}
+\label{sec:uvfactor}
+\label{sec:uvcost}
+
+For rational sources, Lyapunov Weaver's
+\href{https://rstation.ai/problems/collatz/papers/173}
+{\emph{Finite descent and superlinear factor complexity in
+rational Collatz dynamics}} gives a finite descent criterion
+and a superlinear conclusion for aperiodic parity words.
+The exceptional input here is irrational by
+Corollary~\ref{cor:ba-irrational}. We instead compare all
+basis projections of two codes, the actual digits and the
+normalized translations. The resulting bound is independent
+of the number of pieces in a fixed parsing.
+
+Write
+\[
+ E(U)=\lgx D_U,\qquad W(U)=\lgx P_U,\qquad
+ H(U)=E(U)+W(U),\qquad G(U)=W(U)-E(U).
+\]
+In this section a BA word is written as \(FV\), where the
+actual top digits on \(V\) are \(b_{0j}=5d_j/64\), as in
+Proposition~\ref{prop:uv-code}. No exclusion of AA is needed. The prefix \(F\) is arbitrary
+and may be empty. Put \(N=|FV|\).
+
+\begin{theorem}\label{thm:uvcost}
+Parse \(V\) into at most \(m\) nonempty pieces and let
+\(\mathcal D\) be the set of distinct pieces. Uniformly for
+fixed \(m\), as \(N\to\infty\),
+\[
+           E(FV)\le 2H(F)+2\sum_{U\in\mathcal D}H(U)+o_m(N).
+\]
+Moreover we may omit from the cost any pieces declared
+periodic with periods \(o(N)\), counting every distinct ordinary
+piece once. The error in this version may also depend on
+the fixed sublinear bound for these periods.
+\end{theorem}
+
+For a word \(U\) let \(\theta_U\) denote its translation
+numerator in the normalized coordinate,
+\(c_U=\theta_U/P_U\), and let \(z_U\) be its packed digits
+starting from the least significant. Thus
+\[
+      c_{UV}=c_U+(D_U/P_U)c_V,\qquad z_{UV}=z_U+D_Uz_V.
+\]
+For a periodic phase with period word \(T\) put
+\(s=\theta_T/(P_T-D_T)\), \(e=z_T/(D_T-1)\), using the
+prescribed digits on \(T\). For any interval \(U\) in a
+periodic extension the phase values at the two ends satisfy
+\[
+       c_U=s_{\rm in}-(D_U/P_U)s_{\rm out},
+            \qquad z_U=D_U e_{\rm out}-e_{\rm in}.
+\]
+The identities follow from the convergent real translation
+series and the two-adic digit sum \(-e\), respectively.
+
+We prove a more precise intermediate observation. If the
+cost in this inequality were too low, the first part of the
+word would have a rational input of negligible logarithmic
+height simultaneously reproducing the two codes. This would
+forbid every repeated factor of positive relative length
+inside that part.
+
+\begin{proof}
+Throughout the proof \(\mathcal D\) counts only the ordinary
+pieces, with no contribution from declared periodic pieces.
+Suppose the bound fails by a fixed positive multiple of \(N\).
+Pass to a subsequence with fixed parsing pattern and limits
+\[
+       E=\lim E(FV)/N,\qquad
+       x=\lim\bigg(H(F)+\sum_{U\in\mathcal D}H(U)\bigg)/N,
+                   \qquad E>2x.
+\]
+For each distinct ordinary piece take the two coefficients
+\(z_U,c_U\). Include \(F\) separately,
+using its actual packed digits \(z_F\). Take the list \(Y\)
+of these coefficients, omitting zeros. For the omitted
+periodic pieces use the signed endpoint coefficients from the
+phase identities above. Each of these has height \(o(N)\). For prefix lengths
+\(l\) of the whole word put \(E_l=\lgx D_l\),
+\(W_l=\lgx P_l\), \(G_l=W_l-E_l\), and \(M_l=D_l/P_l\).
+With coefficients \(Z_l,C_l\) from this list at piece starts
+and phase endpoints, allowing multiple terms at a cut, we have
+\[
+ Z=\sum_l D_l Z_l,\qquad
+ C=\sum_l M_l C_l,\qquad v_2(Z+C)\ge E(FV).
+\]
+Indeed \(Z\) is the least normalized input and \(C=c_{FV}\).
+The coefficients have common denominator away from two and
+three of logarithm \(o(N)\). The individual weights satisfy
+\[
+ \rho_2(Y_i)\le0,\quad
+ \rho_3(Z_l)\le0,\quad\rho_\infty(C_l)\le0,\quad
+ \rho_\infty(z_U)\le\lim E(U)/N,\quad
+ \rho_3(c_U)\le\lim W(U)/N.
+\]
+
+The last two bounds refer to ordinary pieces and the prefix.
+Use the limiting field of Section~\ref{sec:height} at
+\(\mathcal S=\{\infty,2,3\}\), with units \(D_l,M_l\).
+Before extracting the subsequence close the countable family
+recursively under rational expressions and taking denominator
+parts prime to six, using zero at undefined indices. Normalize
+the primitive maximal minors \(P_I\) of \(Y\) by a common
+monomial to give one minor a constant term. Write
+\[
+ h_v=\max_I\rho_v(P_I),\qquad
+ s_v(I)=\sum_{i\in I}\rho_v(Y_i),\qquad
+ g_v=\max_I\big(\rho_v(P_I)-s_v(I)\big),\qquad
+ g=-g_\infty-g_3 .
+\]
+Here and below \(I\) runs through the bases. Then
+\begin{equation}\label{eq:uvbounds}
+       0\le h_2\le g_2\le g,\qquad h_\infty+h_3\le x-g .
+\end{equation}
+The first inequalities use the constant term, two-integrality
+and Theorem~\ref{thm:height}. The second follows by bounding
+\(s_\infty(I)\) and \(s_3(J)\) separately by the sums of
+the distinct binary and ternary costs respectively, including
+the prefix once. Also \(h_\infty,h_3\ge0\).
+
+For each basis \(I\) replace column \(b\in I\) by \(Z\) or
+\(C\), obtaining minors \(L_b,R_b\) in that order. Preserve
+the old normalization. The augmented list with \(Z+C\)
+has the same primitive normalization by multilinearity.
+Use its replacement minor at two and bases attaining
+\(g_\infty,g_3\) at the other places. The height inequality
+gives
+\[
+       \rho_2(L_b+R_b)\le -E+\sum_{i\in I\setminus\{b\}}
+                               \rho_2(Y_i)+g\le g-E .
+\]
+Let \(A_b\) retain precisely the monomials of \(L_b\) which
+also occur in the support of \(R_b\), with their coefficients
+from \(L_b\). Thus
+\[
+       \rho_2(L_b-A_b),\ \rho_2(R_b+A_b)\le g-E
+\]
+by the disjoint supports and Lemma~\ref{lem:gauss}. Put
+\[
+             N_I=\sum_{b\in I} A_bY_b,\qquad b_I=N_I/P_I .
+\]
+By Cramer's rule and \eqref{eq:uvbounds},
+\begin{equation}\label{eq:uvprecision}
+ \rho_2(Z-b_I)\le g-E-\rho_2(P_I)\le x-E .
+\end{equation}
+In fact for a monomial \(2^u3^v\) in any old minor,
+\(\lim u/N\le h_\infty+h_3\) since its real and ternary
+weights sum to this limit. Thus \(\rho_2(P_I)\ge g-x\).
+
+Each monomial retained in \(A_b\) comes both from a digit
+term \(D_l Z_l\) and from a translation term
+\(M_{l'}C_{l'}\) in the respective determinant expansions.
+Consequently
+\begin{equation}\label{eq:uvdual}
+      \rho_v(N_I)\le g_v+s_v(I)\qquad (v=\infty,3).
+\end{equation}
+Indeed at three use the digit origin. Its old minor replaces
+\(b\) by \(Z_l\), so adding \(\rho_3(Y_b)\) to the
+weight of any such monomial gives at most
+\(g_3+s_3(I)+\rho_3(Z_l)\), since \(\rho_3(D_l)=0\).
+At infinity use the translation origin in the same way,
+with \(\rho_\infty(M_{l'})\le0\) and
+\(\rho_\infty(C_{l'})\le0\).
+
+For any two bases consider \(Q=N_I P_J-N_J P_I\).
+At two the Cramer error before division gives
+\(\rho_2(Q)\le g-E+h_2\). At the other places,
+\eqref{eq:uvdual} and the definition of \(g_v\) give
+\[
+         \rho_\infty(Q)+\rho_3(Q)\le -2g+2x .
+\]
+If nonzero, \(Q\) has denominator away from two and three of
+logarithm \(o(N)\) since the Laurent coefficients have height
+\(o(N)\). The product formula would give
+\(0\le 2x-E+h_2-g<0\). Thus all \(b_I\) are the same
+rational number \(b_*\) eventually.
+
+By \eqref{eq:uvdual} with bases attaining the respective
+\(g_v\), \(\rho_\infty(b_*),\rho_3(b_*)\le0\), and
+\eqref{eq:uvprecision} gives two-integrality. We claim
+\(h(b_*)=o(N)\). For the part \(d\) of its
+denominator prime to six each \(P_I/d\) has small outside
+denominator because \(P_I b_*=N_I\) does. Indeed at primes
+dividing \(d\) the valuations agree, while at other outside
+primes use the valuations of \(P_I\). The list \((P_I/d)_I\)
+has rank one over the same Laurent fraction field, and its
+primitive coordinates are \(P_I\) since these have gcd one.
+Theorem~\ref{thm:height} yields
+\[
+ 0\le\sum_{v\in\mathcal S}\rho_v(1/d)=-\lim (\lgx d)/N .
+\]
+Thus \(\lgx d=o(N)\), and the three local bounds finish the
+claim. This argument controls the arithmetic denominator
+after evaluation of the Laurent polynomials.
+
+Take the basis attaining \(g_\infty\). Every surviving
+monomial of \(R_b+A_b\) comes from a translation term at a
+cut \(l\) with \(\lim E_l/N\ge E-x\). Indeed its binary
+exponent divided by \(N\) has limit at least \(E-g\), and
+the old minor contributes at most \(x-g\). Repeating the real
+estimate of \eqref{eq:uvdual} with the extra weight
+\(-\lim G_l/N\) of \(M_l\), and dividing by \(P_I\), gives
+\[
+    \rho_\infty(C+b_*)\le
+          -\min_{l:\ \lim E_l/N\ge E-x}\lim G_l/N .
+\]
+An empty minimum gives the bound \(-\infty\).
+
+Choose \(\eta>0\) small enough that \(E-x-\eta>x\).
+Stop at the last letter boundary \(L\) with
+\(E_L\le(E-x-\eta)N\). The rational states
+\[
+                 y_i=(b_*+c_{[0,i)})/M_i
+                       \qquad(0\le i\le L)
+\]
+are two-adically integral by \eqref{eq:uvprecision} and the
+input congruence. They have absolute value at most one
+eventually. Indeed \(c_{[i,N)}\le1/4\), while each cut in
+the minimum has \(G_l-G_L\gg_\eta N\) by strict expansion.
+All their denominators divide the odd denominator of \(b_*\)
+by the forward affine formula and two-integrality.
+
+There is no pair of equal factors of length \(\gg N\)
+beginning at \(i<j\) and entirely contained in
+\([|F|,L)\). Otherwise \(y_i=y_j\) by the common denominator,
+the real bound and the binary divisibility from the match.
+Indeed for match length \(q\), \(v_2(y_i-y_j)\ge6q\) by the
+common affine map and integrality at its two endpoints.
+Multiplication by the common odd denominator gives an integer
+of absolute value at most \(2^{o(N)}\), necessarily zero.
+Determinism then gives period \(r=j-i\) through \(L\).
+Use the period word \(T\) and its phase values \(s,e\)
+defined above. The equality of states
+implies \(y_i=-s\), and the digits through \(L\) give
+\[
+             v_2(b_*-z_{[0,i)}+D_i e)\ge E_L .
+\]
+This holds also for an incomplete last period, by the
+two-adic periodic digit series \(-D_i e\) beginning at \(i\).
+The rational cannot vanish. Inverting the prefix from
+\(y_i=-s\) gives \(-b_*\in[27/115,4/17]\). If also
+\(-b_*=D_i e-z_{[0,i)}\), it would have fractional
+bits with no adjacent ones as in
+Corollary~\ref{cor:ba-irrational}. Clearing its denominators
+costs the denominator of \(b_*\) and \(D_T-1\). Since \(z_{[0,i)}<D_i\), \(e<1\), and \(D_iD_T=D_j\), the
+resulting nonzero integer has absolute value at most
+\(2^{E_j+o(N)}\).
+But \(E_L-E_j\gg N\), a contradiction.
+
+Finally, the complete pieces of \(V\) up to \(L\), with the
+last one possibly truncated, have binary cost
+\[
+      E_L-E(F) > \sum_{U\in\mathcal D}E(U)+\Omega(N).
+\]
+This follows from \(E_L/N\to E-x-\eta>x\).
+Omitted periodic pieces have total length \(o(N)\) in this
+prefix, since one of positive relative length would give
+the forbidden match by translating through one short period.
+Charge the first occurrence of each ordinary type its full binary cost.
+Among the boundedly many remaining occurrences at least one
+has length \(\gg N\), giving the forbidden match even if
+truncated. This proves the theorem.
+\end{proof}

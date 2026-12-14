@@ -1,0 +1,128 @@
+\section{A count with exponent arbitrarily close to two}
+\label{sec:fullbox}
+
+\begin{theorem}\label{thm:fullbox}
+Let \(A,B>1\) be coprime integers, \(0<\sigma\le1/2\) and
+\(\delta>0\). Uniformly for \(\|\eta\|\ge\sigma\) and integral
+\(N\ge1\),
+\[
+ \#\{(u,v)\in[-N,N]^2\cap\mathbb Z^2:
+             \|\eta A^uB^v\|\ge\sigma/(2AB)\}
+                         \gg_{A,B,\sigma,\delta} N^{2-\delta}.
+\]
+Thus the exponent in Theorem~\ref{thm:box} and
+Corollary~\ref{cor:changes} can be replaced by \(2-\delta\).
+\end{theorem}
+
+The implied constant is ineffective. In particular no fixed
+positive density follows by sending \(\delta\) to zero.
+
+\begin{proof}
+Take the finite packing of closed triangles constructed in
+Theorem~\ref{thm:box}, with \(a=\lgx A,\ b=\lgx B\).
+Except for the possible zero label and the label equal to
+\(\eta\), each triangle has a distinct rational label \(r\),
+corner \((au(r),bv(r))\) and size
+\[
+       L=\lgx\frac{\sigma/\sqrt{2}}{|\eta-r|}
+                                   -au(r)-bv(r).
+\]
+In particular \(L\ge s\) implies the approximation condition of
+Theorem~\ref{thm:rankmass} with \(t=s\). The two exceptional
+triangles, if present, can always be counted separately.
+
+Write \(R_0=N\min(a,b)/4,\ K=B_{2R_0}\). For \(t>0\) let
+\[
+     D(t)=\left|K\setminus\bigcup_T T(t)\right|
+\]
+where \(T(t)\) denotes erosion by \(t\) as in
+Section~\ref{sec:packing}. The origin is not in the interior
+of any of the triangles. Put \(\beta=2-\log_2 3<1\).
+By Theorem~\ref{thm:erosion},
+\begin{equation}\label{eq:fullbox-start}
+            D(t)\gg R_0^2(t/R_0)^\beta,\qquad 0<t\le R_0 .
+\end{equation}
+
+\paragraph{Loss in a square.}
+Fix a dyadic integer \(M\ge2\). We claim that for
+\(t_*(A,B,M)\le t\le R_0/M\), with \(t_*\ge1\) sufficiently
+large,
+\begin{equation}\label{eq:fullbox-loss}
+      D(t)-D(t/2)\le C\,\frac{\lgx M}{M}D(16Mt)
+\end{equation}
+with \(C=54\). Tile \(K\) by congruent squares of side
+between \(Mt\) and \(2Mt\), dividing each side into
+\(\lfloor 4R_0/(Mt)\rfloor\) equal parts.
+
+A contributing square contains some \(x\) outside all \(T(t)\).
+The entire square is then outside all \(T(16Mt)\), ignoring
+boundaries. Indeed each of the three coordinates changes by
+at most \(4Mt\) inside the square, whereas
+\(16Mt/3-4Mt>t/3\). Hence there are at most
+\(D(16Mt)/(Mt)^2\) contributing squares.
+
+In one such square \(Q\), the part contributed by an individual
+triangle lies in \(T(t/2)\setminus T(t)\), contained in three
+strips with slack intervals of length \(t/6\). For \(L\ge Mt\)
+each strip has area at most \(2Mt\cdot t/6\) in \(Q\) by slicing,
+so the area is at most \(Mt^2\) per triangle. At most 32 of
+these triangles can meet \(Q\). Indeed each contains a
+subtriangle of size \(Mt\) through a point of \(Q\), by
+homothety about that point. These subtriangles lie in the
+enlargement of \(Q\) by \(Mt\) on every side, with disjoint
+interiors.
+
+For \(t/2<L<Mt\) use the dyadic classes
+\(s\le L<2s\), \(s=t/2,t,2t,\ldots,Mt/2\).
+All corners of triangles in this class meeting \(Q\) lie in
+one square of side \(4Mt\). Theorem~\ref{thm:rankmass} with
+ratio \(4Mt/s\) bounds their number by \(8Mt/s+3\le11Mt/s\),
+including the two exceptions. Only finitely many ratios occur
+for the chosen \(M\), so one threshold \(t_*\) suffices.
+Each such triangle contributes area at most
+\(\big((L-t/2)^2-(L-t)_+^2\big)/2\le st\).
+Triangles of size at most \(t/2\) do not contribute. Thus the
+total lost area in \(Q\) is at most
+\((32+11(1+\lgx M))Mt^2\le54Mt^2\lgx M\),
+proving \eqref{eq:fullbox-loss}.
+
+\paragraph{Iteration.}
+It suffices to treat \(0<\delta<1-\beta\). Put
+\(t_j=2^{-j}R_0/M\), and \(k=\lgx(16M)\).
+For \(M\) chosen sufficiently large in terms of \(\delta\)
+we have
+\[
+        D(t_{j+1})\ge2^{-\delta}D(t_j)
+                    \qquad(j\ge0,\ t_j\ge t_*).
+\]
+Indeed assume this for the preceding steps. If \(j\ge k\),
+then \(D(16Mt_j)=D(t_{j-k})\le2^{k\delta}D(t_j)\).
+For \(j<k\), use \(D(16Mt_j)\le16R_0^2\) together with
+\eqref{eq:fullbox-start} at \(t_0\) and the preceding steps.
+In either case the ratio is \(O(M^\beta 2^{k\delta})\).
+The fraction lost in \eqref{eq:fullbox-loss} is therefore
+\(O(M^{\beta+\delta-1}\lgx M)\), less than \(1-2^{-\delta}\)
+for the chosen \(M\). This proves the induction.
+
+For \(R_0/M\ge t_*\), stop at \(t_j\in[t_*,2t_*)\).
+Then \(D(t_j)\gg_{A,B,\delta} R_0^{2-\delta}\).
+To compare with \(D(1/2)\), every point counted by \(D(t_j)\)
+is within sup distance \(2t_*\) of some point outside all
+original triangle interiors. If inside one, move to its nearest
+side, using that one of the three slacks is less than \(t_j/3\).
+A boundary point cannot be interior to another triangle.
+The square of sup radius \(1/24\) about the resulting point
+is outside every \(T(1/2)\), since every slack changes by at most
+\(1/12\). Discard a boundary strip of \(K\) of width \(3t_*\)
+to keep this square inside \(K\). Integrating the area of
+these nearby uncovered points, or interchanging the two point
+integrals at distance at most \(3t_*\), gives
+\[
+         D(t_j)\ll t_*^2D(1/2)+t_*R_0 .
+\]
+It follows that \(D(1/2)\gg_{A,B,\delta}R_0^{2-\delta}\)
+for large \(N\). The lattice cells of Theorem~\ref{thm:box}
+now give the assertion, with bounded \(N\) handled by the
+origin. The proof of Corollary~\ref{cor:changes} uses only
+that the exponent exceeds one, so gives its stated improvement.
+\end{proof}

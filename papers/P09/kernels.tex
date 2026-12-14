@@ -1,0 +1,195 @@
+\section{Constant sums on a finite interval}
+\label{sec:longkernel}
+
+Fix a finite positive legal path and integers \(L\ge0\), \(h\ge1\).
+Assume that the path is defined through boundary \(L+h+D\).
+By \eqref{eq:translation-difference}, constancy of \(U_z\)
+on the \(h+1\) lengths \(L,\ldots,L+h\) amounts to the
+recurrence \((P_z(T)a)_k=0\) on \(I=[L,L+h)\).
+In this section the constant can have any sign and the
+boundary sum \(X_z\) is unrestricted.
+
+\subsection{An integer description of the translation}
+
+\begin{theorem}\label{thm:kernel-height}
+Let \(L,D\ge0\), \(h\ge1\), and assume a positive legal path
+through boundary \(L+h+D\). Suppose \(z\ne0\) is integral on
+\([0,D]\) and \(U_z\) is constant on \(L,\ldots,L+h\). Put
+\(H=4\cdot729^D\|z\|_1\).
+If \(2^{6h}>211\cdot9^D\|z\|_1\), there exist integers
+\(A,A',B\) with \(B>0\) and \(\max(|A|,|A'|,B)\le H\) such that
+\begin{equation}\label{eq:kernel-height}
+ B c_I=A-m_I A',\qquad Bx_L+A=m_I(Bx_{L+h}+A').
+\end{equation}
+In particular if \(x_{L+h}>H\), then
+\[
+                 D_I\le H(x_L+1).
+\]
+\end{theorem}
+\begin{proof}
+Clear \(P_z\) by \(2^{b_D}\), obtaining an integral polynomial
+of coefficient sum in absolute value at most \(3^D\|z\|_1\).
+We can remove every factor \(64X-81\) while retaining the
+recurrence on \(I\). Indeed the quotient \(Q\) is integral
+by Gauss's lemma, since \(64X-81\) is primitive. Its coefficient norm satisfies
+\(17\|Q\|_1\le\|(64X-81)Q\|_1\).
+The values \(v_t=y_L^{-1}(Q(T)a)_{L+t}\) satisfy
+\(v_h=\lambda^h v_0\). Both have odd denominator, so
+\(3^D v_0\) is an integer divisible by \(2^{6h}\).
+Its magnitude is at most \(211\cdot9^D\|z\|_1\).
+Thus \(v_0=0\), and the same one-step equation gives
+\(v_t=0\) for \(0\le t\le h\).
+
+Use the resulting polynomial \(Q=\sum q_jX^j\), with
+\(Q(\lambda)\ne0\), and put
+\[
+              V_n=\sum_j q_j\lambda^j C_n(j).
+\]
+Summing the recurrence with weights \(\lambda^{-t}/(243y_L)\)
+for \(0\le t<h\) gives
+\[
+ 0=\sum_j q_j\lambda^j\big(C_L(j+h)-C_L(j)\big)
+   =Q(\lambda)c_I+m_I V_{L+h}-V_L .
+\]
+Both \(V_n\) and \(Q(\lambda)\) have denominators dividing
+\(2^{6D}3^D\). For the former use
+\(\lambda^j C_n(j)=t_{[n,n+j)}/(2^{6j}3^{b_{n+j}-b_n})\).
+Their magnitudes are at most \(4\lambda^D\|Q\|_1\).
+Clearing and choosing the common sign gives
+\eqref{eq:kernel-height}. As \(P_I\) is odd, \(D_I\) divides
+\(Bx_L+A\), which is nonzero when \(x_{L+h}>H\).
+\end{proof}
+
+\subsection{Removing the coefficient bound}
+
+\begin{theorem}\label{thm:kernel-unbounded}
+Let \(L\ge0\), \(h,D\ge1\) and assume a positive legal path
+through boundary \(L+h+D\). If any nonzero \emph{real}
+vector \(z\) on \([0,D]\) gives a constant \(U_z\) on
+\(L,\ldots,L+h\), then \eqref{eq:kernel-height} holds with
+\[
+               \max(|A|,|A'|,B)\le 2^{42D},\qquad B>0.
+\]
+In particular, for \(x_{L+h}>2^{42D}\),
+\[
+                   \lgx D_I\le\lgx(x_L+1)+42D.
+\]
+These conclusions apply to each nonempty subinterval as well.
+\end{theorem}
+\begin{proof}
+If \(h\le5D\), use \(c_I=t_I/P_I\) directly, as
+\(4P_I\le4\cdot3^{25D}<2^{42D}\).
+Otherwise form the matrix
+\[
+     (a_{L+t+j})_{0\le t<h-D,\ 0\le j\le 2D}.
+\]
+Its rank is at most \(D\). Indeed the \(D+1\) independent
+polynomials \(X^iP_z(X)\), \(0\le i\le D\), all give
+relations among the columns. Select independent rows spanning
+the row space, scaling each by \(3^{2D}/y_{L+t}\).
+The resulting entries are integers between zero and
+\(211\cdot 3^{2D}\). Using \(U=2^{8D}\) possible digits
+per column, there are at most
+\[
+   \big(212(2D+1)3^{2D}U\big)^D<U^{2D+1}
+\]
+possible images, since \(\lgx(212(2D+1))<D+9\).
+Taking a nonzero difference gives an integral recurrence of
+degree at most \(2D\), with coefficient norm at most
+\((2D+1)U\le 2^{10D}\), on \(I_0=[L,L+h-D)\).
+
+As in Theorem~\ref{thm:kernel-height}, remove all factors
+\(64X-81\). The required divisibility comparison is now
+\[
+          211\cdot3^{2D}2^{10D}<2^{6(h-D)} .
+\]
+The same computation for \(I_0\) gives
+\(B_0c_{I_0}=A_0-m_{I_0}A'_0\), with positive \(B_0\)
+and all three integers bounded in magnitude by
+\(H_0=4\cdot243^{2D}2^{10D}\).
+For the remaining suffix \(R\) of length \(D\) set
+\[
+     B=D_R B_0,\quad A=D_R A_0,\quad
+     A'=P_R A'_0-B_0t_R .
+\]
+Composition gives \eqref{eq:kernel-height}. The three
+integers have magnitudes at most
+\(5\cdot3^{5D}H_0<2^{42D}\).
+The binary divisibility argument is unchanged.
+Finally, any subinterval inherits the original constancy.
+\end{proof}
+
+\subsection{Periodicity and the possible frequencies}
+
+\begin{theorem}\label{thm:kernel-period}
+Fix a positive legal path and an integral vector \(z\) on
+\([0,D]\) with \(D\ge1\) and \(z_0 z_D\ne0\).
+Consider all intervals on this path
+\([L,L+h)\) for which the path exists through boundary
+\(L+h+D\), \(U_z\) is constant on \(L,\ldots,L+h\), and
+\[
+                  h+D\ge (D+1)(D+2)/2 .
+\]
+Each word on \([L,L+h+D)\) extends to a two-sided periodic
+word of period at most \(2^D\). For each such extension
+constructed below, with \(B\) frequency \(\theta\), one has
+\(P_z(s^\theta)=0\). The sum of the reduced denominators
+of the distinct frequencies obtained across all these
+intervals is at most \(D\). On each interval the conclusions
+of Theorem~\ref{thm:kernel-height} hold with
+\(H=4\cdot1458^D\), without its lower bound on \(2^{6h}\).
+\end{theorem}
+\begin{proof}
+The identity \(a_n=243y_n-48y_{n+1}\) turns the recurrence into
+one for \(y\) with polynomial \(P_z(X)(243-48X)\).
+Its two extreme coefficients are nonzero, so the prescribed
+values at \(L,\ldots,L+h+D\) extend uniquely to a two-sided
+solution \(W\), using the same indexing. The sequence
+\[
+            (W_{n+1}-W_n)(3W_{n+1}-2W_n)
+\]
+obeys an invertible recurrence of order at most
+\((D+1)(D+2)/2\). Indeed the pairwise products of the
+\(D+1\) consecutive state coordinates evolve by an
+invertible linear map on symmetric matrices. Apply its
+characteristic polynomial. The displayed sequence has
+\(h+D\) consecutive zeros and so vanishes everywhere.
+Consequently all successive ratios of \(W\) are in
+\(\{1,s\}\), and all entries are positive.
+The state of \(D+1\) consecutive entries up to scaling
+has at most \(2^D\) values. Its evolution is invertible,
+so the ratios are periodic.
+
+If \(p\) is a period containing \(k\) ratios equal to \(s\),
+then \(W_{n+p}=s^kW_n\). The monic rational polynomial of
+least degree annihilating \(W\) divides both \(X^p-s^k\)
+and \(P_z(X)(243-48X)\), by division with remainder.
+Its roots have modulus \(s^{k/p}\le1\), so it divides
+\(P_z\) alone. With \(\theta=k/p\), the positive periodic
+sequence \(s^{-n\theta}W_n\) has nonzero mean. Averaging
+the rescaled recurrence over a period gives
+\(P_z(s^\theta)=0\). If the minimal polynomial of this
+root has degree \(e\), the absolute product of its roots
+is the rational number \(s^{e\theta}\), so the reduced
+denominator of \(\theta\) divides \(e\). Different frequencies
+give disjoint root moduli, proving the sum bound.
+
+Finally each root \(\alpha\) of the monic annihilator satisfies
+\((3\alpha)^p=2^k3^{p-k}\). Thus \(3\alpha\) is an algebraic
+integer. Multiplying the annihilator by \(3^D\) yields an
+integer polynomial \(Q\), by the elementary symmetric functions,
+with \(\|Q\|_1\le6^D\) and \(Q(\lambda)\ne0\). It also
+annihilates \(243W_n-48W_{n+1}\), hence gives the required
+recurrence on \(I\). The last computation of
+Theorem~\ref{thm:kernel-height} now gives the result.
+\end{proof}
+
+If the first nonzero entry of \(z\) has index \(i_0>0\), first
+shift the path to that index and use the span of the support
+for \(D\). The corresponding polynomial differs by a nonzero
+scalar and a monomial factor. A vector supported at a single
+index cannot give even one zero first difference, by positivity
+of \(a\).
+For example, a fixed coefficient vector whose polynomial
+has no positive root in \([2/3,1]\) cannot give a constant even once on
+intervals meeting the displayed quadratic threshold.

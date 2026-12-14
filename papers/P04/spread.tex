@@ -1,0 +1,66 @@
+\subsection{A gain from the spread of two returns}
+\label{sec:spread}
+
+For a return write \(s\) for its source start, \(a\) for its
+displacement and \(t=s+a\) for its target start. Let
+\(\lambda_*=\lgx3-1\).
+
+\begin{theorem}\label{thm:return-spread}
+In a legal prefix of length \(D\le T\le CD\) consider two
+length-\(D\) returns with data \((s,a,t),(s',b,u)\). Assume
+\(a,b\ge D\) and either \(a\ne b\) or \(|t-u|\ge D\).
+With
+\[
+ h=\min\{D,\max(|a-b|,|s-s'|,|t-u|)\}
+\]
+we have, for fixed \(C,k\),
+\[
+ \lgx x_0\ge 2(6+g)D+\lambda_* h-gT-o_{C,k}(D).
+\]
+For every sufficiently large \(D\) on a fixed infinite positive
+path, the returns with displacements at least \(D\) in the first
+\(\lfloor15.6D\rfloor\) letters have source starts, target
+starts and displacements each of diameter less than \(D\).
+Among the fifteen length-\(D\) words starting at \(iD\),
+\(0\le i<15\), at most one unordered pair has Hamming distance at most
+\(k\).
+\end{theorem}
+\begin{proof}
+Let \(B\) consist of the two targets, together with the later
+preimage of their intersection as in
+Theorem~\ref{thm:two-distances} when the intersection is
+nonempty. Then \(|B|=2D\). The initial \(h\) letters of
+the earlier source lie outside \(B\). Indeed that source
+starts at \(z=\min(s,s')\le\min(t,u)-D\). The extra interval,
+if present, starts at
+\[
+ v=\max(t,u)-\min(a,b)\ge\max(s,s').
+\]
+Also \(v-z\ge |t-u|\) and \(v-z\ge |a-b|\), by using the
+source of the earlier target and that of the larger
+displacement, respectively.
+
+Let \(b_B\) count the B letters in \(B\). Since the earlier
+source matches its target except at most \(k\) times,
+at least \(h-b_B-k\) A letters lie outside \(B\).
+The binary cost on \(B\) is \(12D+b_B\), and each A in its
+complement saves \(\lambda_*\) in log growth. Therefore
+Lemma~\ref{lem:union-copycost} gives
+\[
+ 12D+b_B\le \lgx x_0+g(T-2D)
+                 -\lambda_*(h-b_B-k)+o_{C,k}(D).
+\]
+Here \(0<\lambda_*<1\), proving the bound.
+A diameter of at least \(D\) gives two returns meeting the
+hypotheses with \(h=D\). This is impossible at \(T\le15.6D\)
+for large \(D\), since
+\(12+\lambda_*-13.6g>12+.5849-13.6\cdot.925>0\).
+Two distinct aligned pairs would differ in some coordinate
+by at least \(D\).
+\end{proof}
+
+At \(T\le15D\) the diameter of the displacements is in fact
+less than \(D/23\) for large \(D\), by
+\(13g-12<.025<\lambda_*/23\).
+These statements allow overlapping occurrences from different
+pairs. Each individual pair is required to have disjoint factors.

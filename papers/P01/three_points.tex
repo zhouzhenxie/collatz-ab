@@ -1,0 +1,111 @@
+\subsection{Three observations at arbitrary heights and gaps}
+\label{subsec:three-point-classification}
+
+\begin{theorem}\label{thm:three-point-144}
+Suppose two equal-length sums of boundary values on one positive integer
+$A/B$ path agree. If cancellation leaves exactly three distinct values
+and at most $144$ terms on each side, the remaining equality is, up to
+interchanging the sides, a positive integer multiple of
+\[
+              9\cdot479+16\cdot1154=25\cdot911.
+\]
+The entire path is $479\xrightarrow{B}911\xrightarrow{A}1154$.
+Over the family of all paths of at least three blocks, the least order of a balanced
+equality supported on exactly three observations is $145$.
+\end{theorem}
+
+\begin{proof}
+Write the three observations as $x<y<z$ in temporal order. If
+$t=(z-y)/(y-x)=p/q$ in lowest terms, the primitive balanced relation
+has coefficients $(p,-p-q,q)$. We must therefore have
+\[
+ t\in\mathcal F=\{p/q:p,q\in\mathbb Z_{>0},\ p+q\le144\}.
+\]
+For a nonempty word $W$, write $f_W(X)=a_WX+(a_W-1)c_W$.
+The single-block values of $c_W$ are $65/17$ and $211/115$.
+Concatenation averages the values for $U,V$ with positive weights
+$a_V(a_U-1),a_V-1$. Thus all $c_W$ lie in an interval of diameter
+$3888/1955<2$.
+
+Let $U$ take $x$ to $y$ and $V$ take $y$ to $z$. Set $a=a_U$,
+$s=a_V-1$ and $r=as/(a-1)$. Then
+\begin{equation}\label{eq:three-point-ratio}
+ t=s+\frac{s}{a-1}\frac{x+c_V}{x+c_U},\qquad
+ |t-r|<\frac{2s}{x(a-1)}.
+\end{equation}
+We have $s<t\le143$, so $a_V<144$. Since $x\ge15$ the ratio
+$(x+c_V)/(x+c_U)$ is less than two. With $t_*(s)$ the least member
+of $\mathcal F$ greater than $s$, we obtain
+\[
+ a<1+\frac{2s}{t_*(s)-s}\le H,
+ \qquad H=\max_{V:\,a_V<144}
+       \left(1+\frac{2s}{t_*(s)-s}\right),\quad s=a_V-1.
+\]
+A word of length $n$ with $b$ letters $B$ has slope
+$(81/64)^n(3/2)^b$. These bounds leave $96$ possible right slopes
+and $660$ possible left slopes.
+
+For each pair let $d$ be the distance from $r$ to $\mathcal F$.
+The following computation in Python 3.8 or later verifies that
+$d(a-1)K>2s$. We take $K=8559$ for two blocks, $88441$ for three,
+and $697901$ for four or more. Since $d\le |t-r|$,
+\eqref{eq:three-point-ratio} forces $x<K$. To find $d$ it suffices
+to check the neighbors of the insertion position of $r$ in the
+sorted list, including $r$ itself if present.
+\begin{verbatim}
+from fractions import Fraction as F
+from bisect import bisect_right
+R = sorted({F(p,h-p) for h in range(2,145) for p in range(1,h)})
+def grid(limit):
+    n, a = 1, F(81,64)
+    while a < limit:
+        for b in range(n+1):
+            v = a*F(3,2)**b
+            if v < limit:
+                yield n, v
+        n, a = n+1, a*F(81,64)
+V = [(m,v-1) for m,v in grid(144)]
+H = max(1+2*s/(R[bisect_right(R,s)]-s) for m,s in V)
+U = list(grid(H))
+assert H == F(465567217,527)
+assert (len(R),len(U),len(V)) == (6329,660,96)
+for n,a in U:
+    for m,s in V:
+        r = a*s/(a-1)
+        j = bisect_right(R,r)
+        d = min(abs(t-r) for t in R[max(0,j-1):j+1])
+        K = [0,0,8559,88441,697901][min(4,n+m)]
+        assert d*(a-1)*K > 2*s
+\end{verbatim}
+The least positive starts of three and four blocks are $123359$ and
+$1565151$. To verify both, begin with $(P,C,D)=(1,0,1)$ and append
+each possible block $(p,d,t)$ by replacing the triple with
+$(pP,pC+tD,dD)$. By Section~\ref{sec:collatz}, the unique legal
+class is the solution of $PX+C\equiv0\pmod D$. Its least
+nonnegative representative is odd. The following continuation checks
+all eight and sixteen words, respectively.
+\begin{verbatim}
+W = [(1,0,1)]
+for n in range(1,5):
+    W = [(p*P,p*C+t*D,d*D) for P,C,D in W
+         for p,d,t in [(81,64,65),(243,128,211)]]
+    least = min((-C*pow(P,-1,D)) % D for P,C,D in W)
+    assert least == [0,15,479,123359,1565151][n]
+\end{verbatim}
+These minima exclude every span of at least three blocks. For two
+identical blocks $t$ equals the common slope, of order $145$ or $371$.
+For $AB$ and $BA$ the legal starts are respectively $5839$ and $479$
+modulo $8192$. The bound $x<8559$ leaves only these representatives.
+The resulting triples are $(5839,7391,14033)$ and $(479,911,1154)$,
+of primitive orders $4097$ and $25$, respectively.
+
+Every block endpoint is $20\bmod81$, whereas $479$ is $74\bmod81$.
+The final value $1154$ is even, so the exceptional path has no extension
+at either end. Conversely, the first three boundaries of every legal
+$AAA$ path satisfy $81x+64z=145y$. Such paths exist by the word-class
+calculation in Section~\ref{sec:collatz}.
+\end{proof}
+
+Two more exact checks appear in \texttt{three\_point\_certificate}.
+Both use lower bounds on legal starts to retain $31$ candidate triples
+of gap types and ratio, all of span two, before testing the legal roots.

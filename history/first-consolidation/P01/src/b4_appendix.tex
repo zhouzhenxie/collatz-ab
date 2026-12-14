@@ -1,0 +1,157 @@
+\section{Four-term sums on every positive block path}\label{app:b4}
+
+An integer set is a \(B_4\) set if the sum of four of its elements
+determines the unordered multiset of those elements, with repetitions
+allowed.
+
+\newtheorem{b4certprop}{Proposition}[section]
+\begin{b4certprop}\label{prop:b4-global}
+The boundary values of every finite or infinite legal \(A/B\) path
+from a positive integer form a \(B_4\) set. The final boundary of a
+finite path may be even.
+\end{b4certprop}
+
+\subsection{Reduction to a bound on the last participating value}
+
+It suffices to treat finite paths because each equality uses finitely
+many indices. Both block maps strictly increase. Cancel common terms
+from a putative nontrivial equality. Each side has the same remaining
+mass \(h\le4\), where mass counts terms with multiplicity. Strict
+increase rules out \(h=1\) and any equality supported on only two
+distinct values. Let \(i_1<\cdots<i_d=J\) be the remaining indices,
+where \(2\le h\le4\) and \(3\le d\le2h\). The integer coefficients
+\(c_i\) in the difference of the two sides have positive and negative
+masses both \(h\). Choose its sign so that \(c_J>0\). The span of
+the equality is \(L=J-i_1\).
+
+Put \(z_i=(17x_i+65)/16\), \(\alpha=64/81\), \(\beta=128/243\)
+and \(C=243/115\). If the intervening word from \(i\) to \(J\) has
+\(a\) letters \(A\) and \(b\) letters \(B\), backward substitution gives
+\[
+ z_i=\rho_{i,J}z_J+t_i,\qquad
+ \rho_{i,J}=\alpha^a\beta^b,\qquad 0\le t_i\le C .
+\]
+Indeed \(t_J=0\), and the backward maps \(t\mapsto\alpha t\) and
+\(t\mapsto1+\beta t\) preserve \([0,C]\). This real identity permits
+\(z_J\in(1/16)\mathbf Z\). Since \(\sum_i c_i=0\), an equality
+among the \(x_i\) gives \(\sum_i c_i z_i=0\). It follows that
+\[
+ G=\sum_i c_i\rho_{i,J},\qquad
+ |G|z_J=\left|\sum_i c_i t_i\right|\le h C\le4C .
+\]
+For each bound \(|G|>1/Q\) certified below, all participating
+endpoints therefore satisfy
+\begin{equation}\label{eq:b4-cap}
+ x_i\le x_J\le X_Q,\qquad
+ X_Q=\left\lfloor\frac{64CQ-65}{17}\right\rfloor .
+\end{equation}
+Write \(m_k\) for the least positive integer capable of completing
+\(k\) legal blocks. If \(m_k>X_Q\), then \(L<k\), since the earliest
+participating value would otherwise complete \(k\) blocks while
+being at most \(X_Q\).
+
+\subsection{Exhaustive slope separation}
+
+Read the \(d\) selected positions backwards, beginning at \(J\) with
+weight \(1\). A gap of \(n\ge1\) blocks, \(b\) of type \(B\), multiplies
+the most recent weight by
+\[
+              \alpha^{n-b}\beta^b
+              =\frac{2^{6n+b}}{3^{4n+b}},\qquad 0\le b\le n .
+\]
+This enumeration covers every ordering of the intervening letters.
+The first verifier records the current partial sum \(g/3^s\), most
+recent weight \(2^k/3^s\), and unassigned positive and negative masses
+\(P,N\). If \(\ell\) more distinct positions remain, a feasible
+assignment requires
+\[
+           {\bf1}_{P>0}+{\bf1}_{N>0}\ \le\ \ell\ \le\ P+N .
+\]
+It tries every nonzero integral coefficient \(c\) between \(-N\) and
+\(P\) that preserves this condition for the remaining positions.
+For the candidate next weight \(v=2^{k+6n+b}/3^{s+4n+b}\), set \(M=N\)
+when \(g>0\), and \(M=P\) when \(g<0\). All unused weights are at
+most \(v\), so the remaining terms can move the sum toward zero by
+at most \(Mv\). The entire branch is safe if
+\[
+             Mv < |g|/3^s-1/Q .
+\]
+At fixed \(n\) the weight decreases with \(b\). The largest possible
+weight at gap \(n\) decreases with \(n\), so this test also gives a
+finite stopping rule for the gap loop. A prior bound on \(L\) limits
+the gaps further, reserving at least one block for each later gap.
+In every surviving branch the new numerator over \(3^{s+4n+b}\) is
+\(g\,3^{4n+b}+c\,2^{k+6n+b}\). The verifier checks
+\(|g|Q>3^s\) at every visited position, including intermediate states.
+All comparisons use integer arithmetic.
+
+The second verifier separately generates all ordered coefficient lists
+by composing \(h\) into its positive and negative parts. It bounds the
+remaining weighted sum using summation by parts. For any remaining list
+\(c_1,\ldots,c_e\), divide its weights by the first to obtain
+\(w_1=1,w_2,\ldots,w_e\). Since \(w_{j+1}\le\alpha w_j\), the numbers
+\(u_j=w_j/\alpha^{j-1}\) decrease from \(1\). With \(u_{e+1}=0\),
+\[
+ \sum_{j=1}^e c_jw_j
+ =\sum_{j=1}^e(u_j-u_{j+1})
+       \left(\sum_{\ell=1}^j c_\ell\alpha^{\ell-1}\right).
+\]
+The minimum and maximum of these rational partial sums enclose the
+whole weighted suffix. This bounds both sides of the interval that
+can still meet \([-1/Q,1/Q]\).
+
+\subsection{Exact minima and terminal enumeration}
+
+Each verifier covers every \(h\in\{2,3,4\}\) and every feasible \(d\)
+at all four stages. The stage's incoming span bound appears in the
+first column. Each comparison \(X_Q<m_k\) supplies the span bound
+for the following stage.
+
+\begin{center}
+\small
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\quad}l}
+Prior bound on \(L\) & \(Q\) & \(k\) & Exact values \\ \hline
+unrestricted & \(10^{30}\) & 20 & \(X_Q=7954987212276214833759590792835\)\\
+ & & & \(m_{20}=563592120286790744270335503360479\)\\[2pt]
+19 & \(10^{12}\) & 9 & \(X_Q=7954987212272\)\\
+ & & & \(m_9=1109054555607759\)\\[2pt]
+8 & \(10^7\) & 5 & \(X_Q=79549868\)\\
+ & & & \(m_5=136565455\)\\[2pt]
+4 & \(10^4\) & 3 & \(X_Q=79546\)\\
+ & & & \(m_3=123359\)\\ \hline
+\end{tabular}
+\end{center}
+
+To compute the minima, the first verifier lifts an entire binary
+residue class one block at a time. If the possible starts are
+\(u+Dt\) and their endpoints are \(v+Pt\), then \(P\) is odd. To
+append \(A\) or \(B\), solving \(v+Pt\equiv15\pmod{64}\) or
+\(v+Pt\equiv95\pmod{128}\) gives one class of \(t\). Its least
+nonnegative lift gives the new least start. Descendants have at
+least that start, so a branch can be pruned against the best complete
+word already found. The independent verifier instead composes each
+word as \(x\mapsto(Px+c)/D\) and computes its smallest positive
+representative \(x\equiv-cP^{-1}\pmod D\). This class is exactly
+the prescribed parity word. A step with incorrect input parity
+produces a nonintegral dyadic rational, whose denominator gains a
+further factor of two at every subsequent prescribed step.
+
+The final bound is \(L\le2\). Since at least three distinct indices
+participate, the candidate values are precisely three consecutive
+boundaries within \([1,79546]\). The first verifier iterates the
+exact blocks from every positive start in this interval. The second
+enumerates the four length-two starting residue classes, bounds each
+start using its terminal affine value, and replays the original
+\(O/E\) steps. Both include the terminal before checking whether it
+can start another block. They find the same 21 paths. Each has
+\(\binom{6}{4}=15\) four-term multisets, and all 315 tested sums
+are unique within their respective paths. If common terms had been
+cancelled, the reduced equality could be padded on both sides by
+any one of the three values. Thus the last test covers every original
+nontrivial equality. This proves Proposition~\ref{prop:b4-global}.
+
+The supplementary directory \texttt{certificates} contains both
+standard-library Python implementations, their per-stage logs, and
+the driver \texttt{reproduce.py}. The driver also compares the exact
+minima, height bounds and terminal starts returned by the two
+implementations.

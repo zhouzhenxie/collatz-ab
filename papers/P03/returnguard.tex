@@ -1,0 +1,257 @@
+\section{Forcing hits from return words}
+\label{sec:returnguard}
+
+Use the symbolic test of Section~\ref{sec:entropyguard}.
+We now give criteria requiring no positive factor entropy.
+For each \(k\ge1\), write \(M_k=2^{7k-2}\) and
+\[
+ G_k=(\mathbb Z/27)\times(\mathbb Z/M_k),\qquad
+ g_i=(E_i,J_i)\in G_k,\qquad
+ \Phi(U)=(E(U),J(U))\in G_k .
+\]
+At a BA position \(j\) use the target phase
+\(z_j=g_j-(21,H_k(V))\) with \(V\) the string of
+\(m_k=\lceil7k/6\rceil\) letters starting at \(j\).
+Thus for any earlier BB root \(p\), a depth-\(k\) hit
+is exactly \(z_j=g_p\). The tests are nested since truncating
+a longer prescribed input gives the shorter one, and the
+exponent of three reduces modulo \(M_k\).
+
+Use one of two conventions throughout this section. A set of
+positions is frequent if it is infinite under the first convention,
+or if it has positive upper Banach density under the second.
+A word is frequent if the set of its occurrence positions is
+frequent. Both properties are preserved by
+translating or enlarging a set of positions and by deleting
+a finite subset. If a finite union is frequent then at least
+one member is frequent. In particular any frequent finite word
+has a frequent right extension to every greater length.
+Write \(b(U)\) for the number of B's in a word \(U\).
+A frequent return to a word \(F\) means a frequent word \(R\)
+of length \(|F|+t\), \(t>0\), starting and ending with \(F\).
+Its B count is \(b(R[0,t))\), allowing overlap.
+
+For a root \(p\) consider the following property. For every
+\(r,k\ge1\) there is a frequent set of levels \(T\) for which at least
+\(r\) distinct positions \(p<j<T\) are hits at depths at least
+\(\max(k,T-j)\). We call this property frequent overlap.
+On a normalized integer trajectory it forces unbounded width
+in the AB reference at \(p\), by Theorem~\ref{thm:local}.
+Indeed each early mark has finite depth there and cannot
+account for arbitrarily late levels.
+
+\begin{theorem}\label{thm:returnguard}
+Suppose no single BB root has frequent overlap.
+Then every frequent word containing BBA has a frequent right
+extension \(F\) and a modulus \(q\in\{3,4\}\) such that
+every frequent return to \(F\) has B count divisible by \(q\).
+In particular, if both \(FUF\) and \(FVF\) are frequent then
+\(b(U)\equiv b(V)\bmod q\).
+
+Thus it suffices to have one frequent word containing BBA
+such that each frequent right extension has a frequent return
+of B count not divisible by three and a frequent return of
+B count not divisible by four. The two returns may be
+different. Under that condition every BB root in at least
+one nonempty parity class of \(J_p\) has frequent overlap.
+If four is replaced by two in the sufficient condition,
+every BB root has this property.
+\end{theorem}
+
+\begin{proof}
+Assume the sufficient condition for a word \(F_0\). Include
+the original word among its right extensions. For a frequent
+word \(F\) let \(S_k(F)\) be the set of phases \(g_i\) at
+which \(F\) starts frequently, and \(P(F)\) the corresponding
+set of parities of \(J_i\). Since the groups are finite,
+each set is nonempty and the projection of \(S_k(F)\) onto
+parity is exactly \(P(F)\).
+
+\paragraph{Lifting the phase of an entire factor.}
+Choose a frequent right extension \(F_*\) of \(F_0\)
+minimizing \(|P(F_*)|\), and put \(P_*=P(F_*)\).
+Every frequent right extension \(E\) of \(F_*\) has exactly
+these parities, since its occurrences are also occurrences
+of \(F_*\). We claim that for every \(k\),
+\[
+            S_k(E)=\{(u,v)\in G_k:v\bmod2\in P_*\}.
+\]
+Choose a frequent right extension \(F\) of \(E\)
+minimizing \(|S_k(F)|\). For every frequent return \(R\)
+to \(F\) of displacement \(t\) we have
+\[
+       S_k(R)\subseteq S_k(F),\qquad
+       S_k(R)+\Phi(R[0,t))\subseteq S_k(F).
+\]
+Both inclusions are equalities by minimality and finiteness.
+Every return cost therefore belongs to the subgroup of
+translations preserving \(S_k(F)\).
+
+A subgroup of \(G_k\) is the product of its projections,
+since the two moduli are coprime. Now
+\(E(U)\equiv b(U)\bmod3\) and \(J(U)\equiv b(U)\bmod4\).
+By the assumed return conditions the subgroup contains
+\[
+               (\mathbb Z/27)\times 2(\mathbb Z/M_k).
+\]
+Indeed one return generates the first projection and a
+possibly different return generates a subgroup of index
+at most two in the second. Thus \(S_k(F)\) includes every
+phase of each parity in \(P_*\). Since \(S_k(F)\subseteq S_k(E)\),
+the claim follows. With an odd return B count the subgroup
+is the whole group and both parities occur.
+
+\paragraph{Two copies at the same relative phase.}
+For every such \(E\) and \(k\), there is a frequent return
+to \(E\) of displacement \(t>0\) with
+\(\Phi(R[0,t))=0\) in \(G_k\). Indeed begin with \(E\)
+and repeatedly replace the current word by a frequent return
+to it. Every new word is still a frequent right extension of
+\(F_0\). Each replacement adds at least one new occurrence of
+\(E\), at the very end. After more than \(|G_k|\) occurrences
+there are two whose initial positions have equal relative
+phase. Take the subword from the start of the first through
+the end of the second. It is frequent because its parent is
+frequent. This argument permits overlapping copies.
+
+\paragraph{Adding a longer interval.}
+In the selected BBA inside \(F_*\), let \(i\) be the
+position of the second B and \(j=i+1\) the following A.
+Fix \(\eta\in P_*\) and any BB root \(p\) with
+\[
+            J_p\equiv\eta+J(F_*[0,i))\pmod2 .
+\]
+There is at least one such root, by occurrences of \(F_*\).
+For any depth \(K\) and any frequent right extension \(E\)
+of \(F_*\) long enough to supply \(m_K\) letters starting
+at \(j\), prescribe the starting phase of \(E\) to be
+\[
+         g_p+(21,H_K(V))-\Phi(E[0,j))
+                       \qquad\hbox{in }G_K .               \tag{RG}
+\]
+Here \(V\) is the half-open substring
+\(E[j,j+m_K)\). The second component of (RG) has parity
+\(\eta\), since \(H_K\) is odd and the step at \(i\)
+adds five. The lifting claim makes this phase frequent.
+At each occurrence starting at \(a>p\) in this phase there
+is a hit of depth \(K\) at \(a+j\).
+
+Start with \(K=k\) and a sufficiently long frequent right
+extension \(E\). Suppose that (RG) ensures \(r\) distinct
+hits at positions \(a+j_s\) with \(j_1=j<\cdots<j_r\)
+and depths \(K_s\ge k\), where \(j_s+K_s=j+K\) for all
+\(s\). Take the frequent return just proved for \(E\)
+at precision \(K\), of displacement \(t\).
+Extend this return frequently on the right as needed to
+test depth \(K+t\) at \(j\). Prescribe (RG) for the
+new word and depth \(K+t\). Its reduction to \(G_K\)
+is the previous phase, and at the second copy of \(E\)
+it is still that phase because the return cost vanishes
+there. Therefore the hit at \(a+j\) and the \(r\) hits
+at \(a+t+j_s\) all reach level \(a+j+K+t\).
+The new word in the prescribed phase occurs frequently.
+This proves the induction and the sufficient conditions.
+Contraposition gives the obstruction. Comparing the returns
+of displacements \(|FU|\) and \(|FV|\) gives the congruence
+for the two fillings.
+\end{proof}
+
+For a recurrent word, meaning every factor occurs infinitely
+often, the first notion of frequency is automatic on factors.
+In this case the obstruction means that the cumulative B
+count modulo \(q\) is identical at \emph{all} occurrences of
+\(F\), since any two occurrences form a frequent return.
+Thus, for example, it suffices that every right extension
+of a given BBA factor can appear on both sides of two
+fillings whose B counts differ by one.
+
+\subsection{A local test using powers}
+
+For any mixed word \(U\) containing both letters put
+\[
+  d_k(U)=\gcd(E(U),27)\gcd(J(U),M_k),\qquad
+  d(U)=\gcd(E(U),27)\,2^{v_2(J(U))}.
+\]
+The order of \(\Phi(U)\) in \(G_k\) is
+\(l_k(U)=27M_k/d_k(U)\), by coprimality of the two moduli.
+The following criteria use only the finite word \(U\)
+and the length of its repetition.
+
+\begin{proposition}\label{prop:return-powers}
+Suppose the infinite word contains factors \(U_i^{n_i}\)
+with \(n_i\to\infty\), all \(U_i\) mixed, and at least one
+of the following conditions holds.
+\begin{enumerate}
+\item Each \(U_i\) contains BBA cyclically and \(b(U_i)\)
+is divisible by neither three nor four.
+\item There is a fixed \(D\ge1\) with \(d(U_i)\le D\) for
+every \(i\), and the word has a run of at least \(D+1\)
+consecutive B's somewhere.
+\end{enumerate}
+Then there is a single BB root with infinitely many hits
+at every depth. In the first case all BB roots of one
+nonempty parity class work. If \(U_i=U\) is fixed, one can
+ensure for every \(k\) upper Banach density at least
+\(1/(|U|l_k(U))\) for its hits. In this fixed-word case
+the root also has frequent overlap for the upper Banach
+density convention.
+\end{proposition}
+
+\begin{proof}
+Inside \(U^n\) choose a cyclic BA, using that same location
+in successive copies and keeping the necessary preceding
+and following letters inside the power. For example all
+copies from the second through the \((n-m_k)\)-th suffice.
+When using BBA take the BA at its end. The targets progress
+by \(\Phi(U)\) because the following \(m_k\) letters repeat.
+In any \(l_k(U)\) consecutive such copies they cover one
+whole coset of \(\langle\Phi(U)\rangle\).
+
+In the first case that coset contains all phases with the
+same second-coordinate parity as the BB root at the second B
+of the chosen BBA, by the calculation above. In the second
+case choose \(D\) consecutive roots in the given B run.
+Their phases advance by \((7,5)\), a generator of \(G_k\).
+Hence they meet every coset, since the index is at most \(D\).
+
+For each fixed depth the available number of copies is
+unbounded, while \(l_k(U_i)\le27M_k\) uniformly in \(i\).
+Discard any bounded initial interval, and use the pigeonhole
+principle over the two parity classes or the \(D\) fixed roots.
+This gives infinitely many hits at that depth for at least
+one of these choices. If \(U\) is fixed, an arbitrarily long
+sequence of copies realizes the stated proportion up to an
+error tending to zero for one of the choices. In fact one
+may first fix the residue of the starting phase of arbitrarily
+long powers at this depth.
+
+For the simultaneous density assertion when \(U\) is fixed,
+take a subsequence of the powers on which the starting phase
+stabilizes at each fixed depth, by diagonal extraction. The
+sets of choices matching the indicated target coset are then
+nested under reduction of the phase modulus. Any such choice
+matches exactly once per \(l_k(U)\) consecutive usable copies
+at depth \(k\). A common choice exists by finiteness.
+For the overlap assertion put
+\(K_1=k\), \(K_{a+1}=K_a+|U|l_{K_a}(U)\).
+A matching location of depth \(K_{a+1}\) inside the periodic
+region gives a hit of depth \(K_a\) at the corresponding
+location \(l_{K_a}(U)\) periods later, by the phase congruence
+and repetition of the letters. For any fixed \(r\), omitting
+a bounded final margin ensures all required letters are
+available. Starting with depth \(K_r\) and iterating gives
+\(r\) hits reaching the same level, of depths at least \(k\).
+Such levels have upper Banach density at least
+\(1/(|U|l_{K_r}(U))\). When the words vary, take one choice
+recurring at unbounded depths and use nesting of the hit tests
+for the individual-depth conclusion.
+\end{proof}
+
+For example \(U=BBA\) satisfies the first criterion and
+\(d_k(U)=2\). A single BB anywhere suffices in the second
+criterion when \(U=BA\), since \(d(U)=1\). Conversely every
+concatenation of A and BBBA has no hits at any root. Each
+B run has length three, so the cumulative B count is zero
+modulo three at every BA position and is nonzero there
+modulo three at every BB root. These examples concern
+symbolic feasibility. They do not give integer realizations.

@@ -1,0 +1,284 @@
+\section{A lower bound for branching at high factor entropy}
+\label{sec:entropyguard}
+
+This section works first on an arbitrary one-sided infinite
+word \(w\) on A and B, with the prefix costs \(E_j,J_j\).
+Let \(p_w(n)\) count its distinct length-\(n\) factors. Set
+\[
+ h=\lim_{n\to\infty}n^{-1}\lgx p_w(n),\qquad d=1-h .
+\]
+The limit exists by subadditivity of \(\lgx p_w(n)\).
+Use \(k\ge1\) fixed and \(M=2^{7k-2}\). Recall the discrete
+logarithm \(H_k(V)\) from Section~\ref{sec:local-realization},
+where \(V\) starts with A and has binary cost at least \(7k\).
+We can take \(V\) to consist of the next \(\lceil7k/6\rceil\)
+letters beginning at the A. At a root \(p\), meaning
+\(w_{p-1}w_p=BB\), count a hit of depth \(k\) at \(j>p\) if
+\[
+ w_{j-1}w_j=BA,\quad E_j-E_p\equiv21\bmod54,\quad
+ J_j-J_p\equiv H_k(V)\bmod M .
+\]
+On a normalized positive integer trajectory this is the
+marked test \(t_{p,j}\ge k\). For each fixed root its sufficiently
+late hits give actual splits of depth at least \(k\) in the
+AB reference by Theorem~\ref{thm:local}.
+
+\begin{theorem}\label{thm:entropyguard}
+Put \(L=1+\lceil7k/6\rceil\) and \(c=\sqrt{(\ln2)/2}\).
+Some fixed root has infinitely many hits of depth \(k\)
+whenever
+\[
+           \left(532+4c(\sqrt 2+\sqrt L)\right)\sqrt d<1.
+\]
+At depth thirteen and \(h\ge0.999997\), a set of roots of
+upper Banach density greater than \(1/100\) each has a hit
+set of upper Banach density at least \(1/(400\cdot27\cdot2^{89})\).
+Here the upper Banach density of a set of indices is the
+upper limit, as \(N\to\infty\), of its largest proportion
+in any window of \(N\) consecutive positions.
+For \(k\to\infty\), uniformly over words which may vary with \(k\),
+the absence of such a root implies
+\[
+                 d\ge (3/14-o(1))\,\frac{\lgx k}{k}.
+\]
+If \(h=1\), every root has infinitely many hits at every
+fixed depth. On an integer trajectory every root then has
+unbounded widths in its AB reference.
+\end{theorem}
+
+\subsection{Distributions on the two clocks}
+
+Use the group \(G=(\mathbb Z/27)\times(\mathbb Z/M)\) and
+write \(g_j=(E_j,J_j)\) in this group. Each letter adds
+\((6,4)\) or \((7,5)\). At a BA position \(j\), define
+\[
+              z_j=g_j-(21,H_k(V))\in G .
+\]
+Since \(H_k(V)\) is odd and \(E_i\equiv J_i\bmod2\),
+the hit test for a preceding root is just \(z_j=g_p\).
+Write \(\mathcal R\) for the values of \(g_p\) recurring
+infinitely often at BB, and \(\mathcal Z\) for the values of
+\(z_j\) recurring infinitely often at BA. An intersection
+gives infinitely many hits at a single root.
+
+Entropy and relative entropy in this proof use base two.
+Write \(\operatorname{TV}\) for total variation distance.
+We use
+\(\operatorname{TV}(P,Q)\le c\sqrt{D(P\Vert Q)}\).
+Indeed grouping outcomes on which \(P>Q\) and their complement
+can only decrease the relative entropy, by convexity of
+\(x\lgx x\). For two outcomes the second derivative in the
+first probability is at least \(4/\ln2\), proving the bound
+by expansion at equality. We also use the chain rule for
+relative entropy, obtained by factoring joint probabilities
+into conditional probabilities inside the logarithm.
+
+Choose uniformly a length-\(n\) factor, taking one occurrence
+of each. Record the phase there. Then choose a uniform position
+in that occurrence. Along a subsequence let \(\pi\) be the
+limiting distribution of the phase at this position, taking
+joint limits also with its next \(m\) letters, starting there,
+for \(m=1,2,L\). Omitting the last \(m-1\) positions makes
+no difference. Denote these joint laws by \(\mu_m\), and
+write \(U_m\) for \(m\) independent fair letters. We have
+\[
+                  D(\mu_m\Vert \pi\times U_m)\le md .       \tag{EG1}
+\]
+Indeed the entropy of the factor conditional on its starting
+phase is at least \(\lgx p_w(n)-\lgx |G|\). Expand by the
+chain rule. Each letter's deficit from one bit occurs at
+most \(m\) times in the sum of conditional deficits of all
+length-\(m\) windows given the starting phase and preceding
+letters. Conditioning only on the current phase and averaging
+over positions cannot increase the deficit, by concavity of
+entropy. Divide by the number of windows and take the limit.
+Events occurring at only finitely many positions in the whole
+word have zero limiting probability, since each such position
+can affect only a bounded number of windows in any occurrence.
+
+\begin{lemma}\label{lem:entropy-mixing}
+Let \(U\) be the uniform law on \(G\). Then
+\[
+ \operatorname{TV}(\pi,U)\le266\sqrt d .
+\]
+For a subset \(S\) of uniform mass \(a\), we also have
+\[
+         |\pi(S)-(2\sigma/9)a|\le266\sqrt{27ad}
+\]
+where \(4\le\sigma\le5\) is the mean ternary cost under \(\mu_1\).
+\end{lemma}
+\begin{proof}
+At each phase take the conditional letter law from \(\mu_1\),
+using fair letters at phases of mass zero. The resulting
+one-step Markov chain on phases preserves \(\pi\), by averaging
+the shift of one position in each occurrence. We need only
+this auxiliary chain, not a Markov property of the word.
+
+Run the chain one unit of ternary cost at a time. The second
+phase \(q\) advances by one modulo \(M\) at every tick.
+The other state is \((i,t)\) with \(i\) modulo 27 and a
+countdown \(0\le t\le4\). When \(t=0\), choose the letter
+at phase \((i,q)\). Move to \((i+6,3)\) for A or \((i+7,4)\)
+for B. For \(t>0\) decrease \(t\) by one. This chain has a
+stationary probability obtained by starting a letter according
+to \(\mu_1\), counting the states at its four or five ticks
+before the next choice, and dividing by \(\sigma\). Indeed
+the discarded first tick and added next choice have the same
+law. Its restriction to \(t=0\) is \(\pi/\sigma\).
+The \(q\) marginal is uniform. Let \(\nu_q\) be the conditional
+law of \((i,t)\) at phase \(q\).
+
+The fair transition \(P\) on the 135 countdown states has
+stationary law \(\nu_*\), uniform in \(i\) with weights
+\((2,2,2,2,1)/9\) in \(t\). For \(D_0=18000\) the maximum
+total variation distance of two rows of \(P^{D_0}\) is
+less than \(0.335\). This is checked by integer recursion in
+\texttt{check\_entropyguard.py}. From each starting countdown
+one first waits for zero, and translation in \(i\) reduces
+the check to \(25\cdot27\) comparisons. Decomposing the
+difference of two laws into positive and negative parts shows
+that \(P^{D_0}\) contracts total variation by this factor.
+
+Given \(q\), compare the law of the next \(D_0\) transitions
+starting at \(\nu_q\) with that of the fair chain starting
+at the same law. The average relative entropy over \(q\)
+is at most \(D_0 d/\sigma\), by the chain rule, stationarity,
+and (EG1) for \(m=1\). The endpoint distances therefore have
+root mean square at most \(c\sqrt{D_0 d/\sigma}\).
+If \(R\) is the root mean square of
+\(\operatorname{TV}(\nu_q,\nu_*)\), comparison of
+\(\nu_{q+D_0}\) with \(\nu_q P^{D_0}\) gives
+\[
+      R\le c\sqrt{D_0d/\sigma}+0.335R,\qquad
+                         \sigma R\le266\sqrt d .
+\]
+Compare the stationary law with the product of uniform \(q\)
+and \(\nu_*\). Their total variation is at most \(R\).
+Conditioning both laws on \(t=0\) increases this bound by at
+most \(\sigma\), since the absolute difference of their masses
+there is bounded by the sum of absolute differences on the
+complement. This proves the first assertion. Restricting
+instead to \(t=0\) and \(S\), only a fraction at most \(27a\)
+of the \(q\)'s contributes. Cauchy--Schwarz gives the second
+assertion after multiplication by \(\sigma\).
+\end{proof}
+
+\subsection{Finding a repeated root}
+
+For the BB test take \(m=2\), starting one letter before the
+root. For the BA test take \(m=L\), again starting one letter
+before the tested position. Under \(\pi\times U_m\), conditional
+on any particular letter string starting with the required
+pair, the output phase is a translate of \(\pi\). In the BB
+case it is shifted by \((7,5)\). In the BA case the shift is
+\((7,5)-(21,H_k(V))\). Under the actual law the output never
+falls outside the respective recurrent set, up to probability
+zero. Hence (EG1) and Lemma~\ref{lem:entropy-mixing} give
+\[
+    1-\frac{|\mathcal R|}{|G|}\le(266+4c\sqrt2)\sqrt d,\qquad
+    1-\frac{|\mathcal Z|}{|G|}\le(266+4c\sqrt L)\sqrt d .
+\]
+This proves the first assertion by intersection.
+
+For the quantitative assertion write \(\beta,\zeta\) for
+the two subprobability laws of the output phases, counting
+only BB and BA respectively. For each subset \(S\) of \(G\)
+the same comparisons give
+\[
+ \left|\beta(S)-U(S)/4\right|\le(266/4+c\sqrt2)\sqrt d,
+ \quad
+ \left|\zeta(S)-U(S)/4\right|\le(266/4+c\sqrt L)\sqrt d .
+\]
+Take \(S=\{g:\zeta(\{g\})\ge1/(400|G|)\}\). Then
+\(\zeta(G\setminus S)\le1/400\). Applying the first estimate
+to \(S\) and the second to its complement gives
+\[
+ \beta(S)\ge \frac14-\frac1{400}
+       -\big(133+c(\sqrt2+\sqrt L)\big)\sqrt d
+            >\frac1{100}
+\]
+for \(k=13\) and \(d\le3\cdot10^{-6}\). Each mass in the
+limiting laws is a limit of averages of proportions over
+long windows, hence a lower bound for the corresponding
+upper Banach density. This applies both to the roots whose
+phases lie in \(S\) and to the targets of each such root,
+since ignoring finitely many positions before a fixed root
+does not change the upper Banach density.
+
+Suppose next that the two recurrent sets are disjoint.
+Put \(a=1-|\mathcal R|/|G|\), and
+\(S=(G\setminus\mathcal R)-(7,5)\).
+At phases in \(S\) the BB pair is forbidden under \(\mu_2\),
+so \(2d\ge\pi(S)\lgx(4/3)\) by (EG1), comparing with the
+fair law conditioned to omit that pair. Thus
+\[
+     (8/9)a\le5d+266\sqrt{27ad},\qquad a\le2500000d .
+\]
+Under \(\pi\times U_L\) the event of BA with output in
+\(\mathcal Z\) therefore has probability at most
+\[
+       \tfrac14\big((10/9)a+266\sqrt{27ad}\big)
+         \le 2^{21}d .
+\]
+Under \(\mu_L\) it has probability at least
+\(1/4-c\sqrt{2d}\), by applying (EG1) to just the first
+two letters. Grouping by this event, for \(0<d<2^{-21}\)
+we obtain
+\[
+        Ld\ge(1/4-c\sqrt{2d})\lgx(1/(2^{21}d))-1.
+\]
+For any sequence along which \(d=O((\lgx k)/k)\), the
+right side is at least \((1/4-o(1))\lgx k\). This proves
+the second assertion, since \(L=(7/6)k+O(1)\).
+
+\subsection{Full factor entropy}
+
+If \(h=1\) every finite word occurs arbitrarily late.
+Otherwise counting disjoint blocks of the length of an
+eventually absent word gives \(h<1\). We record a stronger
+simultaneous frequency conclusion in selected windows.
+Fix \(K\ge1\), use the group for depth \(K\), and put
+\(m=1+\lceil7K/6\rceil\). On vertices consisting of a phase
+and an \(m\)-letter window, move the phase by the first letter
+and shift the window, appending either letter. Each vertex
+has two incoming and two outgoing edges. The graph is strongly
+connected, since \((6,4),(7,5)\) generate \(G\) by their
+determinant two and the parity-free first component modulo 27.
+Indeed their difference gives \((1,1)\) and subtraction of four
+copies of that gives \((2,0)\). To join two windows, spell
+the first, insert a word to adjust the phase, then spell
+the target. In a finite group any inverse can be obtained
+by repetitions.
+
+An Euler circuit, obtained by splicing closed walks, therefore
+spells a finite word with every vertex visited twice, counting
+the initial but not the terminal visit. Append the terminal
+window as needed. At an occurrence of this word the actual
+phases differ from those on the circuit by one common shift.
+Thus in the window of tested positions, for every root
+preceding it and every \(1\le k\le K\), the proportion of hits
+at depth \(k\) is exactly
+\[
+                   \frac{1}{4\cdot27\cdot2^{7k-2}}
+                            =\frac{1}{27\cdot2^{7k}} .
+\]
+These windows can be placed arbitrarily far out. This need
+not be a frequency on prefixes.
+
+For an integer trajectory, fix a root \(p\) and any desired
+overlap size. Use the finite word and prescribed incoming costs
+in the first, symbolic part of Theorem~\ref{thm:local-realization}.
+The preceding B and the whole prescribed word can be required
+at any desired phase by the same circuit construction, enlarging
+the window length and the phase modulus as needed. Indeed the
+two prescribed costs have like parity, so their differences
+from the root are specified by the first cost modulo 27 and
+the second modulo the required power of two. Place the
+occurrence after stabilization of the second carry row for
+this fixed root. All the chosen marks and loops are then
+available on the trajectory itself, giving unbounded widths
+by Theorem~\ref{thm:local}. This finishes the proof of
+Theorem~\ref{thm:entropyguard}. \hfill\(\square\)
+
+No lower bound on the factor entropy of an arbitrary infinite
+positive trajectory is assumed or proved here.

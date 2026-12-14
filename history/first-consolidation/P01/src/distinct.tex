@@ -1,0 +1,139 @@
+\section{Sums with bounded multiplicities}
+\label{sec:distinct}
+
+The obstruction at order $145$ uses coefficients of magnitude $81$.
+With multiplicities bounded by $80$, the number of summands for which
+uniqueness holds grows with the height.
+The following estimate keeps track of the number of nonzero coefficients.
+All logarithms in this section are natural.
+
+\begin{lemma}\label{lem:distinct-denominator}
+Let the slopes in a finite alphabet be $a_s=p_s/d_s>1$ in lowest terms,
+and set
+\[
+ \Lambda=1+\max_s\frac{\log d_s}{\log a_s},
+ \qquad a_* = \min_s a_s .
+\]
+For observation times $i_1<\cdots<i_m$ on a word in this alphabet, write
+$R_j=\prod_{i_1\le k<i_j}a_{s_k}$, so $R_1=1$.
+Let $c_1,\ldots,c_m$ be nonzero integers with $|c_j|\le B$, and put
+\[
+ V=\sum_j|c_j|,\quad C_B=B+\max\{1,B/(a_*-1)\},
+ \quad E=\min\{1+V,C_B\}.
+\]
+Whenever $\Gamma=\sum_j c_jR_j\ne0$,
+\begin{equation}\label{eq:distinct-delta}
+ |\Gamma|\ \ge\ E^{-(\Lambda^{m-1}-1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Only $|\Gamma|\le1$ requires proof. Let $L_j=R_{j+1}/R_j$ and
+$u_j=\sum_{k=j}^m c_kR_k/R_j$. Thus $u_1=\Gamma$, $u_m=c_m$ and
+$u_j=c_j+L_ju_{j+1}$. By forward induction,
+$|u_j|\le 1+\sum_{k<j}|c_k|$, since $L_j>1$.
+Also $|u_1|\le1$ and $|u_{j+1}|\le(|u_j|+B)/a_*$ imply
+$|u_j|\le\max\{1,B/(a_*-1)\}$ by induction. The two bounds give
+$|L_j u_{j+1}|=|u_j-c_j|\le E$.
+
+Write $Q_j$ for the positive reduced denominator of $u_j$, using
+$Q_j=1$ when $u_j=0$. Each product $L$ of the given slopes satisfies
+$\operatorname{den}(L)\le L^{\Lambda-1}$, by multiplication of the
+individual inequalities. If $u_{j+1}\ne0$, then
+$|u_{j+1}|\ge1/Q_{j+1}$, so $L_j\le E Q_{j+1}$ and
+\[
+ Q_j\le \operatorname{den}(L_j)Q_{j+1}
+       \le E^{\Lambda-1}Q_{j+1}^{\Lambda}.
+\]
+The same last bound holds when $u_{j+1}=0$, for then $u_j=c_j$.
+Iteration from $Q_m=1$ gives $Q_1\le E^{\Lambda^{m-1}-1}$,
+including the case $\Lambda=1$. The result follows from $u_1\ne0$.
+\end{proof}
+
+For the two prescribed Collatz blocks,
+\begin{equation}\label{eq:distinct-lambda}
+ \Lambda
+ =\max\left\{\frac{\log81}{\log(81/64)},
+             \frac{\log243}{\log(243/128)}\right\}
+ =\frac{\log81}{\log(81/64)}
+ =18.6548475\ldots .
+\end{equation}
+The comparison follows from
+$\log64/\log81>\log128/\log243$, which is $6/4>7/5$
+after cancelling $\log2/\log3$.
+
+\begin{theorem}\label{thm:distinct-sums}
+Let $x_{i_1},\ldots,x_{i_m}$ be distinct observed boundaries, in time
+order, on one finite positive $A/B$ path, and let $X=x_{i_1}$.
+For nonzero integer coefficients with $81\nmid c_1$, take $B$, $V$
+and $E$ as in Lemma~\ref{lem:distinct-denominator}. Then
+\begin{equation}\label{eq:distinct-value-gap}
+ \left|\sum_{j=1}^{m}c_j x_{i_j}\right|
+ \ \ge\ X E^{-(\Lambda^{m-1}-1)}-\frac{65}{17}\,V .
+\end{equation}
+The terminal boundary may be included. The coefficients need not
+sum to zero.
+\end{theorem}
+
+\begin{proof}
+Every $R_j$ for $j>1$ belongs to $81\mathbb Z_{(3)}$,
+where $\mathbb Z_{(3)}$ denotes the rationals whose denominator is
+coprime to $3$. Hence $\Gamma-c_1\in81\mathbb Z_{(3)}$ and
+$\Gamma\ne0$. In the original $x$-coordinate the inverse branches are
+$u\mapsto(64u-65)/81$ and $u\mapsto(128u-211)/243$.
+Both preserve $[-65/17,0]$, since they are increasing contractions
+with respective fixed points $-65/17$ and $-211/115$.
+Starting at the last observation with $e_{i_m}=0$, apply these inverses
+backwards through all intermediate steps. The resulting
+$e_i\in[-65/17,0]$ obey
+\[
+ x_{i_j}=R_j(X-e_{i_1})+e_{i_j}.
+\]
+In particular $X-e_{i_1}\ge X$ and
+$\left|\sum_j c_je_{i_j}\right|\le(65/17)V$.
+Apply Lemma~\ref{lem:distinct-denominator}.
+\end{proof}
+
+\begin{corollary}\label{cor:distinct-growing}
+Fix an integer $1\le B\le80$, and set $C_B=81B/17$, the value
+in Lemma~\ref{lem:distinct-denominator} for $a_*=81/64$.
+For sufficiently large $X$, put
+\begin{equation}\label{eq:distinct-order}
+ h_X=\left\lfloor\frac12\left(1+
+ \frac{\log(1+\log X/(2\log C_B))}{\log\Lambda}\right)\right\rfloor .
+\end{equation}
+Consider the boundary values at least $X$ on a single legal path.
+All multisets of at most $h_X$ terms, with each value used at most
+$B$ times, have distinct sums. This holds between multisets of
+different cardinalities as well as between multisets of the same
+cardinality. The choice $B=1$ gives the assertion for subsets.
+The explicit sufficient order in \eqref{eq:distinct-order} satisfies
+\begin{equation}\label{eq:distinct-asymptotic}
+ h_X=\frac{\log\log X}{2\log\Lambda}+O_B(1),
+ \qquad \frac1{2\log\Lambda}=0.1708755\ldots ,
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+After common terms are cancelled, two different multisets in question
+give a nonempty coefficient vector with $m\le2h_X$ and
+$1\le |c_j|\le B$ on its support. Equation~\eqref{eq:distinct-order}
+gives $(\Lambda^{m-1}-1)\log C_B\le(\log X)/2$. By
+\eqref{eq:distinct-value-gap}, the two sums differ by at least
+$X^{1/2}-(130/17)Bh_X$ in absolute value. Formula~\eqref{eq:distinct-asymptotic}
+follows directly from \eqref{eq:distinct-order}, so this last bound
+is positive for large $X$. The optimal growth rate for distinct
+subsets remains open here.
+\end{proof}
+
+The multiplicity cutoff $B=80$ in Corollary~\ref{cor:distinct-growing}
+is sharp for a conclusion uniform over all finite legal paths. A legal
+word $AAA$ with initial value arbitrarily large exists by the residue
+class description of finite words. On its four consecutive boundaries,
+the first and third edges both satisfy $64x_{j+1}-81x_j=65$, giving
+\[
+ 81x_0+64x_3=64x_1+81x_2.
+\]
+The four values are strictly increasing. Thus multiplicity $81$
+already permits two different multisets of the same cardinality $145$
+to have the same sum at arbitrarily large heights.

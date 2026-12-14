@@ -1,0 +1,75 @@
+\subsection{Intermediate steps and rational offsets}
+\label{sec:pp-offsets}
+
+\begin{corollary}\label{cor:pp-shortcut}
+Theorem~\ref{thm:pp-frequency} also holds with
+\(\operatorname{dist}(x_i,\mathcal D)\) replaced by
+\(\operatorname{dist}(\alpha x_i+\beta,\mathcal D)\)
+for fixed \(\alpha=2^u3^v\), \(u,v\in\mathbb Z\), and
+fixed \(\beta\in\mathbb R\). The implicit constants may
+depend on these parameters. Consequently the same estimates
+apply to all the shortcut states in the indicated blocks,
+and also to the ordinary Collatz states obtained by reinserting
+the value \(3x+1\) at each odd step.
+\end{corollary}
+\begin{proof}
+Absorb \(|\beta|\) into \(R\). In the proof of
+Theorem~\ref{thm:pp-frequency} now write
+\[
+                 Y_i=\alpha(x_i-\eta_i)=z_i^{p_i},
+             \qquad |\eta_i|\le R/\alpha.
+\]
+The denominator of \(\eta_i\) divides the numerator of
+\(\alpha\) in lowest terms, so is supported on two and three.
+On distinct classes the nonzero integer \(DY_j-PY_i\)
+is bounded by \((4\alpha+2R)P\). On each short interval
+the normalized factors \(Z_i\) therefore lie between
+\(\alpha X-R\) and \(\alpha X+4\alpha+R\).
+The logarithmic size bounds in the proof change by at most
+an additive constant per factor, and the log-ratio bounds
+change by at most a constant factor. The same independence,
+quotient separation and simultaneous estimates follow.
+
+For equal classes, propagate \(\eta_i\) through the intervening
+affine maps. Its final value is \(\eta_j\). Fix \(h\ge1\) such
+that the numerator of \(\alpha\) divides \(2^{6h}3^{4h}\).
+At each intermediate boundary at distance at least \(h\)
+from both ends the propagated value is integral.
+Indeed the forward formula leaves only a possible power of
+two in the denominator, and the inverse formula from \(j\)
+leaves only a possible power of three. If \(j-i>2h\)
+the central integral segment is legal and its first absolute
+value is at least 15. Its last absolute value is at least
+\(11\lambda^{j-i-2h}\) and at most \(|\eta_j|+4\) by the
+inverse formula. Hence each class still has diameter
+\(O_\alpha(\ln(2+R))\), and the same repeat count applies.
+
+After \(r\) odd shortcut steps, the value is
+\((3/2)^r(x_i+1)-1\). The remaining intermediate values
+come from halving this once, or doubling such expressions
+when reinserting the uncompressed odd outputs. This gives
+only finitely many choices of \(\alpha,\beta\). Finally the
+ordinary and shortcut time indices are comparable to the
+block index, as all block lengths are uniformly bounded.
+\end{proof}
+
+\begin{corollary}\label{cor:pp-rational}
+Fix a nonintegral rational number \(c/b\) in lowest terms,
+\(b>1\), which is not a fixed point of any nonempty block word.
+In any window \([a,2a]\) the number of indices such that
+\(x_i-c/b\) is a positive rational \(d\)-th power for
+some \(d\ge2\) is \(O_{b,c}(1)\).
+\end{corollary}
+\begin{proof}
+The reduced denominator is \(b\), so there are only finitely
+many possible exponents and \(b x_i-c\) is an integer power
+with the same exponent. Distinct positions have different
+normalized values \((b x_i-c)/S_i\), since equality would
+make \(c/b\) a fixed point of the intervening word.
+Choose one prime divisor \(p\) of the exponent and use
+the fixed-exponent argument of Theorem~\ref{thm:pp-frequency}
+for \(Y_i=b x_i-c\). The normalized factors lie within
+\(4b+|c|\) of \(bX\), so the single-factor quotient test
+alone gives at most \(p^2\) positions per short interval
+for large heights. The bounded-height cases are immediate.
+\end{proof}

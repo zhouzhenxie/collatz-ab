@@ -1,0 +1,65 @@
+\section{Decompositions into a few words}
+\label{sec:uvwords}
+
+Two nonempty words \(X,Y\) commute when \(XY=YX\).
+
+\begin{theorem}\label{thm:uvwords}
+Fix \(A\ge1\) and a positive integer \(d\). Put
+\(K=\lceil5(d+3)A\rceil\). For every \(\varepsilon>0\)
+and all sufficiently large \(n\) the following holds.
+Take \(FV\) as in Section~\ref{sec:uvcost}, with
+\(|F|\le An\), \(|V|=Kn\). Suppose
+\[
+                       V=R X_1\cdots X_m S,
+\]
+where the end pieces may be empty, every piece has length
+at most \(An\), and at most \(d\) distinct nonempty words
+occur among the \(X_i\). Then two noncommuting words among
+the \(X_i\) both have length less than \(\varepsilon n\).
+\end{theorem}
+\begin{proof}
+Suppose otherwise along a sequence with \(n\to\infty\).
+Omit empty pieces, stabilize the number of distinct internal
+words, label them, and pass to a subsequence on which every
+length divided by \(n\) has a limit. Call a label short when
+this limit is zero. The short words eventually all commute
+with each other. If any occur, choose one, \(T\). Each
+concatenation \(U\) of short words commutes with \(T\), so
+\(UT^\infty=T^\infty\) by using \(UT^k=T^kU\) with \(k\)
+arbitrarily large. Each run of short words is thus periodic
+with period at most \(|T|=o(n)\).
+
+The number of long occurrences is bounded along the sequence
+by the positive limiting length ratios. Hence there are
+boundedly many runs of short words. Treat each as a single
+periodic piece with zero cost in Theorem~\ref{thm:uvcost},
+retaining the long words and the end fragments as ordinary
+pieces. Since \(H\le7+5\lgx 3<15\) per letter, this gives
+\[
+   6Kn\le E(FV)\le 2(7+5\lgx 3)(d+3)An+o(n),
+\]
+contradicting the choice of \(K\).
+\end{proof}
+
+\begin{corollary}\label{cor:uvtwo}
+On any infinite exceptional two-state tail there is a bound
+on \(\max(|X|,|Y|)\) among all representations of the tail
+as an infinite concatenation of two nonempty words \(X,Y\).
+In fact its first \(25n\) letters cannot be so represented
+up to two end fragments of length at most \(n\), for all
+large \(n=\max(|X|,|Y|)\).
+\end{corollary}
+\begin{proof}
+Take \(A=1,d=2,\varepsilon=1\). At most one generating word
+has length strictly below \(n\). The start of the tail is
+fixed and hence at most \(n\) eventually.
+\end{proof}
+
+In particular the tail cannot have an S-adic representation
+by nonerasing morphisms on two-letter alphabets with unbounded
+maximum length of the composite letter images and an infinite
+desubstitution at every level. Indeed these two images are
+such generating words at each level. The same argument allows
+deletion of a fixed prefix since the first fragment may be
+cut. Finite checks of the phase argument for commuting words
+are in \texttt{check\_uvwords.py}.

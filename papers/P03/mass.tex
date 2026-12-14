@@ -1,0 +1,247 @@
+\section{A joint bound for long branches}\label{sec:mass}
+
+Here we sum over starting positions \emph{and} over split positions.
+In particular no common target level is required. Retain the
+arithmetic convention of Section~\ref{sec:cone}. Let the
+trajectory be defined through \(T\) and put
+\[
+ N=T+\lgx X_0,\qquad h_{p,j}=v_2(X_j-C3^{J_j-J_p}),\qquad
+ \rho=\lgx 3 .
+\]
+Thus \(7t_{p,j}\le h_{p,j}\). For fixed \(\epsilon>0\) let
+\(\mathcal D_\epsilon\) consist of all marked pairs with
+\(j<T\) and \(h_{p,j}\ge\epsilon N\).
+
+\begin{theorem}\label{thm:mass}
+Uniformly over the paths and starting integers, as \(N\to\infty\),
+\[
+ \sum_{(p,j)\in\mathcal D_\epsilon}
+       \big(h_{p,j}+\rho v_3(X_j)\big)
+          \le\lgx X_T+o_\epsilon(N).
+\]
+For any fixed \(k\), the sum of the \(k\) largest binary orders
+alone, padded with zeros if needed, is at most
+\(\lgx X_T+o_k(N)\), with no threshold.
+\end{theorem}
+
+On a single infinite trajectory take \(\delta>0\) fixed.
+Even pooling all roots, the sum of the full lengths \(t_{p,j}\)
+starting before \(T\) and at least \(\delta T\) satisfies
+\[
+ \limsup_{T\to\infty}
+ \frac{1}{T}\sum_{\substack{(p,j)\ \mathrm{marked}\\ j<T,\ t_{p,j}\ge\delta T}}
+                  t_{p,j}
+       \le \frac{5\lgx3-7}{7}<0.1322 .
+\]
+Indeed \(X_T\le(243/128)^T(X_0+127/17)\) by the translation
+formula in Section~\ref{sec:cone}, and \(N=T+O(1)\).
+This counts lengths with multiplicity, including portions
+beyond \(T\). The error is not uniform as \(\delta\) tends to
+zero. In particular this does not bound the total contribution
+of shorter intervals.
+
+\subsection{A consequence of the Subspace Theorem}
+
+Work along any sequence of scales tending to infinity. We use
+\(S=\{\infty,2,3\}\), with \(|p|_p=p^{-1}\). For a fixed
+finite list of sequences in \(\mathbb Z[1/6]\) of logarithmic
+height \(O(N)\), pass to a rational subspace of smallest
+dimension containing infinitely many of their value vectors,
+and restrict to those vectors. No proper rational subspace
+of this one contains infinitely many remaining vectors.
+Independence below refers to fixed rational linear forms
+restricted to this subspace. It persists on further subsequences.
+
+Take a basis of coordinate forms and use their values as the
+new vector. The product over \(S\) of the absolute values of
+any fixed basis of forms at each place cannot be at most
+\(2^{-cN}\) along an infinite subsequence, for any fixed \(c>0\).
+Indeed clearing powers of two and three preserves the product,
+and making the integral vector primitive cannot increase it.
+The projective height is at most \(2^{O(N)}\). Dividing at
+each place by the appropriate power of the maximum norm,
+the Subspace Theorem \cite[(1.1)]{EF} gives a contradiction.
+Dimension one follows from the product formula.
+
+In particular, suppose a bounded number of nonzero terms have
+logarithmic heights \(O(N)\), individual products over \(S\)
+at most \(2^{o(N)}\), and individual binary orders \(o(N)\).
+Their nonzero sum cannot have binary order \(\gg N\).
+To see this, pass to the minimal subspace just described.
+Use a coordinate basis at all places, replacing one coordinate
+at two by the sum, choosing one with nonzero coefficient in
+its basis expansion. The product would be exponentially small.
+
+\subsection{Separation at the two finite places}
+
+Suppose the first assertion fails by at least \(cN\) along a
+sequence for some \(c>0\). The coordinates below all have
+logarithmic heights \(O(N)\). At a given \(j\), two distinct
+roots cannot qualify for large \(N\), by the order of three
+modulo \(2^{\lceil\epsilon N\rceil}\) and \(J_T\le5T\).
+
+Any two qualifying pairs \((p,j),(q,k)\) with \(j<k\) satisfy
+\(k-j\gg_\epsilon N\). Otherwise pass to \(k-j=o(N)\).
+For \(W=[j,k)\) put \(D=D_W\), \(P=P_W\). The sum
+\[
+ C3^{J_k-J_q}D-C3^{J_k-J_p}-127H_W
+\]
+has binary order at least \(\epsilon N\) by substitution in
+\(DX_k=PX_j+127H_W\). It is nonzero by the last-A argument
+in Section~\ref{sec:cone}. All three terms have binary orders
+\(o(N)\) and individual products over \(S\) at most \(2^{o(N)}\),
+since \(H_W\ll P=2^{o(N)}\). This contradicts the consequence
+above. Hence we may fix the total number \(m\ge1\) of pairs
+and list them with \(j_1<\cdots<j_m\).
+
+Write
+\[
+ d_i=E_{j_i}-E_{j_1},\quad f_i=J_{j_i}-J_{j_1},\quad
+ r_i=J_{j_i}-J_{p_i},\quad \omega_i=v_3(X_{j_i}),\quad
+ M_i=2^{d_i}3^{-f_i}.
+\]
+For \(i\ge2\) let \(a\) be the last A in \(W=[j_{i-1},j_i)\).
+The translation has a unique term of least ternary order,
+giving \(\omega_i=J_{j_i}-J_{a+1}\). Thus \(\omega_i\ne r_i\), since
+\(p_i\) has a B predecessor. We claim
+\[
+         f_i-\omega_i-f_{i-1}=J_{a+1}-J_{j_{i-1}}\gg_\epsilon N .
+\]
+Otherwise along a subsequence
+\(\kappa=127H_W/P_W\) is a positive binary unit bounded by
+\(127/17\), with denominator dividing
+\(3^{J_{a+1}-J_{j_{i-1}}}=2^{o(N)}\). But
+\[
+ X_{j_{i-1}}+\kappa=(M_i/M_{i-1})X_{j_i}
+\]
+has binary order at least \(d_i-d_{i-1}\gg_\epsilon N\).
+Consequently \(C3^{r_{i-1}}+\kappa\) has binary order at
+least \(\min(\epsilon N,d_i-d_{i-1})\), contradicting the
+same consequence for two terms.
+
+\subsection{Two bases with the same additional coordinates}
+
+Set
+\[
+    Y_i=M_i X_{j_i},\qquad U_i=M_i C3^{r_i},
+    \qquad Z_i=Y_i-U_i .
+\]
+Pass to a minimal subspace for the \(2m\) coordinates
+\(Y_i,U_i\). For \(i\ge2\) we have
+\[
+ v_3(Z_i)=-f_i+\min(\omega_i,r_i)\le v_3(Y_i)
+                   =-f_i+\omega_i\le -f_{i-1}-c_\epsilon N
+\]
+for some \(c_\epsilon>0\). All earlier coordinates have
+ternary order at least \(-f_{i-1}\). Thus neither \(Y_i\)
+nor \(Z_i\) belongs to the span of the previous pairs, since
+fixed rational coefficients can lower their orders only by
+a bounded amount. Also \(Y_1,Z_1\ne0\), the latter by reduction
+modulo 115.
+
+Build the span in increasing order of \(i\). At each step add
+\(Y_i\), or instead \(Z_i\), and then add \(U_i\) exactly when
+the dimension increased by two over that of the previous pairs.
+Either choice generates the same enlarged span. In particular
+there is a single set \(I\) of indices for which
+\[
+  (Y_i)_{i=1}^m,(U_i)_{i\in I}
+  \qquad\hbox{and}\qquad
+  (Z_i)_{i=1}^m,(U_i)_{i\in I}
+\]
+are both bases. This step allows the roots to vary, even when
+some \(U_i\) have large powers of three in their denominators.
+
+Use the first basis at three and the second at two. At infinity
+use the first, replacing \(Y_i\) for \(i>1\) by successive
+differences \(Y_i-Y_{i-1}\). The additional coordinates
+contribute \(C^{|I|}\) to the product. Since
+\(0<Y_{i+1}-Y_i\le(127/17)M_i\), all remaining factors give
+at most
+\[
+ \begin{aligned}
+ &X_{j_1}(127/17)^{m-1}
+       \prod_{i<m} M_i
+       \prod_{i=1}^m 2^{-d_i-h_{p_i,j_i}}3^{f_i-\omega_i}\\
+ &\hspace{12mm}\le
+ (127/17)^{m-1} X_{j_m}
+       \prod_{i=1}^m 2^{-h_{p_i,j_i}}3^{-\omega_i} .
+ \end{aligned}
+\]
+Here \(X_{j_1}/M_m\le X_{j_m}\) follows from \(Y_1\le Y_m\).
+Since \(X_{j_m}\le X_T\), the assumed failure contradicts
+the Subspace Theorem consequence. For the second assertion,
+discard orders below \(\epsilon N\) at cost at most \(k\epsilon N\),
+apply the first assertion and then let \(\epsilon\) decrease
+to zero. \hfill\(\square\)
+
+The use of real differences is related to the several-boundary
+gcd argument in \cite{Gcd}. In the present problem the second
+basis at two must accommodate one varying target per position.
+
+\subsection{Simultaneous contributions of long constant runs}
+
+A run means a maximal nonempty string of one letter among
+the first \(T\) letters. Its end \(j\) is the position just
+after the string, possibly \(T\). Let \(q_j\) be four times
+its length for an A run and five times its length for a B run.
+In particular a run ending at a marked position is a B run.
+
+\begin{corollary}\label{cor:run-mass}
+In Theorem~\ref{thm:mass} one also has
+\[
+ \sum_{(p,j)\in\mathcal D_\epsilon} h_{p,j}
+   +\rho\sum_{\substack{j\ \mathrm{run\ end}\\q_j\ge\epsilon N}} q_j
+       \le\lgx X_T+o_\epsilon(N).
+\]
+In particular, one can sum the largest \(k\) binary orders and
+\(\rho\) times the largest \(l\) run costs for arbitrary fixed
+\(k,l\), using error \(o_{k,l}(N)\).
+\end{corollary}
+\begin{proof}
+Merge the qualifying marks with the listed run ends, keeping
+only one point for coincidences. This adds at most \(5/\epsilon\)
+points. Call the added points pure. At the end of an A run
+put \(c_i=127/17\), and elsewhere put \(c_i=0\).
+Define \(Y_i=M_i(X_{j_i}+c_i)\),
+\(\omega_i=v_3(X_{j_i}+c_i)\) using the enlarged list.
+At pure points take \(Z_i=Y_i\), with no \(U_i\).
+At marks retain all previous definitions, so that \(c_i=0\).
+A common factor 17 clears the additional denominators at a
+bounded cost.
+
+The two shifted coordinates \(X+127/17\) and \(X\) are
+multiplied by the slope on A and B respectively. Immediately
+after the other letter the corresponding coordinate is a
+ternary unit, by the two recursions. Hence
+\(\omega_i\ge q_{j_i}\), with equality except possibly for
+the first run. This includes a terminal run. For \(i>1\)
+we have \(\omega_i\le f_i-f_{i-1}\), because no previous point
+can lie strictly inside the run.
+
+If the previous point is pure, its order is at least
+\(-f_{i-1}+\epsilon N\) and all still earlier coordinates have
+that lower bound too, since \(f_{i-1}-f_{i-2}\ge\epsilon N\)
+when \(i>2\). The new \(Y_i,Z_i\) have orders at most
+\(-f_{i-1}\). For a mark the inequality for the order of \(Z_i\) still
+uses \(\omega_i\ne r_i\), since the B run starts after A (or at
+zero), whereas a root has a B predecessor.
+If the previous point is a mark and the next one
+is pure, their distance is at least \(\epsilon N/5\).
+Repeat the proof of ternary separation, now with
+\[
+ \kappa=(127H_W+D_W c_i)/P_W,\qquad
+ X_{j_{i-1}}+\kappa=(M_i/M_{i-1})(X_{j_i}+c_i).
+\]
+This positive rational is bounded, is a binary unit, and has
+denominator dividing \(17\cdot3^{f_i-f_{i-1}-\omega_i}\)
+by the identity on the right. Thus the same contradiction
+applies if \(f_i-f_{i-1}-\omega_i=o(N)\). Consecutive marks
+were handled in the theorem. The two bases therefore still
+exist. At a pure point the binary factor is at most \(2^{-d_i}\).
+The real differences have absolute value \(O(M_{i-1})\), and
+\(Y_1=O(X_{j_1})\) with \(X_{j_1}/M_m\le X_{j_m}\) by the
+unshifted recursion. This proves the first claim by the same
+product bound. Discarding small terms costs at most
+\((k+\rho l)\epsilon N\), proving the second.
+\end{proof}

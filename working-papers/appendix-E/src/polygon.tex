@@ -1,0 +1,103 @@
+\section{Erosion for polygons with prescribed inward normals}
+\label{sec:polygon}
+
+In this section balls and distances are Euclidean. Fix a finite set
+\(\mathcal V\) of unit vectors in the plane with
+\(\mathcal V\cap(-\mathcal V)=\varnothing\).
+Consider a family of closed convex polygons with nonempty pairwise
+disjoint interiors, each edge having inward unit normal in
+\(\mathcal V\). Write
+\[
+ F=\mathbb R^2\setminus\bigcup_P\operatorname{int}P,
+ \qquad P(t)=\{y\in P:\operatorname{dist}(y,\partial P)\ge t\}.
+\]
+
+\begin{theorem}\label{thm:polygon-erosion}
+There are explicit \(c>0\) and \(0<\beta<1\), depending only on
+\(\mathcal V\), such that for \(x\in F\) and \(0<t\le R\),
+\[
+ \left|B(x,R)\setminus\bigcup_P P(t)\right|
+       \ \ge\ cR^2(t/R)^\beta .
+\]
+\end{theorem}
+
+\begin{proof}
+We show that for a fixed sufficiently large integer \(K\), every
+ball of radius \(R\) centered on \(F\) contains \(2K\) disjoint
+balls of radius \(R/K\) centered on \(F\). Normalize \(x=0\) and
+\(R=1\). Put \(L=2^{16}\), \(m=|\mathcal V|\) and
+\(\ell=1/(L(m+1))\). Choose \(0<\delta\le1/16\) so that for
+each pair of nonparallel vectors in \(\mathcal V\) the absolute
+value of their determinant is at least \(8\delta\). We may take
+\[
+ K\ge\max\left\{16L,\ \frac{8}{\delta\ell}
+                    4^{\lceil16/(\delta\ell)\rceil}\right\}.
+\]
+
+\paragraph{Points of the complement throughout the inner ball.}
+Suppose every point of \(B(0,1/4)\) is within distance \(1/L\)
+of \(F\). Take a grid of mesh \(4/L\) in \([-1/8,1/8]^2\)
+and move each point to a point of \(F\) at distance at most
+\(1/L\). This gives at least \((L/16)^2\) centers with mutual
+distances at least \(2/L\). Every circle about any such center
+meets \(F\). Otherwise connectedness puts the circle inside a
+single polygon interior, which by convexity contains its center.
+At each center use circles of radii \(4j/K\), for integers
+\(1\le j\le K/(8L)\), and choose one point of \(F\) on each.
+The resulting points lie in \(B(0,1/2)\), have mutual distances
+at least \(4/K\), and number at least
+\((L/16)^2 K/(16L)>2K\).
+
+\paragraph{A long edge.}
+Otherwise there is \(y\in B(0,1/4)\) with
+\(d=\operatorname{dist}(y,F)>1/L\). The ball \(B(y,d)\)
+lies in one polygon interior. Since \(0\in F\), we have
+\(d\le1/4\). A nearest boundary point \(z\) belongs to
+\(\overline B(0,1/2)\). Starting at \(z\), follow the polygon
+boundary for length \(1/L\). This is possible since the polygon
+contains a ball of radius \(d\). The path uses at most \(m+1\)
+linear pieces and lies in \(B(0,1/2+2/L)\). Thus it contains
+an edge segment of length \(\ell\).
+
+In coordinates along this segment take the exterior side to be
+the upper half-plane, so its inward normal is \((0,-1)\).
+For any subsegment of length \(s\) and any
+\(\delta s\le h\le2\delta s\), its translate upwards by \(h\)
+meets \(F\). Indeed, otherwise the translated segment lies in the
+interior of a single polygon \(Q\). At the midpoint of the
+original subsegment the slack in every defining inequality
+\(n\cdot z'\ge a\) of \(Q\) is strictly greater than
+\[
+                  \tfrac12 s|n_1|-h n_2 .
+\]
+This is positive when \(n_1\ne0\) by the choice of \(\delta\),
+and also when \(n_1=0\) since then \(n_2=-1\).
+Hence the original midpoint lies in \(\operatorname{int}Q\),
+contradicting disjointness of polygon interiors.
+
+For each \(s=\ell 4^{-j}\), \(j\ge0\), with
+\(\delta s\ge8/K\), take alternate length-\(s\) subsegments of
+the partition of our edge segment. For each one use heights in
+\([\delta s,2\delta s]\) at spacing \(4/K\), starting at the
+lower endpoint. This gives at least
+\[
+              \frac{\ell}{2s}\frac{\delta sK}{4}
+                         =\frac{\delta\ell K}{8}
+\]
+points of \(F\) per scale. They lie in \(B(0,3/4)\) and are
+mutually separated by at least \(4/K\), including across scales
+since consecutive height ranges have gap \(\delta s/2\) for
+the larger \(s\). Our choice of \(K\) ensures at least
+\(16/(\delta\ell)\) scales, giving at least \(2K\) points.
+This proves the disjoint ball assertion in both cases.
+
+\paragraph{Iteration.}
+Let \(k=\lceil\log_K(R/t)\rceil\) and \(r=RK^{-k}\).
+Iteration gives \((2K)^k\) disjoint open balls of radius
+\(r\le t\) in \(B(x,R)\), all centered on \(F\), so none meets
+any \(P(t)\). Their total area is
+\[
+ \pi R^2(2/K)^k\ge (2\pi/K)R^2(t/R)^\beta,
+ \qquad \beta=1-\log_K2 .
+\]
+\end{proof}

@@ -1,0 +1,146 @@
+\section{Counting large approximation triangles locally}
+\label{sec:rankmass}
+
+Fix coprime integers \(A,B>1\). For a nonzero rational number
+\(r\) whose denominator divides a power of \(AB\), let \(u(r),v(r)\)
+be the least exponents of \(A,B\) needed to make \(r\) integral.
+These may be negative. More precisely,
+\[
+ u(r)=\max_{p\mid A}
+ \left\lceil-\frac{\operatorname{ord}_p r}{\operatorname{ord}_p A}\right\rceil ,
+ \qquad
+ v(r)=\max_{p\mid B}
+ \left\lceil-\frac{\operatorname{ord}_p r}{\operatorname{ord}_p B}\right\rceil .
+\]
+Thus \(r A^u B^v\) is integral exactly when both exponents
+reach their respective thresholds. Put \(a=\lgx A,\ b=\lgx B\)
+and call \((au(r),bv(r))\) the corner of \(r\).
+
+\begin{theorem}\label{thm:rankmass}
+For fixed \(R\ge1\) and all sufficiently large real \(t\)
+depending only on \(A,B,R\), the following holds uniformly in
+\(\eta\in\mathbb R\) and the position of the square.
+In any axis-parallel square of side \(Rt\) there are at most
+\(2R+1\) distinct nonzero rational labels \(r\) with corners there
+and
+\[
+                |\eta-r|\le 2^{-au(r)-bv(r)-t}.
+\]
+\end{theorem}
+
+The corner condition gives two denominator bounds, one at
+each prime set. The proof uses a different basis at each
+set. The resulting saving controls the number of labels
+even when many labels have nearly the same first coordinate.
+
+\subsection{An elementary rank identity}
+
+Let \(m\) vectors over \(\mathbb Q\) have rank \(d\), and give
+them real weights \(x_i\). Write \(W\) for the largest weight
+of a basis minus the smallest, using the sum on each basis.
+Here and below a basis is selected from the list.
+For \(s\in\mathbb R\) let
+\[
+ k(s)=\operatorname{rank}\{i:x_i<s\}
+             +\operatorname{rank}\{i:x_i\ge s\}-d ,
+\]
+where rank refers to the indexed vectors. Then
+\[
+                        W=\int_{\mathbb R} k(s)\,ds .
+\]
+Indeed a greedy basis in decreasing order selects
+\(\operatorname{rank}\{i:x_i\ge s\}\) entries above or at
+every cutoff, whereas increasing order selects
+\(d-\operatorname{rank}\{i:x_i<s\}\). These are the extreme
+possible counts. Integrating the difference gives the identity.
+
+Suppose each half-open weight interval of length one indexes
+an independent list. Then
+\begin{equation}\label{eq:rankmass-band}
+                              m\le d+W .
+\end{equation}
+To prove this, divide the line into unit intervals with endpoints
+\(s+j,\ j\in\mathbb Z\). Add their spans in increasing order.
+At a left endpoint the dimension lost to intersection with the
+previous spans is at most \(k(s+j)\), the intersection dimension
+of the two full sides of the cut. The separate dimensions sum
+to \(m\), so \(m-d\le\sum_j k(s+j)\). Integrate over \(0\le s<1\).
+
+\subsection{Proof of Theorem~\ref{thm:rankmass}}
+
+Suppose otherwise and take a sequence \(t\to\infty\) with a
+fixed number \(m>2R+1\) of labels \(r_i\) in the given square.
+Set \(u_0=\min_i u(r_i)-1,\ v_0=\min_i v(r_i)-1\).
+Multiply the target and all labels by \(A^{u_0}B^{v_0}\),
+then subtract the same integer to put the new target
+\(\theta\) in \([0,1)\). Denote the new labels by \(z_i\).
+They are nonintegral and have threshold exponents
+\(u_i=u(r_i)-u_0,\ v_i=v(r_i)-v_0\).
+Indeed the shifted thresholds before subtraction are positive
+for both bases, and subtracting an integer preserves every
+negative prime valuation. Thus, with \(X_i=au_i,\ Y_i=bv_i\),
+\[
+  0<X_i\le Rt+a,\qquad 0<Y_i\le Rt+b,\qquad
+        |\theta-z_i|\le2^{-X_i-Y_i-t}.
+\]
+In particular \(|z_i|\le2\) and the heights are \(2^{O_R(t)}\).
+
+Take a subsequence on which \(X_i/t\to x_i,\ Y_i/t\to y_i\).
+View the coordinate functions \(z_i\) on a rational linear
+subspace of \(\mathbb Q^m\) of smallest dimension containing
+infinitely many of the value vectors, restricting to those
+vectors. No proper rational subspace of that subspace contains
+an infinite subsequence. Use ranks and bases of these coordinate
+functions, with rank \(d\ge1\).
+
+If \(|x_i-x_j|<1\), then \(y_i\ne y_j\). Indeed the nonzero
+difference of the labels has magnitude at least
+\(2^{-\max(X_i,X_j)-\max(Y_i,Y_j)}\), while its upper bound
+is \(2^{1-t-\min(X_i+Y_i,X_j+Y_j)}\). Equal limiting second
+coordinates would contradict the strict first-coordinate gap.
+Consequently any unit interval of first weights, half-open,
+has pairwise distinct second weights. It indexes independent
+coordinates. In any proposed fixed nonzero relation, the
+participating term with largest \(y_i\) has a denominator
+exponent at some prime \(p\mid B\) strictly greater than
+\((v_i-1)\operatorname{ord}_p B\). At that prime every other
+participating denominator exponent is at most
+\(v_j\operatorname{ord}_p B\). The gap tends to infinity, and
+the fixed coefficients cannot prevent a unique least valuation.
+This argument permits the witnessing prime to vary in the
+finite set. Hence \eqref{eq:rankmass-band} applies.
+
+Take a basis \(I\) maximizing \(\sum_{i\in I}x_i\) and a basis
+\(J\) minimizing it. Their weight difference is \(W\).
+At the primes dividing \(A\) use the coordinate forms on \(J\),
+and at those dividing \(B\) use the coordinates on \(I\).
+Their combined product of absolute values is at most
+\[
+                       \prod_{j\in J}2^{X_j}\prod_{i\in I}2^{Y_i}.
+\]
+At infinity keep a coordinate \(i_0\in I\) of largest
+\(X_i+Y_i\) on \(I\), fixed on a further subsequence, and
+subtract it from every other coordinate on \(I\).
+The product at infinity is at most
+\[
+              2^d\prod_{i\in I\setminus\{i_0\}}2^{-X_i-Y_i-t}.
+\]
+Thus the logarithm of the joint product divided by \(t\)
+is at most
+\[
+      x_{i_0}+y_{i_0}-(d-1)-W+o(1)
+          \le 2R+1-m+o(1)<0
+\]
+for all large \(t\).
+
+All the forms used are fixed rational bases when expressed
+in the \(I\)-coordinates. Their arguments are integral outside
+the specified places. Clearing the denominators supported there
+preserves the product, and passing to primitive integral
+coordinates cannot increase it. The projective height is at
+most \(2^{O_R(t)}\). The rational Subspace Theorem
+\cite[(1.1)]{EF}, after division by the local maximum norms,
+therefore gives a fixed proper rational subspace containing
+infinitely many of the vectors in the chosen coordinates.
+This contradicts minimality. In dimension one the product
+formula alone gives the contradiction. \hfill\(\square\)

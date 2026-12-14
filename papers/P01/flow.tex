@@ -1,0 +1,160 @@
+\section{The first possible order of a collision}
+\label{sec:flow}
+
+Consider a finite nonempty family of branches
+\[
+ f_s(x)=\frac{p_s x+t_s}{d_s},\qquad
+ p_s>d_s\geq 1,\quad p_s,d_s\in\mathbb Z,\quad t_s\in\mathbb R.
+\]
+Assume that $\gcd(p_s,d_u)=1$ for every pair of branches $s,u$, and put
+\begin{equation}\label{eq:flow-order}
+ H_* = \min_s(p_s+d_s).
+\end{equation}
+We use the additive convention that a set is $B_h$ if two multisets of
+exactly $h$ of its elements have the same sum only when the multisets
+coincide. Repetitions within either multiset are allowed. After common
+terms are cancelled, a difference of sums is given by an integer vector
+$c$ with $\sum_j c_j=0$ and positive mass
+$h(c)=\sum_{c_j>0}c_j=\tfrac12\sum_j|c_j|\leq h$.
+
+On a fixed word of $r$ edges write $p_i,d_i,t_i$ for the data of edge
+$i$, $0\leq i<r$. Let $R_0=1$ and $R_{i+1}=R_i p_i/d_i$.
+Unused vertices may be included with coefficient zero. Denote the unit
+vectors in $\mathbb Z^{r+1}$ by $e_0,\ldots,e_r$.
+
+\begin{lemma}\label{lem:flow-kernel}
+Every integral relation $\sum_{j=0}^r c_jR_j=0$ has a unique expression
+\begin{equation}\label{eq:flow-kernel}
+ c=\sum_{i=0}^{r-1} k_i(p_i e_i-d_i e_{i+1}),\qquad k_i\in\mathbb Z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $r=0$, the relation is $c_0=0$ and the sum is empty.
+Otherwise multiplication by $\prod_{i=0}^{r-1}d_i$ shows that $p_0$ divides
+$c_0\prod_i d_i$, since every term after the first contains $p_0$.
+Thus $k_0=c_0/p_0$ is integral. Subtract
+$k_0(p_0e_0-d_0e_1)$ and divide the remaining slope relation by $R_1$.
+Iteration determines each $k_i$ uniquely, and the final coefficient
+vanishes. Each displayed generator is itself a relation.
+\end{proof}
+
+For $r\ge1$, after the common denominator is cleared, the generators
+$R_j\prod_i d_i$ are the compound sequence of
+Kiers, O'Neill and Ponomarenko when $d_i\geq2$. Their basic swaps connect
+all factorizations of a given element \cite[Definition~1 and Theorem~8]{KOP}.
+The argument above also covers $d_i=1$. For a restricted language it
+suffices that $p_i$ be coprime to every $d_j$ with $j\geq i$ along each
+allowed word.
+
+\begin{theorem}\label{thm:flow-mass}
+If $c\in\mathbb Z^{r+1}\setminus\{0\}$ satisfies
+$\sum_jc_j=0$ and $\sum_j c_jR_j=0$, then $h(c)\geq H_*$.
+Equality holds precisely for the differences of two distinct edge
+relations in \eqref{eq:flow-kernel} with the same pair $(p,d)$ and
+$p+d=H_*$, up to overall sign.
+\end{theorem}
+
+\begin{proof}
+The coefficient at vertex $i$ is $p_i k_i-d_{i-1}k_{i-1}$, with missing
+terms set to zero. Partition the nonzero $k_i$ into maximal consecutive
+runs of constant sign. For a run $[a,b]$, change its overall sign if
+necessary so that its coefficients on the edges are $|k_i|$. Its
+contribution to vertices $a,\ldots,b$ has sum
+\[
+ p_b|k_b|+\sum_{i=a}^{b-1}(p_i-d_i)|k_i|.
+\]
+Its contribution at vertex $b+1$ is $-d_b|k_b|$. Its $\ell^1$ norm is
+therefore at least
+\[
+ (p_b+d_b)|k_b|+\sum_{i=a}^{b-1}(p_i-d_i)|k_i|\ \geq\ H_*.
+\]
+Equality here forces $a=b$, $|k_b|=1$ and $p_b+d_b=H_*$.
+
+Run contributions have additive $\ell^1$ norms. Indeed, runs separated
+by a zero edge have disjoint vertex supports, and consecutive runs have
+opposite edge signs, so their contributions at the shared vertex have
+the same sign. Since $\sum_i(p_i-d_i)k_i=\sum_jc_j=0$, both signs occur.
+Thus $2h(c)=\|c\|_1\geq 2H_*$. Equality leaves exactly two single edges,
+one of each sign and each of unit magnitude. Their sums $p_i+d_i$ both
+equal $H_*$, and balancing their contributions gives equal differences
+$p_i-d_i$. Hence the two pairs $(p_i,d_i)$ coincide. Conversely, the
+difference of two such edge relations is balanced and has positive
+mass $p_i+d_i$, including when the edges meet at a vertex.
+\end{proof}
+
+\begin{remark}
+The normal forms of \cite[Definition~11, Proposition~12 and
+Corollary~14]{KOP} give another proof. Reduce each representation
+by moves $p_i e_i\mapsto d_i e_{i+1}$. Even with $d_i=1$ the
+terminal form is unique. At the first differing coordinate before
+the last, two reduced forms would differ by a nonzero multiple
+of $p_i$ by Lemma~\ref{lem:flow-kernel}, although both entries
+are in $[0,p_i)$. A difference only at the last coordinate is
+impossible. At the longest common vector $z$ of the two reduction
+paths the incoming edges $i,j$ differ, for otherwise the paths
+would already meet one step earlier. Both paths have made a move
+since their starting vectors were distinct of equal length and
+moves shorten them. Thus, taking $d_i\le d_j$,
+\[
+ h\ge\|z\|_1+\max(p_i-d_i,p_j-d_j)
+ \ge d_i+d_j+p_i-d_i\ge p_i+d_i\ge H_*.
+\]
+Equality forces $d_i=d_j$ and $p_i=p_j$. Both starting vectors
+are one step from $z=d_i e_{i+1}+d_j e_{j+1}$.
+\end{remark}
+
+\begin{corollary}\label{cor:flow-threshold}
+For each integer $1\leq h<H_*$ there are $X_h>0$ and $\eta_h>0$, uniform over all
+allowed paths, with the following property. For two different
+$h$-term multisets, if all participating states after cancellation
+exceed $X_h$, their sums differ by at least $\eta_h$ times the least
+participating state. In particular the states above $X_h$ form a
+$B_h$ set on each path.
+
+At order $H_*$ there is a uniform cutoff above which all nontrivial
+equalities have the following form up to interchange of sides
+\begin{equation}\label{eq:flow-swap}
+ p x_i+d x_{j+1}=d x_{i+1}+p x_j,\qquad i<j.
+\end{equation}
+The two edges have identical data $(p,d,t)$ with $p+d=H_*$.
+All cutoffs and separation factors here can be computed from the slopes,
+the order and any given rational bound on $\max_s |t_s|/d_s$.
+\end{corollary}
+
+\begin{proof}
+For $1\le h\le H_*$ use the finite collection of nonempty balanced
+lists of nonzero integers of positive mass at most $h$. Their lengths
+and $\ell^1$ norms are at most $2h$. Write $\delta_h$ for the gap from
+Theorem~\ref{thm:effective-gap}. Given $B\ge\max_s |t_s|/d_s$, put
+$M=B/(\lambda-1)$ as there and take
+\[
+ X_h=1+2M(1+2h/\delta_h),\qquad \eta_h=\delta_h/2.
+\]
+For $x>X_h$ we have $f_s(x)\ge\lambda x-B>x$ for every $s$.
+Thus the high states are distinct, and the gap estimate applies to the
+remaining list after cancellation. Starting the word at the earliest
+participating vertex and inserting zeros at unused vertices gives
+the same slope sum as in \eqref{eq:gap-observables}.
+Theorem~\ref{thm:flow-mass}
+rules out a zero prefix-slope sum below the critical order. At that
+order any equality above the cutoff must have zero slope sum and
+must use all $H_*$ terms on each side after cancellation. Its edge
+representation is therefore the one in Theorem~\ref{thm:flow-mass}.
+On the actual path, the left side of \eqref{eq:flow-swap} minus the
+right side is $t_j-t_i$, since $d x_{i+1}-p x_i=t_i$. This proves
+both the necessity and the sufficiency of equal translations.
+\end{proof}
+
+Consequently $H_*$ is the first order of collisions at arbitrarily high
+values exactly when an allowed path can use the same extremal affine
+map twice with all the corresponding edge endpoints arbitrarily high.
+The two uses may be separated by other maps. With integrality as the
+only restriction, a branch with $t\in\mathbb Z$ admits two consecutive
+uses at arbitrarily large positive integers. The necessary and
+sufficient congruence is $p^2x+(p+d)t\equiv0\pmod{d^2}$, and $p$ is
+invertible modulo $d^2$. Indeed, reducing the congruence modulo $d$
+first gives $d\mid px+t$, so the intermediate state is integral as well.
+If two extremal edges have the same slope
+and distinct translations, their exchange instead gives the fixed
+nonzero difference $t_j-t_i$ at any height where both occur.

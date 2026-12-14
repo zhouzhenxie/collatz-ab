@@ -1,0 +1,196 @@
+\section{Simultaneous local conclusions on one path}
+\label{sec:piece-local}
+
+Suppose throughout this section that a fixed positive integer
+admits an infinite path. Put \(b(a)=\lceil 231a/200\rceil\).
+Use the certificate bounds of Section~\ref{sec:piece}.
+
+\begin{corollary}\label{cor:piece-holes}
+Fix \(0<\tau<1\), \(\epsilon>0\) and \(A\ge2\).
+For every sufficiently large \(a\), a positive fraction
+of the letters in \([a,b(a))\) belong to no certified
+interval of length at least \(\epsilon a\) contained in
+\([\lceil\tau a\rceil,\lfloor Aa\rfloor)\), at scale \(N=a\).
+The fraction can be chosen independently of \(a\).
+\end{corollary}
+
+\begin{proof}
+Otherwise choose a sequence leaving \(o(a)\) such letters
+uncovered. Keep only covering intervals meeting the test
+interval. Their hull starts at \(u\le a+o(a)\), ends at
+\(v\ge b(a)-o(a)\), and has only \(o(a)\) letters uncovered.
+Theorem~\ref{thm:piece-cover} gives
+\[
+ .93 a-o(a)\le E([u,v))\le\lgx x_u+o(a)
+            \le g a+o(a),
+\]
+which contradicts \(g<.925\).
+\end{proof}
+
+In particular choose \(\tau=1/2\), \(A=2\) and
+\(0<\epsilon<1/2\). At each of these letters \(h\), for
+every length \(n\) from \(\lceil\epsilon a\rceil\) through
+\(\lfloor a/2\rfloor\), the \(n\) consecutive starts
+\(h-n+1,\ldots,h\) all fail certification. The same letters
+work simultaneously for this range of lengths.
+
+\subsection{Polynomial expressions at separated positions}
+
+Call a rational value an admissible target if it is the
+value of a rational expression of bounded degree in a bounded
+number of certified rational values of height \(O(N)\).
+The expression has rational coefficients of height at most
+\(h_0(N)\) and its denominator must be nonzero.
+This includes zero, sparse numbers of height \(O(N)\)
+with boundedly many terms of the indicated type, and values
+computed by a bounded number of field operations on several
+different certified lists. All complexity bounds are fixed
+before increasing \(N\). In any fixed finite list, the
+targets become algebraic over \(F\) by the extraction in
+Section~\ref{sec:piece}.
+
+\begin{theorem}\label{thm:piece-features}
+Fix positive integers \(r,D\) and \(A\ge2\). At scale \(N\)
+take any integer \(a_1\in[2N,AN]\) and put
+\[
+        a_{j+1}=b(a_j)+(2D+3)N\qquad(1\le j<r).
+\]
+A window at site \(j\) is any interval \(U_j=[i_j,l_j)\)
+of length between \(N/2\) and \(N\) meeting
+\([a_j,b(a_j))\). Use polynomials
+\[
+     f_j(t)=\sum_{k=1}^{D}\alpha_{jk}t^k
+\]
+with certified rational coefficients of height at most
+\(N/2\). Require the part of each reduced denominator
+prime to six to have logarithm at most \(h_0(N)\).
+For all sufficiently large \(N\), each site \(j\) has
+a set \(H_j\subseteq[a_j,b(a_j))\) with
+\(|H_j|\gg N\) such that in every equation
+\begin{equation}\label{eq:piece-multi}
+               \sum_{s=1}^r m_{i_s} f_s(c_{U_s})=B
+\end{equation}
+with an admissible target \(B\), the implication
+\[
+                 U_j\cap H_j\ne\varnothing
+                 \quad\Longrightarrow\quad f_j=0
+\]
+holds for every \(j\). At the other sites the windows can
+be chosen arbitrarily. The implicit constants and thresholds
+are uniform in \(a_1\).
+\end{theorem}
+
+\begin{proof}
+First consider a sequence of equations, fixing the set of
+indices with nonzero polynomials after extraction. Include
+all the needed units and all coefficients and target data
+in the limiting field. We claim that each active translation
+\(c_{U_j}\) is algebraic over \(F\).
+
+Indeed take the last active index \(j\) and set
+\[
+       Y=m_{i_j}f_j(c_{U_j}),\qquad
+       X=-\sum_{s<j}m_{i_s}f_s(c_{U_s}).
+\]
+Then \(Y-X\) is algebraic. If \(Y\) were transcendental,
+\(X\) would also be transcendental and nonzero, so some
+earlier index is active. Both have small denominators
+outside \(\mathcal S\). Using \(0<c_U\le4\) and
+\(P_U c_U\in\mathbb Z\), we get
+\[
+ \begin{split}
+   \rho_\infty(Y)+\rho_2(Y)&\le 1-\lim W_{i_j}/N,\\
+   \rho_3(X)&\le \tfrac12+
+      \lim\max_{s<j}\big(W_{i_s}+D W(U_s)\big)/N .
+ \end{split}
+\]
+Since \(i_j-i_s\ge(2D+2)N\) for \(s<j\),
+\[
+       W_{i_j}-W_{i_s}-D W(U_s)
+               \ge (4(2D+2)-5D)N\lgx3.
+\]
+Thus the three weights sum to a strictly negative value,
+contradicting Lemma~\ref{lem:piece-shift}. It follows that
+\(Y\) is algebraic. The polynomial \(f_j\) is nonconstant
+with algebraic coefficients, hence \(c_{U_j}\) is algebraic.
+Remove this summand, leaving an algebraic right side, and
+continue backwards. This proves the claim.
+
+For each site take the union of all windows occurring
+there with an active polynomial in at least one equation
+\eqref{eq:piece-multi}. Let \(H_j\) consist of the letters
+of the site outside that union. If the asserted bound fails,
+some fixed site along a sequence has \(|H_j|=o(N)\).
+As in Theorem~\ref{thm:piece-cover}, keep a bounded subfamily
+with the same union. For each retained window take one
+witnessing equation, with all its other windows and coefficients.
+There are boundedly many entire equations. Extract once for
+this complete list and apply the preceding claim to each.
+All the retained translations are then algebraic over the same
+\(F\). Their hull has only \(o(N)\) uncovered letters, and
+starts at least \(N\) steps into the path. The merging and
+final comparison in the proof of Theorem~\ref{thm:piece-cover}
+apply directly to these algebraic elements. As in
+Corollary~\ref{cor:piece-holes} this gives
+\(.93a_j-o(N)\le g a_j+o(N)\), impossible.
+\end{proof}
+
+\subsection{A dimension bound for several dictionaries}
+
+At each site choose one window through a letter of \(H_j\).
+Consider the \(m=rD\) rational numbers
+\[
+                     m_{i_j} c_{U_j}^{\,k}
+              \qquad(1\le j\le r,\ 1\le k\le D).
+\]
+For fixed \(A,D,r\), the following statement holds for
+all sufficiently large \(N\), with the sets \(H_j\) chosen
+using sufficiently large fixed complexity bounds.
+
+\begin{corollary}\label{cor:piece-lists}
+Suppose each of these \(m\) numbers is written as
+\[
+                B_{jk}+\sum_{u=1}^l a_{jk,u} Z_u ,
+\]
+where the \(Z_u\) are arbitrary rational items, the offsets
+are admissible targets and the rational coefficients
+\(a_{jk,u}\) are certified. Suppose
+\(h(a_{jk,u})\le N/(8m^2)\) and the part of each reduced
+denominator prime to six has logarithm at most \(h_0(N)\).
+Then \(l\ge m\). In particular the same bound applies to
+the total number of items across several lists, even with
+different choices of list at each entry.
+\end{corollary}
+
+\begin{proof}
+If \(l<m\) take \(t<m\) independent columns spanning the
+coefficient matrix. Choose \(t+1\) rows of rank \(t\).
+The signed maximal minors on these rows give a nonzero
+left kernel vector, extended by zero on the other rows.
+For \(t=0\) take a single coordinate vector. Clearing the
+denominators of all entries of each minor shows that its
+height is at most \(t^2 N/(8m^2)+\lgx(t!)\), and the
+outside denominator costs at most \(t^2h_0(N)\).
+These minors are admissible targets. In the proof of
+Theorem~\ref{thm:piece-features}, the coefficient certificate
+was used only to ensure algebraicity after extraction.
+Thus that theorem holds also for coefficients which are
+admissible targets with the stated height and outside
+denominator bounds. Use this version with the enlarged
+fixed bounds, including \(m^2h_0(N)\) in the outside
+denominator allowance. Multiplying the representations
+by the kernel vector gives a forbidden equation
+\eqref{eq:piece-multi}, since the remaining combination
+of offsets is again an admissible target.
+\end{proof}
+
+The weights \(m_{i_j}\) form part of the assertion.
+Unrestricted rational coefficients could encode the
+numbers themselves. The result concerns fixed parameters
+\(r,D\). It implies a growing lower bound as one admits
+increasingly many sites, taking \(N\) sufficiently large
+for each such choice. It gives no explicit threshold in
+\(N\) and does not prove that an infinite path exists
+or that every infinite word has these representations.
+The finite identities used above are checked in
+\texttt{check\_piece.py}.

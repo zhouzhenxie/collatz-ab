@@ -1,0 +1,335 @@
+Fresh builds, page count and SHA-256 of pdftotext -layout output
+P01  27 pp   MATCH   0284bedd5ef64814d066cf6e9e9480c2d863f461aa8923b026154f1b444969e8
+P02   6 pp   MATCH   f0b1f31981d1b6c246ca0825df5961076e6988e5d86a21f5bfb301b027e53c75
+P03  52 pp   MATCH   f901e699d53379aaffbef1c7de54ef1d8b906822609606a45903ba6ac7b8c049
+P04  27 pp   MATCH   a55b54da9a64635ed8f7e5dba3f22f9dd01b409537cfe36e7708802cdb7c6221
+P05  12 pp   MATCH   89c9e56750fa747ba98510ddeeaae3b18a8cb0f74664bcfd5a9827486d67be8e
+P06  10 pp   MATCH   8d9da9106754d021c044278ee50493bd967e7263212eb1d453eb6900001d3d3c
+P07  18 pp   MATCH   926444b27d30472250213fc2d3c96a9857afa84464b77645ace87adb27a06f3b
+P08  37 pp   MATCH   aea2ebf5918a9c6fa6539e7d26dc2f01fcbdcfe8e12d3afc66c242b65bee7435
+P09  12 pp   MATCH   8e03defbe3739b664880c302eb53d45d7c577153f9a32254c5e4ee8eee732b5d
+Finite checks. Counts include scripts run in separate folders.
+PASS papers/P02/checks/replay.py
+Six printed starts and four longest words verified.
+10^103 depth 62: 77 at 62, 3 at 63.
+10^105 depth 63: 178 at 63, 7 at 64.
+10^108 depth 65: 144 at 65, 2 at 66.
+10^110 depth 66: 245 at 66, 4 at 67.
+660 hits, 655 distinct starts, six intersections and all minima agree.
+Replay only. Exhaustive searches were not run.
+
+PASS papers/P03/checks/check_chains.py
+Window lists and full-precision differences 381 963
+Monomial diagonal blocks 1641
+Interval families, chains and adjacent grids 150 22770 53610
+
+PASS papers/P03/checks/check_cone.py
+Gap modulus 16 pairs [(25, 12), (36, 0), (39, 36)]
+Gap modulus 32 pairs [(39, 36)]
+Checked affine translations 1023
+
+PASS papers/P03/checks/check_entropyguard.py
+Clock counts 675 TV millionths ceiling 334287
+Depth 13 defect constant 13627/25 squared times 3e-6 557085387/625000000
+
+PASS papers/P03/checks/check_forks.py
+fork and return size (64, 2, 0) (64, 38, 0) (128, -21, -1) 12 108
+fork and return size (64, 3, 0) (64, 57, 0) (128, -2, -1) 12 36
+fork and return size (128, 1, 0) (64, 50, 0) (128, 1, -3) 11 108
+fork and return size (128, 4, 0) (64, 38, 0) (128, -21, -1) 12 108
+81 243 5 (469, 695, 4, 2040, 53)
+Exit maximum 999580
+fork and return size (64, 1, 0) (64, 19, 0) (128, 0, -3) 10 324
+fork and return size (64, 1, 11) (64, 1, 14) (128, 0, -3) 7 0
+fork and return size (64, 1, 14) (64, 1, 14) (128, 0, -3) 7 1
+fork and return size (64, 2, 0) (64, 38, 0) (128, -11, -1) 11 324
+fork and return size (64, 3, 0) (64, 57, 0) (128, 8, -1) 11 108
+fork and return size (128, 2, -97) (64, 1, -50) (128, 0, -3) 7 2
+fork and return size (128, 2, 0) (64, 19, 0) (128, 0, -3) 10 324
+fork and return size (128, 2, 28) (64, 1, 14) (128, 0, -3) 7 0
+fork and return size (128, 4, 0) (64, 38, 0) (128, -11, -1) 11 324
+fork and return size (128, 6, 0) (64, 57, 0) (128, 8, -1) 11 108
+243 81 8 (824, 1389, 10, 3508, 12)
+
+PASS papers/P03/checks/check_guard.py
+First four normalized inputs
+1052982994484801087098983814732670607431
+1999022403592239563789477085781554356295
+3795019094319642296881585405038419598279
+7204606561872445922986134792377624706108
+Carry pairs at 21 and 22 (53, 128) (35, 0)
+Minimum alternative minor over all odd-cost records 6
+First three B-run lengths 8915911 1531448263 101926308807
+Checked modular construction through selected L up to 40.
+
+PASS papers/P03/checks/check_guard27.py
+Guard AB 50 (90, 90, 0, 0) (7112, [50, 57], 864) (25, 10571, 4, 42284, 7186950382613320872235, 228466632555495424)
+Guard AB 38 (70, 80, 1000000000000000000, 50000000000) (7112, [38], 864) (25, 1200, 542, 593072, 129404560758586588, 21734174720, 2176, 49, 23994)
+Guard AB 57 (64, 78, 20000000000000000, 500000000) (5872, [57], 288) (12, 642, 1594, 896506, 812545521049740, 55443456, 4029, 73, 455645)
+
+PASS papers/P03/checks/check_local.py
+Six records, one loop, three leaves, spacing bounds 8 and 25.
+Checked 62 prescribed tails and a simultaneous depth 26/1 example.
+
+PASS papers/P03/checks/check_normalguard.py
+Euler windows 13824 target phases 864 hits per phase 4
+
+PASS papers/P03/checks/check_optimal.py
+distance, period, B count, final B run 1 39 36 111
+distance, period, B count, final B run 2 841 732 62319
+distance, period, B count, final B run 3 104867 104820 2827119
+Checked 32 distances and 39 finite realizations.
+
+PASS papers/P03/checks/check_periodmass.py
+Periodic phases, steps and reverse tests 1022 8194 16388
+Admissible rational overlap comparisons 746
+
+PASS papers/P03/checks/check_quantdepth.py
+Two-gap band choices 980
+Monomial shifts, reductions, negative offsets and diagonal blocks 6037 2797 2246 2541
+Binary ties forcing constant differences 8192
+Rounding dimension checks 113
+All-position short gap and B count [(4, 0)]
+
+PASS papers/P03/checks/check_runs.py
+Run checks (paths, ends, intervals, BB targets) 4092 20480 46080 7280
+
+PASS papers/P03/checks/check_small.py
+Row numerators, bound, vertices and edges 81 243 3 54756 9278
+Zero components, circuits of lengths 1 to 4, other components 5 190 11 1 1 0
+Circuit words up to rotation [('A', 63), ('AA', 2), ('AAB', 1), ('AB', 4), ('ABBB', 1), ('B', 127), ('BB', 5)]
+Row numerators, bound, vertices and edges 243 81 2 85536 9595
+Zero components, circuits of lengths 1 to 4, other components 6 190 13 0 0 1
+Circuit words up to rotation [('A', 63), ('AA', 2), ('AB', 4), ('B', 127), ('BB', 7)]
+Last pair 81 243 2 [354, 363, 0]
+Zero departures [200, 6, 0]
+Arrivals [368, 79, 2, 0]
+Two-sided extension 737 1341 267
+Last pair 243 81 2 [350, 73, 0]
+Last pair 243 243 5 [354, 499, 0]
+
+PASS papers/P03/checks/check_spine.py
+(64, 2, 0) (64, 38, 0) (128, -21, -1) 12 [2, 5, 8]
+(64, 3, 0) (64, 57, 0) (128, -2, -1) 12 [1]
+(128, 1, 0) (64, 50, 0) (128, 1, -3) 11 [0, 3, 6]
+(128, 4, 0) (64, 38, 0) (128, -21, -1) 12 [2, 5, 8]
+Finite prefix tests 1024
+
+PASS papers/P03/checks/check_tails.py
+Depth, stopping words, A-initial classes 1 3 2
+Depth, stopping words, A-initial classes 2 7 4
+Depth, stopping words, A-initial classes 3 15 8
+Depth, stopping words, A-initial classes 4 31 16
+Depth, stopping words, A-initial classes 5 63 32
+Depth, stopping words, A-initial classes 6 127 64
+Depth, stopping words, A-initial classes 7 256 129
+Depth, stopping words, A-initial classes 8 521 265
+Fixed-root positive depths [(142, 1), (181, 1), (220, 1), (259, 1), (298, 1), (337, 1), (376, 2)]
+Window, L, deep count, total (2, 375) 2 1 7
+Window, L, deep count, total (100, 260) 2 0 6
+Window, L, deep count, total (375, 2) 1 1 1
+Window, L, deep count, total (374, 5) 1 1 2
+
+PASS papers/P04/checks/check_both.py
+Centered split bounds: 3 35 2272 1305921 6509980969
+Both directions: 10 exact table checks, 90 integer orbit tests.
+
+PASS papers/P04/checks/check_buckets.py
+buckets: exact ball and probability bounds passed, 145020 signed label tests
+
+PASS papers/P04/checks/check_gap.py
+Primitive determinant cases 15792
+Equal-length height cases 25344
+
+PASS papers/P04/checks/check_minor_cross.py
+2 3
+3 35
+4 2272
+5 1305921
+6 6509980969
+
+PASS papers/P04/checks/check_plane.py
+Upper bound for shell/unknown ratio: 11987387041/13271040000
+Exact triangle counts checked: (288, 96)
+Nontrivial toy certificates (total, plane, line, shell rows): (45, 18, 27, 1040)
+
+PASS papers/P04/checks/check_projection.py
+projection: polygon, heights, digit counts, pivots and 2032 legal words passed
+
+PASS papers/P04/checks/check_spacer.py
+Dilation: 2786047/2437120
+Plane and line row ratios bounded by 5467511975427/5939553894400 and 7337/17000
+Remaining margin exceeds 33D before lower-order losses.
+
+PASS papers/P04/checks/check_spread.py
+Two-return spread tests 193455
+
+PASS papers/P04/checks/check_unbalanced.py
+All affine bounds verified.
+500 sample determinant and common-context congruences verified.
+
+PASS papers/P04/checks/check_union.py
+Numerical margins and repeated slots 14 22 29
+Two-distance covers 2046 overlap error comparisons 870400
+Longest-box source reductions 53915
+
+PASS papers/P04/checks/check_value.py
+Polynomial coefficient including slack: 3453710400008 < 2^42.
+
+PASS papers/P05/checks/check_jointcost_review.py
+Base 2, 2046 words, 278 shortened complement targets, radii 0,1,2.
+Base 3, 3279 words, 150 shortened complement targets, radii 0,1,2.
+
+PASS papers/P05/checks/check_volume.py
+Convolution, exhaustive minor and projection tests: 18
+Convolution, exact boundary corrections for shears: 72
+
+PASS papers/P05/checks/check_volume_audit.py
+volume OK, 144 weighted cases with direct maximal-minor enumeration
+
+PASS papers/P05/checks/check_weights.py
+Exact interval deletion counts and complemented targets 2214
+Coprime constructions including zero and residual weights 405
+
+PASS papers/P06/checks/check_orbits.py
+1022 parity words and 9238 odd pairs verified.
+The constant +1 error example also checks.
+
+PASS papers/P06/checks/check_pp.py
+5478 equal normalized pairs, 2739 with negative errors, 2758 same-prime spacings and 4 rational scales passed
+480 distinct-class gcd comparisons and repeated-factor quotient tests passed
+3472 unrestricted odd-state comparisons and 14 exponent-box tests passed
+
+PASS papers/P06/checks/check_refpp.py
+62 words, 84942 signed pairs, 1404 ties including 702 negative ties.
+ln H = 100, explicit threshold coefficient = 82.603459
+ln H = 1000, explicit threshold coefficient = 26.770147
+ln H = 10000, explicit threshold coefficient = 14.476108
+ln H = 1e+06, explicit threshold coefficient = 10.660022
+ln H = 1e+10, explicit threshold coefficient = 10.331668
+ln H = 1e+20, explicit threshold coefficient = 10.467241
+ln H = 1e+40, explicit threshold coefficient = 10.578258
+Limiting coefficient 10.770329614269007
+
+PASS papers/P06/checks/check_translated.py
+Verified 255 odd-initial words and 236 rational periodic points.
+
+PASS papers/P07/checks/check_capacity.py
+Truncated records, zero moments and finite pigeonhole examples 11664 6 3
+
+PASS papers/P07/checks/check_endpoints.py
+Ternary distances: words, pairs, forests, gaps, ratio examples 254 326046 7874 1458752 30
+
+PASS papers/P07/checks/check_general.py
+Odd nodes, pairs, higher endpoints, interpolation gains 22616 486244 1575 12288
+
+PASS papers/P07/checks/check_rigidity.py
+Rigidity: decompositions, nonzero terms and terms with prime matching 60 654 515
+
+PASS papers/P07/checks/check_shifts.py
+maximal interval, both A witnesses and two other sets verified
+words 254 cross-layer pairs 200508 coincidences 1542
+
+PASS papers/P07/checks/check_variable.py
+Varying ranges: zonotopes, ternary gains, digit lists, coefficient upper bound 192 10206 65610 1.483
+
+PASS papers/P07/checks/check_weighted.py
+Weighted depth summation and mesh cases 234
+
+PASS papers/P09/checks/check_kernels.py
+kernel compression on legal paths 252
+threshold words and recurrent cases 1096 16
+PASS
+
+PASS papers/P09/checks/check_normal.py
+normal: rational log bounds, 1024 legal lifts, 10240 prefix ranks, 4212 adjacent nonsingular pairs
+
+PASS papers/P09/checks/check_period.py
+period: (annihilator degree, least ratio period) [(34, 60), (74, 210), (166, 3080)]
+
+PASS papers/P09/checks/check_zero_normal.py
+zero-normal: 256 words, 3110 scaled kernel and minor gcd checks, 622 exact first nonzero translation lengths
+
+PASS papers/P01/anc/verify.py
+All component manifest checks passed.
+trial python3 -B verify_release.py --check-six-records
+Both sets of six-term first-branch counts match exact enumeration.
+
+b6_certificate — python3 -B summarize_b6.py b6_checkpoints
+133 complete jobs {'near': 0, 'refined': 235042206, 'visited': 16902039298}
+
+b6_certificate/fixed — python3 -B check_summary.py counts.txt
+jobs=133 nodes=14525575592 refinements=38461546 exact_terminal=26083787 sampled_audits=13830 hits=0
+root_edge_counts [(1, 97), (2, 37), (3, 14), (4, 5), (5, 0), (6, 0)]
+Six-term record checks passed. No full search was run.
+b7_certificate python3 -B verify_records.py
+Primary traversal: 133 complete jobs {'near': 0, 'refined': 127792930, 'visited': 9092748242}
+Independent fixed point, coefficient 2:
+shards=128 first_edges=55
+nodes=7556319482
+refined=10612547
+terminal=8449519
+audits=7194
+hits=0
+Independent fixed point, coefficients 3–7: 5 roots; 139298996 nodes; 313 terminal tests; 0 hits.
+Passed replay level: records
+
+PASS papers/P08/anc/verify.py
+check_kernels.py
+kernel compression on legal paths 252
+two distinct vectors at equal totals 120
+threshold words and recurrent cases 1096 16
+PASS
+check_ladder.py
+single: M=1 D=512 lengths=(9,) bits(x0)=3389 scan=++-- relations=2 nnz(z)=4
+double-base: M=2 D=1024 lengths=(21,) bits(x0)=6788 scan=++-- relations=2 nnz(z)=4
+adjacent: M=1 D=4096 lengths=(11, 12) bits(x0)=26724 scan=+++-- relations=2 nnz(z)=5
+gapped: M=1 D=4096 lengths=(7, 29) bits(x0)=26826 scan=+++-- relations=2 nnz(z)=5
+rank-two: M=1 D=4096 lengths=(3, 4) bits(x0)=26665 scan=++--- relations=3 nnz(z)=4
+Scaled control: D=4096 scan=++--- all 3 slopes zero (no Bezout step)
+delayed: M=1 D=4096 lengths=(3, 4) bits(x0)=26666 scan=++-+- relations=2 nnz(z)=4
+Section 3: 7 legal ladders, 16 relations, 10 final prescribed increments
+Lemmas 4.1-4.2: 2 supplied mixed-word kernels, H=h=32, 33 lengths per move
+Scaled auxiliary assembly: K=32 L=89 h=4 t=3 nnz(z)=12
+PASS: finite arithmetic only. No final translation size or sign test.
+check_lengths.py
+legal shifted edge and slope cancellation checks (180, 36)
+legal sparse interpolation checks 78
+PASS
+check_lower.py
+lower density constants and variable cutoffs 4095
+PASS
+check_onebreak.py
+PASS: 189 words, 567 legal starts, 45 words with 0 < U < 1
+h=1 witness [-6561, 5265, 6416, -5120]
+check_partition.py
+6177 partition stress tests passed, largest total backward shift 99
+check_prefixmass.py
+Distinct pairs, coincidences, ternary ties 250272 1728 13090
+Restricted bases and independent interval choices 6264 7174
+Rounding and minor bounds k=2,...,100
+Converted affine observations and zero boundary sums 6912 256
+Composition and grid estimates m=2,...,9, M=0,...,20
+check_primecost.py
+Unimodular star extensions 4052
+Node pairs, empty-word pairs, merged labels 10637 1060 88
+Scale inequalities D=2,...,100
+Source comparisons and copies 11200 702
+Integral shifted target images and suffixes 4347 8817
+check_random.py
+Exact initial/terminal row tests 12800
+B probability 1/2 full-rank legal witnesses 10 of 10
+B probability 1/3 full-rank legal witnesses 8 of 10
+check_repeat.py
+Terminal transport checks, zero boundary, degenerate 6096 2032 2032
+Lengths in one exact nonzero group 54
+Simultaneous group-count inequalities 9801
+check_same.py
+legal sparse vectors 16 prescribed equalities 64
+PASS
+check_windows.py
+PASS: constant inequalities, 10000 Bezout pairs, 24 legal paths, 48 windows
+All finite checks match.
+
+48 Python checks passed.
+P01 records only. See papers/P01/anc/README.txt for the full searches. The P02 replay does not repeat either exhaustive search.

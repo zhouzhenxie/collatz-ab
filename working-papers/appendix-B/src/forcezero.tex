@@ -1,0 +1,197 @@
+\section{Zero boundary sums at almost all lengths}
+\label{sec:forcezero}
+
+A third way to control the sign of the normalized translation is
+available if we allow a sparse set of exceptional lengths. The
+argument in this section is elementary. In particular it uses
+neither of the preceding applications of the Subspace Theorem.
+
+\begin{theorem}\label{thm:forcezero}
+Fix an infinite positive path, let \(N\to\infty\), and set
+\(d=\lceil\sqrt N\rceil\),
+\(h=\lfloor\sqrt{\lgx N}/3\rfloor\).
+Except at \(O(N^{13/18+o(1)})\) integers \(L\in[N,2N)\),
+there is an integer vector \(z\) supported in \([0,10d)\)
+such that
+\[
+  \sum_i z_i x_i=0,\qquad
+  \sum_i z_i C_i(L+r)=u_*\quad(0\le r\le h),\qquad
+        2^{-O(d)}\le u_*<1/2,\qquad \|z\|_\infty\le2^{O(d)}.
+\]
+At all these nonexceptional lengths, the following counts
+of distinct positive pairs in \eqref{eq:force} are attainable:
+\[
+\begin{array}{c|c}
+    \mbox{allowed starts}& \mbox{number of pairs at least}\\ \hline
+    [0,L]    & 2^{\lgx x_L-o(L)}\\
+    {[0,18L]} & 2^{6L-o(L)} .
+\end{array}
+\]
+The common support size and coefficient bit lengths are
+\(O(\sqrt{L(h+1)})\).
+\end{theorem}
+
+\subsection{A short vector preserving the total target}
+
+Write \(\epsilon_i\) for the indicator of \(B\) at the actual
+position \(i\), \(A_i=195+16\epsilon_i\),
+\(p_i=81\cdot3^{\epsilon_i}\), \(q_i=64\cdot2^{\epsilon_i}\).
+Use \(B_i=b_{i+L}-b_i\) as before, and use the terminal rows
+\(R_{r,i}\) of Lemma~\ref{lem:force-kernel} starting at \(L\).
+Thus \(R_{0,i}=A_{i+L}\).
+We first show that, outside the stated exceptional set,
+\begin{equation}\label{eq:force-rank}
+    (s^{-B_i} A_i)_{0\le i<d}\ \notin\
+       \operatorname{span}_{\mathbb Q}
+           \{(R_{r,i})_{0\le i<d}:0\le r\le h\}.
+\end{equation}
+
+Suppose that inclusion holds. Each terminal word of \(h+1\)
+letters beginning at \(L+i\) now determines the value of
+\(s^{-B_i} A_i\) via the same linear functional.
+This value determines \(B_i\) and the initial letter \(w_i\),
+since both possible \(A_i\) are odd and distinct.
+The range of the \(B_i\)'s has at most \(2^{h+1}\) values,
+all consecutive by unit shifts. Multiply the functional by
+\(s^{\min B_i}\). Its values on the observed columns now come
+from a list of at most \(2^{h+2}\) possibilities independent
+of \(L\).
+
+A basis of \(k\le h+1\) observed terminal columns and their
+normalized values determine the functional on the span of
+all observed columns. Extend this rule to a function from all
+terminal words of length \(h+1\) to initial letters by using
+\(A\) outside the span and where the value has no decoding.
+There are at most
+\[
+    \sum_{k=0}^{h+1} 2^{(2h+3)k}\le 2^{(2h+4)(h+1)}
+\]
+such rules. If the same rule works for lengths \(L,L+p\)
+with \(0<p\le d/2\), then the initial word of length \(d\)
+has period \(p\), by comparing identical terminal positions.
+The fixed point \(y\) of its length-\(p\) prefix lies in
+\([-4,0]\) and has odd denominator dividing \(P_p-D_p\).
+Repeatedly following this prefix from \(y\) keeps every
+intermediate value in \(\mathbb Z[1/(P_p-D_p)]\).
+Indeed a partial prefix has an odd slope numerator, so a
+power of two in a reduced denominator would persist through
+the rest of that period. Subtracting from the actual path
+at length \(d\) gives
+\[
+         2^{6d}\le (P_p-D_p)(x_0-y)
+                     \le 3^{5p}(x_0+4),
+\]
+impossible for large \(N\). Each rule thus works for
+\(O(N/d)\) lengths, proving \eqref{eq:force-rank}
+outside \(O(N^{13/18+o(1)})\) exceptions.
+
+At a remaining length, take an integer vector \(g\) killing
+all terminal rows \(0,\ldots,h\), with
+\(\sum_i g_i s^{-B_i} A_i\ne0\).
+It can be taken of norm \(2^{O((h+1)^2)}\) or less:
+multiply row \(r\) by \(3^r\), select independent rows and
+adjoin the initial row in \eqref{eq:force-rank}.
+On a nonsingular square minor take the cofactors of that
+last row. The terminal entries are bounded by \(211\cdot 3^h\),
+giving the asserted bound.
+
+Put \(m=\min_{i<d}B_i,\ M=\max_{i<d}B_i,\ \Phi=2^M/3^m\)
+and form the integral vector
+\[
+   w=\sum_{i<d} k_i(-p_i{\bf e}_i+q_i{\bf e}_{i+1}),
+   \qquad
+   k_i=3^{1-\epsilon_i}3^{B_i-m}2^{M-B_i}g_i .
+\]
+Its boundary sum is
+\[
+  b=\sum_i w_i x_i=\Phi\sum_{i<d} g_i s^{-B_i}A_i\ne0 ,
+\]
+using \(q_i x_{i+1}-p_i x_i=3^{\epsilon_i-1}A_i\).
+Both \(|b|\) and \(\|w\|_\infty\) are at most \(2^{3d}\)
+for large \(N\). In contrast, the total at every requested
+length vanishes:
+\[
+             \sum_i w_i (x_i+C_i(L+r))=0 .
+\]
+Indeed multiplying coordinate \(j\) by \(s^{B_j}\)
+turns edge \(i\) into
+\[
+      243\Phi g_i(-{\bf e}_i+
+                      \lambda^{-1}s^{\epsilon_{i+L}}{\bf e}_{i+1}),
+\]
+by \(B_{i+1}-B_i=\epsilon_{i+L}-\epsilon_i\).
+At \(r=0\) its contribution to the total is
+\(\lambda^{-L}\Phi g_iR_{0,i}\), by the terminal letter map.
+At each step \(r\) to \(r+1\) its contribution to the change
+is \(\lambda^{-L-r}\Phi g_i(-R_{r,i}+\lambda^{-1}R_{r+1,i})\).
+Summation proves the claim.
+
+\subsection{Producing a small nonzero total}
+
+Let \(D'=10d\), \(H=\max(h,32)\) and \(a=D'-2H\).
+Use the two vectors of Lemma~\ref{lem:force-kernel}
+on the terminal words at \(L\) and \(L+a\).
+Place their entries at the beginning and end of \([0,D')\),
+respectively, padding with zeros. Both kill all terminal
+rows \(r<h\). With \(V_j=S_{[L,L+j)}\), their scalar products
+with \(V\) are \(F_0\) and \(V_a F_1\), where each local
+\(F_i\) is nonzero, has magnitude at most \(2^{5H}\),
+denominator dividing \(2^{14H}\), and reduced numerator of
+magnitude at most \(2^{19H}\).
+
+Let \(\gamma\) be the positive generator of the additive
+group spanned by \(F_0,V_a F_1\).
+Both are dyadic with denominator dividing \(2^{7D'}\).
+The odd part of the numerator of \(\gamma\) divides that of
+\(F_0\), and \(v_2(\gamma)\le v_2(V_a F_1)\le-6a+19H\).
+Consequently
+\[
+     2^{-7D'}\le \gamma\le 2^{38H-6a}.
+\]
+After clearing the common denominator, the two integers
+have magnitude at most \(2^{9D'}\). The extended Euclidean
+algorithm therefore gives a linear combination \(f\) of the
+two padded vectors, of norm at most \(2^{10D'}\), with
+\(\sum f_jV_j=\gamma\).
+
+Recompute \(m,M,\Phi\) over \(0\le j<D'\) and set
+\(v_j=f_j3^{B_j-m}2^{M-B_j}\).
+The total \(Z=\sum_j v_j(x_j+C_j(L+r))\) is independent
+of \(r\) by the same increment equations. As in
+Lemma~\ref{lem:force-move} it satisfies
+\[
+     Z=\lambda^{-L}\Phi\left(\xi\gamma-\sum f_j e_j\right),
+\quad x_L\le\xi\le x_L+4,\quad 0\le e_j\le4 .
+\]
+Here \(1\le\Phi/s^{B_0}\le3^{D'}\), so
+\(1\le\lambda^{-L}\Phi\xi\le 3^{D'}(x_0+8)\).
+The error is bounded by \(\lambda^{-L}2^{O(D')}\).
+Since \(H=o(d)\), \(D'=o(L)\), these bounds give
+\[
+                    2^{-7D'-1}\le Z<2^{-4D'} .
+\]
+Reverse \(w\) if needed to have \(b>0\).
+Put \(t_v=\sum_j v_jx_j\) and \(z=bv-t_v w\).
+Then \(z\) has zero boundary sum, with positive common
+translation \(u_*=bZ<1/2\). The coefficient bound follows
+from \(x_j\le2^{D'}x_0\) on the support.
+
+\subsection{Counting the positive pairs}
+
+Take the disjoint sets of starts in the proof of
+Theorem~\ref{thm:force}, with \(R=\lceil\sqrt{LH}\rceil\).
+For the shorter support replace the upper height there by
+\(\lgx x_L-R-9H-4\). All sets fit since
+\(x_{L-2H}\ge 2^{-2H}x_L\).
+Thus \(Rn=\lgx x_L-o(L)\) or \(6L-o(L)\), respectively.
+Overlap of the new vector with these sets is harmless.
+The digit vectors alone still have distinct integer parts.
+Group their translation sums in half-open intervals of
+length \(u_*\). At most \(2^{o(L)}\) such intervals meet
+the range, by \(|u|\le n2^{R+7H}\) and \(u_*\ge2^{-O(d)}\).
+In a largest class subtract the member of least integer
+part from every other, then add the zero-boundary vector.
+All integer parts remain distinct and positive, and all
+translations lie in \((0,2u_*)\).
+This gives the stated counts and completes the proof.
+\hfill\(\square\)

@@ -1,0 +1,116 @@
+\section{Coverage by earlier factors and local complexity}
+\label{sec:uvbounds}
+
+For the word \(FV\) as in Section~\ref{sec:uvcost}, put
+\(a=|F|\) and \(T=|V|\). A copy compares two factors in
+\(V\) of the same length and Hamming distance at most \(k\),
+the later interval being the target. The starts are distinct
+but the intervals may overlap. For a set of letter positions
+extend \(E,W,H\) by additivity. Put
+\[
+     \lambda_*=7+10\lgx3,\qquad
+     \kappa_b=\frac b{b+\lambda_*}.
+\]
+Use \(b=6\) in general and \(b=13/2\) if \(V\) has no AA.
+
+\begin{theorem}\label{thm:uvcoverage}
+If \(B\) is the union of the targets of at most \(m\) copies,
+and \(S=V\setminus B\) denotes the remaining positions, then
+uniformly for fixed \(m,k\),
+\[
+ E(B)\le E(F)+2W(F)+E(S)+2W(S)+o_{m,k}(N),\qquad
+ |S|\ge\kappa_bT-(1-\kappa_b)a-o_{m,k}(N).
+\]
+The conclusions also hold for the union of the targets of
+\emph{all} copies of lengths at least \(\tau T\), for any fixed
+\(\tau>0\), with errors depending on \(\tau,k\).
+\end{theorem}
+
+\begin{proof}
+Use the following bounded parsing argument as in the
+companion work on repeated factors. First split each comparison
+at all mismatches, losing at most \(mk\) covered positions.
+For fixed \(\gamma>0\) multiply each remaining displacement
+\(p\) by \(\lceil\gamma N/p\rceil\), shortening its target at
+the left by the increase, or discarding the target if exhausted.
+The retained target still agrees with its source by iterating
+the equality. The extra loss is at most \(m(k+1)\gamma N\).
+
+Cut \(V\) at the retained target endpoints and its two ends.
+Close the cuts under forward translation by all new
+displacements while inside \(V\). There are boundedly many
+cuts, since a chain of translations has length at most
+\(1/\gamma\). Every elementary interval in a retained target
+can be shifted to an earlier interval without an interior
+cut, since such a cut would translate to its interior.
+Repeat until reaching an interval in the complement. Refine
+the complement at the endpoints of these final images and
+pull the resulting subdivisions back to the elementary
+intervals. The number of pieces remains bounded and every
+piece occurs in the enlarged complement.
+
+Apply Theorem~\ref{thm:uvcost}, bounding the sum of costs of
+distinct pieces by the cost of that enlarged complement.
+Taking limits first in \(N\), then as \(\gamma\to0\), gives
+\(E(FV)\le2H(F)+2H(S)+o_{m,k}(N)\). Rearrangement proves
+the first inequality. For the second use
+\(E(B)\ge b|B|-O(m)\), by the absence of AA when \(b=13/2\),
+and the pointwise upper bound \(E+2W\le\lambda_*\) per letter.
+
+For all long targets take an inclusion-minimal subfamily
+with the same union. No position is in three selected
+intervals, since among three intersecting intervals the
+one with neither extreme endpoint is redundant, or one
+of the intervals contains another. Thus at most \(2/\tau\)
+are selected.
+\end{proof}
+
+Let \(p_V(n)\) count the distinct length-\(n\) factors in \(V\).
+
+\begin{corollary}\label{cor:uvfraction}
+For each fixed \(0<\tau\le1\) and \(\tau T\le n\le T\),
+\[
+ p_V(n)\ge\min\{T-n+1,\ \kappa_b T-(1-\kappa_b)a-o_\tau(N)\}.
+\]
+In fact the same lower bound holds for the number of starts
+whose length-\(n\) factor has Hamming distance greater than
+\(k\) from every earlier one, for fixed \(k\) with corresponding
+error dependence.
+\end{corollary}
+
+\begin{proof}
+The targets of all length-\(n\) copies have one start for
+each failure of the distance test. If there are \(q>0\)
+such starts their union contains at least \(q+n-1\)
+positions. Therefore the number passing is at least
+\(T-|B|\). If there are none, every start passes.
+For \(k=0\) the count is exactly \(p_V(n)\).
+\end{proof}
+
+\begin{theorem}\label{thm:uvfinite}
+For fixed \(A\ge1\), if \(a\le An\) and
+\(T=\lceil8.62A\rceil n\), then \(p_V(n)>An\) for all
+sufficiently large \(n\). In particular, on an infinite
+exceptional two-state tail \(w\),
+\[
+                 \lim_{n\to\infty}p_w(n)/n=\infty .
+\]
+For the first \(T\) letters of such a tail, at any lengths
+\(n\ge\tau T\), \(n\le T\), the number of starts passing the
+distance test is at least
+\[
+      \min\{T-n+1,\ (\kappa_{13/2}-o_{\tau,k}(1))T\},
+                 \qquad \kappa_{13/2}>0.22146 .
+\]
+In particular, for large \(T\) no two factors there of
+length at least \(0.77854T\) can differ in only \(k\) or
+fewer positions.
+\end{theorem}
+\begin{proof}
+Use Corollary~\ref{cor:uvfraction} with \(b=6\) and
+\(8.62>2/\kappa_6-1=1+2\lambda_*/6\).
+For an infinite tail the starting index is fixed and the
+tail excludes AA. This gives both remaining estimates.
+The constants use \(\lgx3<1.58497\), as checked in
+\texttt{check\_uvcost.py}.
+\end{proof}

@@ -1,0 +1,167 @@
+\section{A height bound proportional to the whole concatenation}
+\label{sec:plane}
+
+Let \(U,V\) be nonempty words of lengths \(u\le D\),
+respectively. A cell denotes one occurrence of either word.
+Put \(\rho=\lgx3\). For any word \(W\) put
+\[
+ E(W)=\lgx D_W,\quad J(W)=\log_3 P_W,\quad
+ W^*(W)=\rho J(W),\quad G(W)=W^*(W)-E(W).
+\]
+Each letter has \(1.056 E<W^*<1.133E\).
+For an exponent pair \(s\) use the same four functions on the
+word \(U^{s_1}V^{s_2}\). Put \(m^s=m_U^{s_1}m_V^{s_2}\).
+
+\begin{theorem}\label{thm:plane}
+Suppose a legal concatenation of \(q\) copies chosen freely
+from \(U,V\) has total length \(N\) in the original blocks.
+For all sufficiently large \(D\), if
+\[
+        N\ge512D,\qquad q\le K=\lfloor D^{1/4}/\lgx D\rfloor ,
+\]
+then its positive input satisfies \(x_0>2^N\).
+The threshold is uniform in both words and all choices.
+\end{theorem}
+
+\begin{proof}
+Center the first map at its fixed point by using
+\[
+ H=P_U-D_U,\quad Z(x)=Hx+t_U,\qquad
+ B=Hc_V-(1-m_V)t_U .
+\]
+For any legal cell \(L=U,V\) with input \(x\) and output \(x'\),
+\[
+       Z(x)+B{\bf1}_{L=V}=m_L Z(x').
+\]
+Here \(H\ge P_U/5\) since \(m_U\le64/81\),
+\(|B|\le8P_U\), and \(P_V B\) is integral.
+Let \(s_i\) be the pair of cell counts before cell \(i\),
+numbered from zero, including \(s_q\) for the final boundary.
+Set
+\[
+ F(X,Y)=\sum_{i<q:L_i=V} X^{s_{i,1}}Y^{s_{i,2}} .
+\]
+At the actual inverse slopes we have
+\[
+       Z(x_0)+B F(m_U,m_V)=m^{s_q}Z(x_N).
+\]
+This has binary order at least \(6N\) and real value at
+least \(H x_0\), since \(m^{s_q}x_N\ge x_0\).
+
+\paragraph{Two independent formal variables.}
+Set \(R=4.95N\). Suppose first that the hypothesis on short
+relations in Lemma~\ref{lem:two-word-gap} holds.
+Use an integer polynomial \(A\) supported in
+\[
+ \mathcal T=\{s\in\mathbb Z_{\ge0}^2: W^*(s)\le R,\ s_1\le 3K\}.
+\]
+In \(AF\) set to zero every coefficient with
+\[
+                         W^*(s)>R,\qquad E(s)<6N .
+\]
+These are homogeneous linear equations in \(L=|\mathcal T|\)
+unknowns. Put
+\(\Lambda=(6+14/512)\,1.133/4.95\).
+The number of equations divided by \(L\) is less than
+\(\Lambda^2-1<0.91\).
+Indeed the unit squares in the positive directions based at the lattice points of
+\(\mathcal T\) cover the corresponding planar region
+\(\mathcal R\) with real nonnegative coordinates.
+The squares for both the support and all required equations
+lie in \(\Lambda\mathcal R\), up to their boundaries.
+For the weight constraint use \(W^*<1.133E\)
+away from the origin and \(E<6N+14D\).
+For the horizontal constraint the largest first coordinate
+is at most \(3K+q+1\le3\Lambda K\).
+The support points and the required equations are disjoint.
+Comparing the areas proves the count.
+
+Each equation sums at most \(q\le K\) different entries.
+Two vectors with entries in \([0,K^{12}]\cap\mathbb Z\)
+agree on every equation, since
+\((1+K^{12})^L>(1+K^{13})^{.91L}\) for large \(K\).
+Take their nonzero difference as the coefficients of \(A\).
+The degrees are at most \(3K\) and \(R/(6D)<K\), respectively.
+Write \(AF=L_0+L_1\) by separating the terms with
+\(W^*\le R\) from the remainder. Put
+\[
+                y=Z(x_0) A(m_U,m_V)+B L_0(m_U,m_V).
+\]
+Since \(E\ge6N\) on the remainder, \(v_2(y)\ge6N\).
+An odd common denominator is
+\(3^{\lfloor R/\rho\rfloor}P_V\).
+
+It is essential that \(y\ne0\). Write
+\(M=\max_s |A_s|m^s\), with \(A_s\) the coefficients of \(A\).
+Every contributing pair \(s,s_i\) in \(L_1\) has
+\(E(s_i)\ge6N-R\), so \(G(s_i)>.05N\).
+Thus \(|L_1(m_U,m_V)|\le (3K+1)^2 K M2^{-.05N}\).
+By Lemma~\ref{lem:two-word-gap} the full product
+\(A(m_U,m_V)m^{s_q}Z(x_N)\) has magnitude at least
+\(M2^{-o(D)} H x_0\). Subtracting \(B L_1\) leaves a nonzero
+value, as required.
+
+\paragraph{A short relation between the two slopes.}
+In the other case there are coprime \(0\le a\le3K,\ 1\le b\le3K\)
+such that \(m_U^b/m_V^a\) has reduced numerator and denominator
+at most \(K^{12}\). Indeed the \(m_V\) exponent cannot
+occur alone by its size. If both exponents occur, they must
+have opposite signs. The case \(a=0\) is allowed when
+\(m_U\) itself has small height. Dividing out a common factor can only
+decrease the height. Thus
+\[
+ |bE(U)-aE(V)|\le12\lgx K,\qquad
+ |bJ(U)-aJ(V)|\le12\lgx K .
+\]
+Let \(e,f\) be the nearest integers to \(E(V)/b,J(V)/b\),
+respectively. Write \(z=2^e3^{-f}\) and
+\[
+          m_U=z^a r_U,\qquad m_V=z^b r_V .
+\]
+The exponents of two and three in \(r_U,r_V\) are \(O(K)\),
+including their signs. Also \(e\gg D/K\) and
+\(1.055<\rho f/e<1.134\) for large \(D\).
+Put \(l_i=a s_{i,1}+b s_{i,2}\) and replace \(F\) by
+\[
+     F_*(X)=\sum_{i<q:L_i=V} r_U^{s_{i,1}}r_V^{s_{i,2}}X^{l_i}.
+\]
+Then \(F_*(z)=F(m_U,m_V)\). Even when \(a=0\), the
+indices \(l_i\) increase strictly between successive V's. A common multiplier \(6^{O(K^2)}\)
+makes all coefficients integral of magnitude at most \(2^{O(K^2)}\).
+
+Choose a nonzero integral \(A_*(X)\) of degree at most
+\(d=\lfloor R/(\rho f)\rfloor=O(K^2)\) so that in \(A_*F_*\)
+all coefficients with \(\rho f l>R,\ el<6N\) vanish.
+There are fewer than \(.5(d+1)\) equations, since
+\(6N/(e(d+1))<6(1.134)/4.95\), and \(d+1>100\) by \(\rho f<8D\).
+After the common multiplication each equation has sum
+of absolute coefficients at most \(B_*=2^{O(K^2)}\), taken
+integral. The same pigeonhole argument, now with digits
+\(0,\ldots,4B_*\), gives coefficients of magnitude at most
+\(4B_*\), since \(1+8B_*^2<(1+4B_*)^2\).
+The least nonzero term dominates all later ones at \(z\):
+\(\rho f-e\gg D/K\) while \(K^2=o(D/K)\).
+Hence \(|A_*(z)|\) is at least half the largest term in
+absolute value.
+
+Use \(L_0,L_1\) for the two parts of \(A_*F_*\) cut at
+\(\rho f l=R\). In a term of \(L_1\) from a monomial
+of \(A_*\) and a prefix \(s_i\), we have
+\(E(s_i)\ge6N-R-O(K^2)\), and hence again \(G(s_i)>.05N\).
+This proves nonvanishing of
+\(y=Z(x_0)A_*(z)+B L_0(z)\) by the same tail comparison.
+The binary order is at least \(6N-O(K^2)\), and the odd
+part of its reduced denominator is at most
+\(2^{R+W^*(V)+O(K^2)}\). Indeed the exponent errors of all
+prefixes are \(O(K^2)\), and \(fl\le R/\rho\) in the truncation.
+
+\paragraph{Conclusion.}
+In both cases \(|y|\le(x_0+4)P_U2^{o(D)}\), by summing the
+terms in the truncation. The nonzero rational with the
+displayed binary order and odd denominator thus gives
+\[
+ \lgx(x_0+4)\ge6N-R-W^*(U)-W^*(V)-o(D)
+             \ge 1.05N-15.85D-o(D).
+\]
+Since \(N\ge512D\), the assertion follows.
+\end{proof}

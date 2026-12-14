@@ -1,0 +1,89 @@
+\subsection{Why the order of the recurrence conditions matters}
+\label{sec:separate29}
+
+The following constructions concern symbolic words only.
+For a root \(p\) let \(t_{p,j}\) be the supremum of the hit
+depths at \(j\), with zero for an empty set. Put
+\[
+      M_p(T)=\#\{j:p<j<T,\ j+t_{p,j}\ge T\}.
+\]
+
+\begin{proposition}\label{prop:separate29}
+There are two infinite words with the following properties.
+\begin{enumerate}
+\item In the first, for each \(k\) some root has infinitely
+many hits of depth \(k\), but for each fixed root all depths
+are bounded.
+\item In the second, the single root \(p=1\) has infinitely
+many hits of every depth, but \(M_p(T)\le1\) eventually for
+each fixed root \(p\), including this one.
+\end{enumerate}
+In both examples each letter has frequency \(1/2\),
+the longest run through position \(N\) is \(O(\sqrt N)\),
+the factor complexity is \(O(n^2)\), and for each fixed root
+\[
+          \sum_{p<j<N}t_{p,j}=O_p(\sqrt N\lgx(2N)).
+\]
+\end{proposition}
+\begin{proof}
+Use \((e_*,u_*)=(0,-1)\) or \((7,5)\), respectively.
+Write \(h_k=H_k(A^\infty)\). Construct the concatenation
+of \(B^{r_i}A^{s_i}\), starting at \(i=1\), with
+\(s_i\in\{r_i,r_i+1\}\). Let \(j_i\) be the first A
+of this pair of runs. Put \(k_i=1+\lfloor\log_{128}i\rfloor\).
+Choose \(r_i\) in
+\([16i,16i+27M_{k_i+1})\) so that
+\[
+ E_{j_i}\equiv e_*+21\bmod27,\qquad
+ J_{j_i}\equiv u_*+h_{k_i+1}+M_{k_i}\bmod M_{k_i+1}.
+\]
+This is possible by the Chinese remainder theorem, since
+the B increments seven and five are invertible in the two
+respective moduli. Both choices of \(s_i\) supply enough
+A's to test depth \(k_i+1\).
+
+We choose the length \(s_i\) to make all individual depths
+finite, even at the early markers. Set
+\(a_i=\lfloor6r_i/7\rfloor\). Since \(M_{k_i+1}\le4096i\),
+we have \(J_{j_i}<2^{21}i^2<M_{a_i}\).
+There can therefore be at most one earlier root \(p\) with
+a hit of depth \(a_i\), because \(J_p\) must lie in a single
+residue class modulo \(M_{a_i}\). If there is such a root,
+prevent the congruence
+\[
+    n_{j_i}\equiv(49/127)3^{J_{j_i}-J_p}-27/115
+                           \pmod {2^{6r_i+6}},
+\]
+where \(n_{j_i}\) means the normalized input residue read
+from the following letters. The choices \(A^{r_i}B\)
+and \(A^{r_i}A\) have distinct residues at this precision.
+The distinct A and B input classes modulo 64 are first
+multiplied by \(2^{6r_i}\) and an odd unit under inversion
+of the common prefix. Thus a choice preventing the congruence
+exists, regardless of later letters. In the absence of a
+candidate take \(s_i=r_i\).
+
+For each fixed \(k\), all sufficiently late BA positions
+\(j_i\) now have target phase \((e_*,u_*)\) modulo \(G_k\).
+The first word contains arbitrarily long B runs, so earlier
+BB roots attain every phase of each fixed \(G_k\), since
+\((7,5)\) generates it. But no \(J_p\) can equal \(-1\).
+For any fixed \(J_p\ne u_*\), taking \(k\) with
+\(M_k>|J_p-u_*|\) bounds all late depths, and the early
+ones are finite by construction. In the second word only
+\(p=1\) has \(J_p=u_*\), and the congruences give exactly
+\(t_{1,j_i}=k_i\) for every \(i\).
+
+Since \(r_i,s_i\asymp i\), we have \(j_i\asymp i^2\)
+and successive BA positions have gaps at least \(16i\).
+The claimed bound on the sum follows, and the intervals
+at each fixed root are eventually disjoint. The two counts
+of letters in a prefix of length \(N\) differ by \(O(\sqrt N)\).
+The bounds on run lengths also follow immediately. Beyond
+the first \(O(n^2)\) letters each length-\(n\) factor sees
+at most one change of letter, giving the complexity bound.
+\end{proof}
+
+These words do not furnish a positive integer realization.
+They distinguish recurrence at a fixed root from overlap
+of many depths at one level.

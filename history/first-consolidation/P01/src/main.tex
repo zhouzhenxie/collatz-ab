@@ -1,0 +1,139 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp additive uniqueness on expanding affine paths
+and two Collatz parity blocks}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\title[Additive uniqueness on affine paths]{Sharp additive uniqueness on
+expanding affine paths and two Collatz parity blocks}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\begin{abstract}
+Consider a path obtained by successively applying maps from a finite family
+\(x\mapsto(p_s x+t_s)/d_s\) with \(p_s>d_s\ge1\). If each numerator is
+coprime to every denominator, then the states above a uniform, effective
+threshold form a \(B_h\) set for \(h<\min_s(p_s+d_s)\).
+At the critical order every high collision comes from two uses of the same
+minimizing map. The proof combines a gap for sparse prefix-product sums
+with a sharp bound on balanced relations in a compound sequence. For two
+branches with different fixed points we also determine the least order
+realizing each constant difference. For the shortcut Collatz blocks \(OOOOEE\) and
+\(OOOOOEE\), the critical order is \(145\). The first bounded nonzero
+difference between high equal-length sums occurs at order \(2147\) and
+has magnitude \(3888\). Two certified computations establish six-term
+uniqueness on every positive integer path, including its smallest states.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Take two finite multisets of states from a single path. How many terms
+are needed before their sums can agree? The answer depends on both the
+slopes of the steps and their translations. For example, using one map
+\(x\mapsto(px+t)/d\) on two consecutive edges gives
+\[
+                p x_0+d x_2=(p+d)x_1 .
+\]
+When a different map may be chosen at each step, could a long word
+produce a shorter relation? For expanding rational slopes satisfying a
+cross-coprimality condition the answer, uniformly at large heights, is no.
+We allow repeated terms throughout. A \(B_h\) set is one in which the sum
+determines the multiset of \(h\) summands.
+
+Section~\ref{sec:effective-gap} gives a finite enumeration of all exact
+relations of prescribed coefficient size at large heights. Its starting
+point is a gap for nonzero signed sums of prefix slopes.
+Section~\ref{sec:flow} determines the smallest balanced relation among
+those slopes and classifies the equality case. These two arguments give
+the sharp threshold for affine paths. They apply to paths of arbitrary
+finite length, with arbitrary gaps between observations. The thresholds
+depend on the maps and the order. An infinite path, when one exists,
+inherits the assertions on all its finite selections.
+
+Our application, in Section~\ref{sec:collatz}, concerns boundaries of
+two positive-integer Collatz blocks. All \(144\)-term sums of sufficiently
+high boundaries have unique representations on each path. At \(145\)
+there are arbitrarily high equalities. Distinct numerical sums continue
+to be separated by a positive fraction of the least participating state
+through order \(2146\). We also describe how the permissible number of
+terms grows when the multiplicity of each observation is capped.
+The appendices give finite certificates at low heights. In particular,
+all six-term sums have unique representations on each positive path,
+and every path of at most sixteen blocks has the same property through
+order \(24\). We also classify all balanced equalities through order
+\(144\) that have exactly three participating boundaries after cancellation.
+Any seven-term equality between different multisets must use its largest
+participating boundary exactly once after cancellation and must involve
+at least nine distinct boundaries.
+
+\input{related}
+\input{gap}
+\input{flow}
+\input{two_branches}
+\input{net_mass}
+\input{collatz}
+\input{cap_tradeoff}
+\input{distinct}
+
+\section{Remaining questions}\label{sec:open}
+The critical order at large heights is explicit. At all positive heights
+the first failure is at most \(25\), as the three boundaries
+\(479,911,1154\) show. The certified bounds leave its value in \([7,25]\).
+A counterexample of order at most \(24\), after common terms are
+cancelled, would have to span at least seventeen blocks.
+At order seven the remaining possibilities use nine to fourteen
+different boundaries, with the largest occurring once.
+A finite
+decision procedure exists for each remaining order. To see this, fix
+\(h\le24\), normalize a signed sum of slopes at the latest participating
+boundary, and build it backwards. Every partially built suffix has
+nonzero slope. Indeed, after normalization at its earliest observation, all terms
+following the first are divisible by \(81\) in \(\mathbb Z_{(3)}\),
+whereas the first coefficient has magnitude at most \(h\). If the
+current latest-normalized sum is \(u\ne0\), a gap of \(k\) blocks
+to the next earlier point leaves a total earlier contribution of
+absolute value at most \(2h(64/81)^k\). For all sufficiently large \(k\)
+this is at most \(|u|/2\). Enumerate the remaining gaps and continue,
+for at most \(2h\) observations. The finite tree gives a positive
+lower bound for the absolute latest-normalized slope sum. Backward
+substitution as in \eqref{eq:gap-shadow} now bounds the latest
+boundary of every putative equality. All paths up to this bound can
+be checked directly. Obtaining a practical bound at the unresolved
+orders remains a computational problem.
+
+The original dynamical question asks whether a positive integer can
+follow these two blocks forever. Every finite word has infinitely many
+legal starts. The results proved here apply to every finite word and
+impose necessary conditions on a hypothetical infinite path. The
+existence of such a path remains open in this work.
+
+\appendix
+\input{b4_appendix}
+\input{short_spans}
+\input{b5}
+\input{b6}
+\input{three_points}
+\input{b7}
+\section*{Computational tools and AI methodology}
+OpenAI Codex was used for the mathematical exploration, development
+and internal review of proofs, literature search, implementation of
+verifiers, and preparation of this manuscript. Separate agent tasks
+derived the main lower bounds and checked their sharpness constructions.
+The Python and C++ programs, deterministic comparison outputs and replay
+instructions accompany the TeX sources. The two traversals for the eight-boundary certificate
+share a grid builder. The second checks its own grid inclusions.
+The recorded internal proof
+reviews were conducted by AI agents. The finite computations
+cover the stated ranges only.
+
+\input{references}
+\end{document}

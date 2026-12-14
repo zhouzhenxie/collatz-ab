@@ -1,0 +1,111 @@
+\section{Six-term uniqueness on unrestricted spans}\label{sec:b6}
+
+\begin{theorem}
+The boundary values of every finite positive integer \(A/B\) path
+form a \(B_6\) set. The same holds for the boundary values of an
+infinite positive path if one exists.
+\end{theorem}
+
+\begin{proof}
+The preceding results exclude any nontrivial equality that reduces by
+cancellation to order at most five, or whose surviving span is at
+most sixteen. For the remaining case, $h=6$ and the span is at
+least seventeen. The inverse estimate of Section~\ref{sec:b5}
+gives $|\Gamma|m_{17}\le6(65/17)<24$, so
+$|\Gamma|<24/m_{17}<2^{-89}$. Given a suffix whose current
+slope sum in its earliest coordinates is $y$, write $p,n$ for the
+positive and negative masses still to be placed before it.
+Their contributions $s$ in the same coordinates must satisfy
+$|y+s|<2^{-89}$. The following finite enclosures test this
+condition before exploring possible gaps.
+
+Let $S_{p,n}$ consist of all earlier contributions with these
+masses, ignoring arithmetic constraints and allowing arbitrary
+gaps. Each contribution is the sum of the earlier coefficients
+weighted by inverse slopes to the current observation. A family of finite
+unions of intervals $C_{p,n}$ contains $S_{p,n}$ if
+$0\in C_{0,0}$ and, for $q\in\{64/81,128/243\}$,
+\[
+ qC_{p,n}\subset C_{p,n},\qquad
+ q(c+C_{p-\max(0,c),n-\max(0,-c)})\subset C_{p,n}
+ \quad(-n\le c\le p,\ c\ne0).
+\]
+This is induction on the number of earlier blocks. At the input
+of the immediately preceding block, either no occupied time occurs
+or its coefficient is $c$. A larger enclosing union, including
+$0$ at every state, is admissible.
+
+Compute the unions in increasing $p+n$ on finite dyadic grids.
+For each $c\ne0$ round the endpoints of the indicated images
+outwards by exact integer division and include those intervals.
+Adjoin the images with $c=0$ repeatedly until inclusion holds,
+merging overlaps and optionally filling gaps of one grid cell.
+The process stops, since $q<1$ and all reachable endpoints lie
+in a bounded integer interval. The coarse grid has step $2^{-20}$
+and covers $p+n\le6$. A second family has steps $2^{-40}$,
+$2^{-35}$ and $2^{-27}$ at residual masses one, two and three.
+An enclosure for $y$ can be discarded whenever its negation
+enlarged by the tolerance misses either available union. Outside
+these mass ranges the ordinary remaining-mass bound suffices.
+
+For each query the integer implementation rounds the endpoints
+of the negated interval outwards on the relevant grid and extends
+each by a further grid step. Even the finest step $2^{-40}$
+exceeds the screening tolerance. The binary64 implementation
+allows at least as much padding. The sorted gap search and the
+complete short-span test are otherwise the same as for $B_5$. In particular the word order
+within each gap does not enter its slope, but the search retains
+both its length and its number of letters $B$.
+
+To check the first partitioning step exactly, fix a latest coefficient
+$c>0$ and try every nonzero integer $a$ in $[-6,6-c]$. With
+$p=6-c-\max(a,0)$ and $n=6-\max(-a,0)$, retain a gap slope
+$L=(81/64)^\ell(3/2)^b$ if
+\[
+  -p r-2^{-89}\le a+cL\le n r+2^{-89}.
+\]
+For either bound $r$ below, $nr-a\le6$. Since $c\ge1$ and
+$(81/64)^8>6+2^{-89}$, only
+$1\le\ell\le7$ and $0\le b\le\ell$ need testing.
+For $c=1,\ldots,6$ the counts of triples $(a,\ell,b)$ are
+$(100,38,15,6,0,0)$ for $r=13/16$ and $(97,37,14,5,0,0)$
+for $r=64/81$. These exact counts agree with the primary and
+fixed-point records, respectively. For $c=1$ each program assigns its
+triples by index modulo $128$, retaining empty partitions.
+Both test surviving terminal slopes $N/2^k$ by checking
+\mbox{$m_{17}|N|\le24\cdot 2^k$} exactly.
+
+The primary enumeration completed all $128$ first-edge partitions
+for latest coefficient $1$, and one full root for each latest
+coefficient $2$ through $6$. In these $133$ checkpoint records the
+verified node count sums to $16{,}902{,}039{,}298$, including
+$235{,}042{,}206$ exact rational refinements. This count includes exact terminal comparisons. No complete
+pattern of span at least $17$ passed the terminal test. The exported
+enclosure tables were independently checked by integer cross
+multiplication. All $340$ finite inclusions hold across the $38$
+tables, covering $28{,}801{,}624$ interval images. Specifically, for
+an inverse ratio $q=u/v$, a source interval $[a,b]/2^j$ and a
+target interval $[A,B]/2^k$, the checker verifies
+\[
+ v2^j A\le u2^k(a+c2^j)\le u2^k(b+c2^j)\le v2^j B .
+\]
+For each source interval it finds a single target interval satisfying
+these inequalities, including when $c=0$. It also checks membership
+of zero in every table. Thus the validity of the tables does not
+require the generation procedure to give the smallest possible cover.
+A separate fixed-point implementation completed its own $133$ partitions
+with integer rounding at every arithmetic step. It visited
+$14{,}525{,}575{,}592$ nodes, made $38{,}461{,}546$ exact intermediate
+refinements and $26{,}083{,}787$ exact terminal comparisons, and
+found no candidate. The two searches use different remaining-mass
+bounds and precisions. Both searches use the same independently audited interval
+tables, with different lookup procedures. In the supplementary
+directory \texttt{b6\_certificate/fixed}, \mbox{\texttt{python3 reproduce.py}}
+rebuilds and audits the tables, reruns every fixed-point partition
+and compares its full transcript with the archived counts.
+Together with the smaller-order and short-span results, this proves
+that the block boundaries of every finite positive integer path
+have unique six-term multiset sums.
+Any proposed relation on an infinite path would use a finite selection
+of its boundaries and would thus occur on a finite prefix.
+\end{proof}

@@ -1,0 +1,158 @@
+\section{Larger thresholds and a criterion from unbounded width}
+\label{sec:larger-forks}
+
+We use the continuation tree and the column states of
+Section~\ref{sec:dets}. A level of this tree includes every
+admissible word of that length, including words with no further
+extension. Let \(\sigma>0\) solve \(2^{-6\sigma}+2^{-7\sigma}=1\).
+
+\begin{theorem}\label{thm:larger-forks}
+Uniformly over the initial prefix,
+\[
+ F_{81,243}(5,N)\ll N^{\sigma+141/625},\qquad
+ F_{243,81}(8,N)\ll N^{2\sigma}.
+\]
+The exponents are below \(0.380\) and \(0.309\), respectively.
+At either threshold, a fixed prefix has at most countably many
+infinite admissible extensions, with at most \(2^{13}\)
+accumulation points in the product topology.
+
+For AB at threshold five, if the numbers of admissible
+extensions of a \emph{single fixed prefix} are unbounded as the
+length varies, some infinite extension has second row eventually
+zero. In particular this would give an infinite positive path.
+Every accumulation point in the AB assertion likewise has
+second row eventually zero.
+\end{theorem}
+
+The last assertion does not follow from unboundedness of the
+supremum over prefixes. The distinction matters since all
+implied constants in the two polynomial bounds are uniform.
+
+\begin{lemma}\label{lem:larger-core}
+Use the two pairs and thresholds of Theorem~\ref{thm:larger-forks}.
+Delete vertices missing a predecessor or a successor,
+simultaneously for twelve rounds, and call the remaining graph
+\(H\). In each case use the lifted graph with vertices
+\((u,h)\), \(u\in H,\ h\in\mathbb Z/16\mathbb Z\).
+On taking an edge, add 4 or 5 to \(h\) according to the
+destination letter. List the quadruples
+\[
+ \begin{gathered}
+ (u,a,b,h),\qquad 3^h(x_A-x_B)\equiv11\pmod {64},\\
+ u\longrightarrow a=(64,x_A,y_A),\qquad
+ u\longrightarrow b=(128,x_B,y_B).
+ \end{gathered}
+\]
+Both edges are in \(H\). Denote by \(R\) the lifted vertices
+from which any listed \((u,h)\) can be reached, and by \(E\)
+the ordinary vertices reachable from any listed \(b\).
+Reachability includes zero steps. Then
+\[
+\begin{array}{c|rrrrr}
+ &\#H&\mathrm{edges}&\mathrm{quadruples}&\#R&\#E\\\hline
+ AB&469&695&4&2040&53\\
+ BA&824&1389&10&3508&12
+\end{array}
+\]
+For each quadruple the vertex \((b,h+5)\) is outside \(R\).
+The ordinary vertices reachable from \(a\) that can also reach
+\(u\) induce a graph with at most one successor per letter.
+For AB these vertices all have second carry zero.
+For BA the graph on \(E\) also has at most one successor per letter.
+\end{lemma}
+\begin{proof}
+These finite claims are verified by \texttt{check\_forks.py}.
+After the twelve rounds the graph is unchanged by further
+deletion. For \(R\) start with the listed sources and close
+under predecessors in the lifted graph. For the return test
+intersect forward closure from \(a\) with backward closure
+from \(u\), both in \(H\). In lexicographic order of the
+quadruples the intersection sizes are respectively
+\[
+ (108,36,108,108),\qquad (324,0,1,324,108,2,324,0,324,108).
+\]
+Compare the number of internal successors at each vertex
+with the number of distinct destination letters.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:larger-forks}]
+At a split in column \(j\), choose an extension along each
+letter. Start there and take segments of binary cost at least
+\(L\ge6\). Write \(r_A,r_B\) for their least normalized
+inputs and \(z_A,z_B\) for the integers encoded by their top
+digits, restarting the positional weights at one. Then
+\[
+          3^{J_j}(z_A-z_B)\equiv r_A-r_B\pmod{2^L}.
+\]
+Indeed extending the common prefix by one of these segments
+adds \(D_j z\) to its least input, changing the state reached
+at \(j\) by \(3^{J_j}z\). The differences are odd since
+the two normalized input residues are 60 and 71 modulo 64.
+The digit rule modulo 64 now gives the listed congruence with
+\(h=J_j-f_0\bmod16\). The full congruence determines
+\(J_j\bmod 2^{L-2}\), by the order of three modulo \(2^L\).
+
+Fix the first 13 additional letters, trim the final 12 letters,
+and keep only prefixes extendible through the original endpoint.
+Short windows cost a constant. At each remaining split the
+preceding vertex and both successors lie in \(H\), since
+they have at least twelve steps available on both sides.
+Lemma~\ref{lem:larger-core} shows that the B child cannot split
+again. Hence the splits lie on a single path using A at each split.
+
+Choose the least \(L\ge6\) with \(2^{L-2}>5N\).
+Count splits of each quadruple separately. Discard the last
+\(L\) columns of the trimmed tree and those within \(L\)
+columns of the last occurrence of the quadruple, at a cost
+\(O(L)\). For every earlier occurrence use the A path toward
+the last such occurrence and any B path. Stop at the first
+cost at least \(L\). The A path lies in the return graph of
+the lemma and has at most \(2^{\sigma(L+6)}\) possibilities.
+Indeed the word determines its states, and the stopped words
+are disjoint cylinders of probability at least
+\(2^{-\sigma(L+6)}\) under the letter weights defining
+\(\sigma\). This also applies to the B path for BA.
+
+For AB use the matrix on \(E\) with edge weights
+\(3917/10000,3348/10000\) according to destination letter.
+With \(s=141/625\) these dominate \(64^{-s},128^{-s}\)
+by raising to power 625. Starting from the constant \(10^6\)
+and rounding each coordinate up after every matrix application,
+the maximum after 141 steps is 999580, checked in the same
+program. Thus the matrix power has maximum row sum below one.
+All finite paths from a fixed vertex have bounded total weight
+when summed over lengths, by grouping into blocks of 141.
+Each stopped path from the fixed B successor has weight at least
+\(2^{-s(L+6)}\), giving \(O(2^{sL})\) possibilities.
+
+Each pair of paths accounts for at most one split on the common
+path since \(J_j\) strictly increases in a range of length at
+most \(5N\). Multiplying the bounds and using that a finite
+binary tree has one more leaf than branching vertices proves
+the estimates, restoring the fixed margins at constant cost.
+
+For infinite extensions the same argument without the right
+trim gives at most one accumulation point for each choice of
+the first 13 letters. Indeed at each split between infinite
+extensions the B side contains just one such extension.
+Apart from these countably many isolated choices, there is
+at most one path always taking the A side at splits.
+An accumulation point must pass infinitely many such splits.
+For AB some quadruple then recurs infinitely often. Between
+successive occurrences the return test forces second carry zero
+throughout, including the source at the next occurrence.
+
+Finally suppose the finite level widths for one AB prefix are
+unbounded. At each step choose a child whose subtree still has
+unbounded level widths. This constructs an infinite path.
+Infinitely often the other child must extend for at least
+twelve further letters. Otherwise, from some point on,
+any word reaching a prescribed level in that subtree must agree
+with the path except possibly in its last twelve letters,
+contradicting unbounded width. At these splits past the left
+margin both successors lie in \(H\). The chosen path must take
+A since it leads to later splits of this kind. Repetition of a
+quadruple therefore forces the same zero tail, and
+Proposition~\ref{prop:carry} applied to the suffix gives the claim.
+\end{proof}

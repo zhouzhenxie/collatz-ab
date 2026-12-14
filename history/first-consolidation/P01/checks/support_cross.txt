@@ -1,0 +1,9 @@
+cross-check 8 bits 18 depth 3 gaps 6036
+1 28
+2 558
+3 20107
+4 615178
+5 14651526
+6 244950878
+7 735321225
+rechecked 20 near 0

@@ -1,0 +1,127 @@
+\input{style}
+\title{Constant translation sums for two Collatz blocks\\
+\large Periodic extensions and gaps between nonsingular Hankel orders}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study linear combinations of the normalized translations of two
+increasing Collatz blocks. Constancy over consecutive lengths is
+equivalent to a recurrence for a weighted letter sequence.
+For an integer vector supported on positions \(0,\ldots,D\) with both end
+coefficients nonzero, a run of \(h\) zero first differences forces
+a periodic extension of the observed word once
+\(h+D\ge (D+1)(D+2)/2\). For the resulting class of positive
+sequences with ratios in \(\{1,2/3\}\) and rational recurrence
+degree at most \(D\), the largest least period of the ratios has
+logarithm \((1/2+o(1))(D\log^2 D)^{1/3}\).
+On a hypothetical infinite positive path we derive lower bounds
+for the height of recurrence coefficients at consecutive nonsingular
+Hankel orders. A proportional gap between these orders, together
+with sublinear discrepancy in the letter count, forces a primitive
+integer vector of subexponential size whose translation sum first
+becomes nonzero at the next order.
+\end{abstract}
+
+\section{Introduction}
+An affine step \(x\mapsto S(x+c)\) has normalized translation \(c\).
+For each starting position \(i\) in a word of steps, write \(C_i(k)\)
+for this quantity after \(k\) steps. We ask when fixed coefficients
+\(z_i\) can make the sum \(U_z(k)=\sum_i z_i C_i(k)\) constant as
+the length \(k\) varies. The two blocks considered here each consist
+of a run of odd inputs followed by two even inputs in the shortcut
+Collatz map. The question concerns a restricted family of parity
+words. For the general arithmetic setting see Lagarias~\cite{Lagarias}.
+
+The first differences of \(U_z\) lead to a finite recurrence problem.
+Finding short recurrences for finite data is a classical problem in
+shift-register synthesis, as in Massey~\cite{Massey}. In the present
+setting the data are rational and a change of coordinates is needed
+to recover integer coefficients of the original sum. The two central
+questions are how long a recurrence can persist and how large those
+integer coefficients must be.
+
+Section~\ref{sec:identity} derives the difference identity that
+connects these questions. Section~\ref{sec:longkernel} starts with
+a constant sum on a finite interval. It bounds the size of an
+integer description of the translation on that interval, then
+uses a quadratic recurrence to extend its word periodically.
+Section~\ref{sec:sharp-period} determines the asymptotic period
+bound in the resulting recurrence class. Its construction has
+zero target and admits arbitrarily long finite realizations.
+Section~\ref{sec:normal} reverses the direction of the argument.
+Starting with a nonsingular Hankel determinant, we read off
+the first nonzero difference from the next nonsingular order.
+Section~\ref{sec:zero-normal} controls the size of the vector
+after returning to the original translations.
+
+The finite results allow the initial integer to depend on the
+word. The last two sections require one fixed positive integer
+supporting an infinite path. We neither establish existence of
+such a path nor rule it out.
+
+\section{Block translations and a recurrence identity}
+\label{sec:identity}
+\input{blocks}
+\input{identity}
+\input{kernels}
+\input{period}
+\input{normal}
+\input{zero}
+\section*{Scope of the conclusions}
+The periodicity threshold concerns a single vector over a number of
+lengths that may be quadratic in its span. The zero interval in
+Theorem~\ref{thm:zero-normal} has an endpoint determined by two
+successive Hankel orders. A gap proportional to the first order
+does not by itself reach the quadratic threshold. We have not
+proved that the required gaps and letter-count estimates occur
+simultaneously. The period construction also does not provide
+a fixed positive integer realizing an infinite periodic word.
+
+\clearpage
+\section*{Finite checks}
+The accompanying Python scripts use integer and rational arithmetic.
+They can be run with Python 3.10 or later, with assertions enabled,
+from a directory containing all four files.
+
+\begin{itemize}
+\item \texttt{check\_kernels.py} checks the translation identities
+on 252 finite legal examples. It enumerates the 1,096 binary words
+at the quadratic threshold for \(1\le D\le3\). Sixteen admit a
+recurrence with both end coefficients nonzero.
+\item \texttt{check\_period.py} checks the paired-letter
+construction with three choices of residue classes. The pairs
+of annihilator degree and least ratio period are
+\((34,60)\), \((74,210)\) and \((166,3080)\). It tests annihilation
+at every shift modulo the period, then computes the boundary sum
+and the first 17 translation sums on positive integer lifts.
+\item \texttt{check\_normal.py} checks the numerical inequalities
+using rational logarithm bounds. It also computes prefix ranks for
+all 1,024 words of length ten, testing 4,212 adjacent pairs of
+nonsingular orders.
+\item \texttt{check\_zero\_normal.py} checks rescaled kernels
+and gcd bounds for minors in 3,110 cases over the 256 words of
+length eight. It locates the first nonzero translation sum
+directly in 622 instances.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Higham}
+P.~Higham,
+\href{https://movieblow.com/wp-content/uploads/2026/11/binary_circulant_rank_final.pdf}{\emph{Minimum Rank and Optimal Selector Structures of Binary Circulants}},
+online manuscript, \href{https://movieblow.com/2026/11/28/minimum-rank-and-optimal-selector-structures-of-binary-circulants/}{28 November 2026}.
+\bibitem{Lagarias}
+J.~C.~Lagarias, \href{https://doi.org/10.1080/00029890.1985.11971528}{The \(3x+1\) problem and its generalizations},
+\emph{Amer. Math. Monthly} \textbf{92} (1985), 3--23.
+\bibitem{Massey}
+J.~L.~Massey,
+\href{https://doi.org/10.1109/TIT.1969.1054260}{Shift-register synthesis and BCH decoding},
+\emph{IEEE Trans. Inform. Theory} \textbf{15} (1969), 122--127.
+\bibitem{Sutherland}
+A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf}{Riemann's zeta function and the prime number theorem},
+MIT 18.785, Number Theory I, Fall 2025, Lecture 16.
+\end{thebibliography}
+\input{ai-use}
+\end{document}

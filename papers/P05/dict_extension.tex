@@ -1,0 +1,167 @@
+\section{Integer dictionaries in several bases}
+\label{sec:dict-extension}
+
+Let \(z\) be a positive integer tending to infinity, and
+\(H=\lgx z\). For each of a fixed number \(r\) of representations
+let \(\mathcal D_l\) be a list of nonzero integers, with lengths
+bounded independently of \(H\). Entries may vary. Use disjoint
+index sets, so an entry used in two lists is charged in both.
+The cost is
+\[
+                 B=\sum_{l=1}^r\sum_{i\in\mathcal D_l}\lgx|C_i|.
+\]
+Every representation is an exact identity
+\begin{equation}\label{eq:dict-expansion}
+        D_l z=\sum_{i\in\mathcal D_l}\sum_k c_{lik}u_{lik} C_i
+               \qquad(1\le l\le r).
+\end{equation}
+Each inner sum has bounded length. Its coefficients are rationals
+of either sign and logarithmic height \(o(H)\), and the \(u_{lik}\)
+are positive rational units of the specified types. No bound on
+the integer exponents is imposed. The nonzero \(D_l\) may be
+one or any sum of the same permitted type for representation
+\(l\), without dictionary factors. Thus quotients are permitted
+by clearing denominators.
+
+\begin{theorem}\label{thm:dict-extension}
+Suppose the units in representation \(l\) are integer powers
+of a fixed integer \(b_l>1\), allowing negative exponents.
+For primes dividing some base put
+\[
+            q_{lp}=\frac{\operatorname{ord}_p(b_l)\lgx p}{\lgx b_l}.
+\]
+Then
+\[
+       B\ \ge\ \left(\sum_p\max_l q_{lp}-1\right)H-o(H).
+\]
+In particular \(r\) pairwise coprime bases require
+\(B\ge(r-1)H-o(H)\).
+For two bases the factor is
+\(\tfrac12\sum_p|q_{1p}-q_{2p}|\).
+
+More generally, suppose the units in representation \(l\)
+are supported on a fixed finite prime set \(S_l\). For any
+\(t_l\ge0\) satisfying \(\sum_{l:p\in S_l}t_l\le1\) at each
+prime, with all \(S_l\) nonempty, we have
+\[
+                         B\ge\left(\sum_l t_l-1\right)H-o(H).
+\]
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{thm:height} with the place set consisting of
+infinity and the union \(S\) of the prime sets involved.
+
+Suppose the asserted lower bound fails by a fixed positive
+multiple of \(H\). Then \(B=O(H)\). In each expanded identity
+partition all terms into minimal vanishing subsums and keep one
+meeting both sides. Such a subsum exists since \(D_lz\ne0\),
+and its two subtotals are nonzero by minimality. Divide by one
+of the participating units and retain the notation for this
+reduced identity. The exponents of the retained units are
+\(O(H)\). Otherwise take a subsequence
+with maximum absolute exponent \(T\) satisfying \(T/H\to\infty\),
+fixing the participating indices. In the limiting field at
+scale \(T\), all \(C_i,c_{lik},z\) are small, while some unit
+has nontrivial class. Grouping by class forces a proper vanishing
+subsum by independence, since the reference unit is in the
+trivial class.
+
+Use the limiting field at scale \(H\) with these units, and
+write \(R,F\) for the Laurent ring and its fraction field.
+Fix all needed limits on a subsequence. Use the full list of
+dictionary entries together with \(z\) as columns, and let
+\(P_I\) be its primitive maximal minors over \(R\).
+Write \(\alpha_i=\rho_\infty(C_i)\) and \(\alpha_z=1\).
+Among bases minimizing
+\[
+                  \sum_{i\in I}\alpha_i-\rho_\infty(P_I)
+\]
+there is one containing \(z\). Indeed, if the basis omits
+\(z\), express it in the basis. By exchange, the coefficient at
+index \(i\) has real weight at most \(1-\alpha_i\).
+At least one attains this bound by the ultrametric inequality
+applied to the sum giving \(z\). Exchange at that index.
+Write the resulting basis as \(U,z\). No positivity of the
+summands is required.
+
+Order the unit classes by real weight, breaking ties
+lexicographically on their exponent vectors in the Laurent ring.
+This order is translation invariant. Choose the greatest monomial
+\(m\) in \(P_{U,z}\). For each \(l\) take the greatest class
+of \(D_l\) and choose an actual participating unit \(d_l\)
+in that class. Then \(d_l m\) survives in \(D_l P_{U,z}\),
+since only the two greatest classes can produce their product.
+Expanding this last minor by \eqref{eq:dict-expansion}, there is
+an index \(i_l\in\mathcal D_l\setminus U\), a participating unit
+on the right and a monomial \(v_l\) of \(P_{U,i_l}\) contributing
+to this class. Write \(u_l\) for that unit divided by \(d_l\).
+It is again of the allowed type. We have
+\[
+          [m]=[u_l v_l],\qquad
+          \rho_\infty(u_l)\ge1-\alpha_{i_l}.
+\]
+Here brackets denote unit classes. The first assertion follows
+because a surviving monomial must have a source in each expansion.
+The second uses
+\(\rho_\infty(v_l)\le\rho_\infty(P_{U,i_l})
+\le\rho_\infty(P_{U,z})+\alpha_{i_l}-1\)
+by the maximum formula and optimality.
+The selected sources need not individually be largest terms
+of the original integer sums.
+
+Put \(d_{lp}=-\rho_p(u_l)\), so
+\(\sum_{p\in S} d_{lp}=\rho_\infty(u_l)\).
+Use the basis \(U,z\) at infinity. At prime \(p\), use \(U,i_l\)
+for an index maximizing \(d_{lp}\) if that maximum is positive,
+and \(U,z\) otherwise. The selected minor at this place has weight
+at least \(\rho_p(m)+\max(0,\max_l d_{lp})\).
+The weight sum of \(m\) is zero. The height inequality and
+integrality of all columns therefore give
+\begin{equation}\label{eq:dict-local}
+ \sum_{p\in S}\max(0,\max_l d_{lp})
+ \ \le\ 1+\sum_{i\in U}\sum_{v\in\mathcal S}\rho_v(C_i)
+ \ \le\ 1+\sum_{i\in U}\alpha_i .
+\end{equation}
+In the fixed-base case \(d_{lp}=q_{lp}\rho_\infty(u_l)\).
+Assign each prime to one maximizing \(q_{lp}\), and write
+\(s_l\) for the sum of \(q_{lp}\) over primes assigned to \(l\).
+Then \(0\le s_l\le1\), \(\sum_l s_l=\sum_p\max_l q_{lp}\),
+and the left side of \eqref{eq:dict-local} is at least
+\(\sum_l s_l(1-\alpha_{i_l})\).
+For arbitrary prime sets the same lower bound holds with
+\(t_l\) instead of \(s_l\), since
+\(\max(0,\max_l d_{lp})\ge\sum_{l:p\in S_l}t_l d_{lp}\).
+The selected indices are distinct and outside \(U\).
+Adding their weighted costs proves both claims.
+\end{proof}
+
+\paragraph{Repeated entries and sharpness.}
+For \(r\) pairwise coprime bases take
+\(z=\prod_l b_l^{n_l}\), with each exponent positive.
+The one-entry list \(z/b_l^{n_l}\) in base \(b_l\) gives total
+cost exactly \((r-1)H\).
+If one counts a repeated entry only once across two lists,
+the binary and ternary lower bound becomes \(H/2-o(H)\) by
+counting multiplicities first. In the signed setting this is
+sharp. Take \(X=2^a,\ Y=3^b\) with their logarithms differing
+by \(O(1)\). With a shared list \(X+Y,1\) one has
+\[
+             XY=X(X+Y)-X^2=Y(X+Y)-Y^2 .
+\]
+The cost counted once is \(\lgx(X+Y)=H/2+O(1)\).
+
+\paragraph{A digit application.}
+A base-\(b\) word may be written as a bounded number of
+concatenated powers of dictionary words, with unbounded
+repetition counts. A word of length \(d\) and value \(C\),
+used \(k\) times consecutively with \(a\) digits to its right,
+contributes
+\[
+              b^a\frac{b^{kd}-1}{b^d-1}C .
+\]
+Zero words can be omitted from the sum. Other words are charged
+at most \(d\lgx b\) even when they start with zero. The theorem
+therefore bounds the total dictionary length in bits under these
+representations. In particular it permits the repeated use of a
+short period arbitrarily many times in a bounded number of runs.

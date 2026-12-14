@@ -1,0 +1,128 @@
+\section{Small integral vectors and exact zero intervals}
+\label{sec:zero-normal}
+
+Retain the notation of Theorem~\ref{thm:normal}.
+For \(0\le\beta\le1\), set
+\[
+  E_n(\beta)=1+\max_{0\le j\le 3n}|b_j-\beta j|.
+\]
+The relevant integer vector for the original, unweighted
+translations is obtained by rescaling the coefficients individually.
+
+\begin{theorem}\label{thm:zero-normal}
+For consecutive positive normal orders \(n<m\), let \(z\)
+be the primitive integral vector proportional to
+\(([X^i]Q_n(X)\,s^{b_i})_{0\le i\le n}\), with \(z_n>0\).
+If \(u_n\ne0\), then uniformly for \(0\le\beta\le1\)
+\[
+                 m-n\ll E_n(\beta)+\log(n+1).
+\]
+Along any sequence with \(m-n\ge\delta n\) for fixed
+\(\delta>0\) and \(E_n(\beta)=o(n)\), even with varying
+\(\beta\), one has \(\lgx\|z\|_1=o(n)\). Eventually
+\begin{equation}\label{eq:zero-normal}
+   \sum_{i=0}^n z_i x_i=0,\qquad
+   \sum_{i=0}^n z_i C_i(k)=0\quad(0\le k<m),\qquad
+   \sum_{i=0}^n z_i C_i(m)\ne0 .
+\end{equation}
+In particular, if a limiting frequency exists, every gap
+of size at least \(\delta n\) has these properties as
+\(n\to\infty\).
+\end{theorem}
+
+\begin{proof}
+Write \(Q_n=\sum f_i X^i\). Take
+\(1\le q\le\min(n,m-n)\), \(d_i=\lfloor\beta i\rfloor\),
+\(E=E_n(\beta)\) and \(h=\lceil 2E\rceil\).
+Choose a positive rational \(c\) making
+\(r_i=c f_i s^{d_i}\) primitive integral as a list.
+Consider the matrices
+\[
+ \begin{aligned}
+ H_{ij}&=s^{-b_i-d_j}a_{i+j}
+     \quad(0\le i<n,\ 0\le j<n+q),\\
+ B_{k,k+i}&=3r_i s^{d_{k+i}-d_k-d_i}
+     \quad(0\le k<q,\ 0\le i\le n)
+ \end{aligned}
+\]
+with the remaining entries of \(B\) zero. The rows of \(B\)
+are integral since the exponent is zero or one.
+They span the kernel of \(H\) by diagonal rescaling of the
+\(q\) shifts of \(Q_n\), since \(\mathcal D_n\ne0\) and
+\(n+q-2\le m-2\).
+Also \(6^h H\) is integral with entries at most \(211\cdot9^h\),
+since \(|b_{i+j}-b_i-d_j|\le h\).
+
+We bound the gcd of the maximal minors of \(B\).
+Outside two and three it is a unit by independence of the
+shifts of the primitive list \((r_i)\) modulo each such prime,
+after undoing the diagonal scalings.
+For \(p=2,3\) write \(v=v_p\) and take the least \(i\)
+minimizing
+\[
+             v(3cf_i)+\beta i v(s),
+\]
+using \(v(0)=+\infty\).
+This minimum is at most \(v(3)+1\) by taking a \(p\)-unit
+among the \(r_i\).
+In the minor on columns \(i,\ldots,i+q-1\) the diagonal
+term has strictly smallest valuation. Indeed every nonzero
+permutation term uses offsets of average \(i\), with at least
+one smaller offset off the diagonal permutation. The linear
+weights therefore sum to the same value and the row and
+column scalings are common. Thus the minor has valuation
+\[
+ qv(3cf_i)+v(s)\sum_{k<q}(d_{k+i}-d_k)
+ \le q(v(3)+2).
+\]
+The gcd is consequently at most \(2^{2q}3^{3q}\).
+By the complementary-minor argument in
+Theorem~\ref{thm:normal}, every maximal minor of \(B\)
+has absolute value at most
+\(2^{2q}3^{3q}n!(211\cdot9^h)^n\).
+
+Replace \(d_{k+i}-d_k\) by \(\beta i\) in the expression
+\(B_{k,k+i}=3cf_i s^{d_{k+i}-d_k}\).
+This multiplies each maximal minor by at most \((3/2)^q\)
+in absolute value, since it is a row and column scaling
+with the rounding errors on each side in \([0,1)\).
+We now have exactly the shifts of the real polynomial
+\(G(X)=3cQ_n(s^\beta X)\).
+Since \(3s^{\beta i-d_i}\ge2\), we have
+\(2\|r\|_1\le\|G\|_1\). Also
+\(6^h r_i s^{b_i-d_i}\) is an integral multiple of the
+primitive vector \(z\), with the same multiplier for every
+coordinate. Thus \(\|z\|_1\le9^h\|r\|_1\).
+
+Applying the circle argument of \eqref{eq:normal-minor}
+to these shifts, with parameter \(0\le w<1\), gives
+\[
+ \lgx\|z\|_1\le n\lgx\frac{2}{1+w}
+   -\frac{q-1}{2}\lgx(1-w^2)
+   +O\!\left(\frac{n(E+\log(n+1))}{q}\right).
+\]
+Indeed the determinant bound just proved enters through its
+logarithm divided by \(q\), and the same bound for the error
+absorbs \(h\lgx9\) and the binomial and Fourier factors.
+For \(u_n\ne0\), take \(w=0\), \(q=\min(n,m-n)\).
+The vector \((2^{b_n}z_i s^{-b_i})_i\) is integral and
+proportional to \((f_i)_i\), giving
+\(\|Q_n\|_1\le 3^n\|z\|_1\).
+As \(13-5\rho>1+\rho\), \eqref{eq:normal-cost} implies
+\(q\ll E+\log(n+1)\). The bound on \(m-n\) follows by
+Theorem~\ref{thm:normal}.
+
+Under the second hypothesis, for any fixed
+\(0<t<\min(1,\delta)\) take \(q=\lceil tn\rceil\),
+\(w=1/(1+t)\). The upper limit of
+\(n^{-1}\lgx\|z\|_1\) is at most \(C(t)\), tending to
+zero as \(t\downarrow0\). Moreover \(u_n=0\) eventually
+by the first assertion. Write \(P_z=\kappa Q_n\) with \(\kappa\ne0\). By
+Section~\ref{sec:identity} we have
+\[
+  X_z=\kappa u_n=0,\qquad
+  243\lambda^k\Delta U_z(k)=\kappa(Q_n(T)a)_k .
+\]
+The sum starts at zero and its first nonzero difference is at
+\(k=m-1\), proving \eqref{eq:zero-normal}.
+\end{proof}

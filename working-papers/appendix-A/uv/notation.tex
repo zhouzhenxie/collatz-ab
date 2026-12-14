@@ -1,0 +1,41 @@
+\section{Column states and the question of branching}
+\label{sec:dets}
+
+Fix the initial pair of rows and write \(p=p_0,\ q=p_1\).
+For \(j\ge2\) put \(u_j=C_{0j},\ v_j=C_{1j}\), and
+\[
+ \Delta_j=u_jv_{j+1}-v_ju_{j+1}.
+\]
+We use the digit functions
+\(A(p,d,x)=[d^{-1}x]_p,\ B(p,d,x)=[-p^{-1}x]_d\),
+where brackets mean least nonnegative residues. For a fixed
+integer \(K\ge0\), make a directed graph with states
+\[
+ (d,x,y),\quad d\in\{64,128\},\quad -d<x<p,\quad -d<y<q,
+              \quad 0\le x+B(q,d,y)<p.
+\]
+Here \(d=d_j, x=u_j, y=v_j\).
+Put \(a=A(p,d,x), b=A(q,d,y)\). The successor \((e,X,Y)\)
+must satisfy
+\[
+ X+B(q,e,Y)=a,\qquad 0\le b-Y<e,\qquad |xY-Xy|\le K .
+\]
+The first two requirements follow from the two digit
+identities of Proposition~\ref{prop:carry}. Equivalently, for
+each \(e\in\{64,128\}\) enumerate \(0\le c<e\), set
+\(X=a-c,\ Y=b-[b+qc]_e\), and test the last inequality.
+Indeed \(c=B(q,e,Y)\). Every actual column window with the
+specified minor bound is a path. Some paths may fail the
+constraints from more distant rows.
+
+For a fixed prefix of length \(a\ge2\), call a continuation of
+length \(N\) admissible at level \(K\) if
+\(|\Delta_j|\le K\) for \(a\le j<a+N-1\), computed from
+the whole word by the array recursion. No minor crossing the
+left endpoint is tested. Write \(F_{p,q}(K,N)\) for the supremum
+of the number of such continuations over all prefixes having
+first two numerators \(p,q\). In particular the same bound
+applies after restarting at any row. The distinction between
+abstract graph paths and actual continuations is decisive.
+The two joint zero vertices alone admit all \(2^N\) letter
+strings as graph paths.

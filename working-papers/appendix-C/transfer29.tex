@@ -1,0 +1,250 @@
+\section{A transfer between powers of three and ordinary intervals}
+\label{sec:ap-transfer29}
+
+Write \(\rho=\lgx 3\) and let \(K_{2,\infty}\subset\mathbb Z_2\)
+be the infinite coding set, equivalently the set passing every
+finite residue test. We include \(T=\infty\) as the test of
+membership in this set. For integers \(t\ge1\) and
+\(T\ge t\), put
+\[
+ A(t,T)=\max_{b\in\mathbb Z_2}
+     \#\{0\le v<2^t:b+v\in K_{2,T}\},
+\]
+where finite membership means reduction at the indicated precision,
+and all progression indices are integers. At finite precision this
+is the maximum for an ordinary interval of integers. At infinite
+precision the translating parameter is a single binary integer for
+all levels. For fixed \(t\), compactness and the finite number of
+subsets of indices give
+\(A(t,\infty)=\lim_{T\to\infty}A(t,T)\).
+
+Use \(s_d=\lceil\rho d\rceil+8\) for \(d\ge1\).
+For any nonzero odd integers \(m,n\), let \(B_{m,n}(d,T)\)
+be defined like \(A(s_d,T)\), replacing \(b+v\) by
+\(b+3^{-d}(m/n)v\). The integers may vary with \(d\).
+Let \(N_d(H,J)\) count prefixes of costs \(H,J\) stopped
+at the first ternary cost at least \(d\), so \(d\le J\le d+4\).
+In particular \(H\le3(d+4)/2<s_d\).
+
+\begin{proposition}\label{prop:ap-transfer29}
+For \(T\ge s=s_d\), set
+\[
+ Z=\max_{H,J:N_d(H,J)>0} N_d(H,J)A(s-H,T-H).
+\]
+Uniformly in all the parameters,
+\[
+ \frac{Z}{C(|m|+|n|)}
+ \le B_{m,n}(d,T)\le C(d+1)(|m|+|n|) Z
+\]
+for an absolute constant \(C\), with \(\infty-H=\infty\).
+\end{proposition}
+
+\begin{proof}
+Write \(h=J-d\). For each stopped prefix \(P\) the inverse
+formula in Section~\ref{sec:ap} gives the exact test
+\[
+ Y=\frac{3^J b+3^h(m/n)u-U_P}{2^H}
+                       \in K_{2,T-H}.
+\]
+This includes integrality in \(\mathbb Z_2\). Since \(T\ge H\),
+an input passing the test for one prefix cannot pass for another.
+For a fixed shape, all possible \(Y\)'s differ by rational
+multiples of \(1/n\) with integer numerators. Indeed the
+displayed difference times \(n\) is dyadic and integral at two.
+Their differences in real absolute value are bounded by
+\[
+ \frac{3^h |m|2^s/|n|+3^J/115}{2^H}
+                  \ll (1+|m|/|n|)2^{s-H}.
+\]
+This bound uses only differences, so no real embedding of
+\(b\) is required. Separating the \(|n|\) residue classes of
+the numerators modulo \(|n|\) and using intervals of length
+\(2^{s-H}\) gives at most
+\(O((|m|+|n|)A(s-H,T-H))\) possible tails. A prefix and tail
+determine at most one index. Sum over the \(O(d+1)\) shapes.
+
+Conversely take a maximizing shape and a translate \(b'\)
+attaining its tail maximum. For each such prefix and each
+successful \(v\), form
+\[
+                       z=n(U_P+2^H v).
+\]
+These integers are distinct. Equality forces the same prefix
+by reduction modulo \(2^H\), then the same index.
+They lie in an interval of length \(O(|n|2^s)\).
+Group them by residue modulo \(|3^hm|\), then in each residue
+by intervals of \(2^s\) consecutive terms with step \(3^hm\).
+The number of groups is \(O(|m|+|n|)\). For a largest group
+write \(z=z_0+3^hm u\), \(0\le u<2^s\), and choose
+\(3^J b=2^H b'+z_0/n\). Then the displayed tail is
+\(Y=b'+v\). This proves the lower bound.
+\end{proof}
+
+\subsection{Exponents at prescribed precision}
+
+For \(0\le a<\infty\) put \(T_a(t)=t+\lfloor at\rfloor\)
+and put \(T_\infty(t)=\infty\). Define
+\[
+ \gamma(a)=\limsup_{t\to\infty}\frac{\lgx A(t,T_a(t))}{t},
+ \qquad
+ E(a)=\limsup_{d\to\infty}
+             \frac{\lgx B_{m,n}(d,T_a(s_d))}{s_d}.
+\]
+Assume now \(\lgx(|m|+|n|)=o(d)\).
+Use binary entropy \(\mathcal H(p)=-p\lgx p-(1-p)\lgx(1-p)\)
+with the continuous endpoint convention, and write
+\[
+ \tau(p)=1-\frac{6+p}{\rho(4+p)}>0,\qquad
+ f(p)=\frac{\mathcal H(p)}{\rho(4+p)} .
+\]
+
+\begin{theorem}\label{thm:ap-transfer29}
+For each \(a\in[0,\infty]\),
+\[
+        E(a)=\sup_{0\le p\le1}
+             \big\{ f(p)+\tau(p)\gamma(a/\tau(p))\big\}.
+\]
+In particular for \(g=\gamma(\infty)\) we have
+\[
+ E(\infty)=g+P(g),\qquad
+       2^{-6g}3^{-4P(g)}+2^{-7g}3^{-5P(g)}=1 .
+\]
+Consequently \(E(\infty)=\theta\) if and only if
+\(A(t,\infty)=2^{o(t)}\). This compares two maxima with
+arbitrary binary translates.
+\end{theorem}
+
+\begin{proof}
+An interval of length \(2^t\) splits into \(2^{t-t'}\)
+intervals of length \(2^{t'}\). Hence for \(t'\le t\)
+and \(t'\le T'\le T\),
+\begin{equation}\label{eq:ap-interval29}
+              A(t,T)\le 2^{t-t'} A(t',T').
+\end{equation}
+In particular if \(T/t\to 1+c\) with \(c<\infty\), the
+upper exponential rate in \(t\) is at most \(\gamma(c)\).
+Take \(t'=\min(t,\lfloor T/(1+c)\rfloor)=t-o(t)\).
+For infinite precision we use the definition directly.
+
+On a subsequence realizing the upper limit in \(E(a)\), choose
+a maximizing shape from Proposition~\ref{prop:ap-transfer29}.
+Write \(l\) for its number of letters and \(w\) for its number
+of B's. Pass to a further subsequence with \(w/l\to p\).
+Since \(J=4l+w=d+O(1)\) and \(H=6l+w\), we have
+\((s_d-H)/s_d\to\tau(p)\) and
+\[
+       \lgx N_d(H,J)\le\lgx\binom lw
+                          \le s_d f(p)+o(s_d).
+\]
+The preceding interval estimate gives the required upper bound.
+
+For the reverse inequality fix \(p\) and take \(t\to\infty\)
+along a subsequence attaining \(\gamma(c)\), where
+\(c=a/\tau(p)\). For
+\[
+ D=\rho(4+p)-(6+p),\quad
+ l=\lfloor(t-12)/D\rfloor,\quad w=\lfloor pl\rfloor,\quad
+ d=4l+w,\quad H=6l+w
+\]
+put \(t'=s_d-H\). Then \(t-O(1)\le t'\le t\) and
+\(s_d\le t/\tau(p)\), since \(s_d\le\rho(4+p)l+9\).
+Thus \(T_a(s_d)-H\le T_c(t)\), including infinite precision.
+Use \eqref{eq:ap-interval29} in the other direction to obtain
+the tail count at \(t'\) with a bounded factor loss.
+All \(\binom lw\) orders have terminal ternary cost exactly
+\(d\), and their logarithm is \(s_d f(p)+o(s_d)\) by Stirling's
+formula. The proposition proves the lower bound.
+
+For infinite precision the supremum is
+\[
+       g+\sup_p\frac{\mathcal H(p)-g(6+p)}{\rho(4+p)} .
+\]
+The second term equals \(P(g)\) by nonnegativity of relative
+entropy against the two probabilities in the stated equation,
+with equality at \(p=2^{-7g}3^{-5P(g)}\).
+In particular \(\sup f=\theta\) and \(\inf \tau>0\),
+proving the equivalence.
+\end{proof}
+
+\subsection{Reduced rational starts and positive integer paths}
+\label{sec:ap-reduced29}
+
+We now impose zero intercept and an ordinary congruence. Let
+\(A_+(t)\) count the integers \(0<Y<2^t\) in \(K_{2,\infty}\)
+with \(Y\equiv4\pmod {17}\). Let \(B_+(d)\) count integers
+\[
+ 3^d\le u<2^{s_d},\quad 3\nmid u,\quad
+ u\equiv 4\cdot3^d\pmod {17},\quad
+                      3^{-d}u\in K_{2,\infty}.
+\]
+In particular these rational starts have exact denominator
+\(3^d\) and lie in a fixed bounded positive real interval.
+
+\begin{corollary}\label{cor:ap-reduced29}
+A positive integer trajectory of the normalized blocks continues
+forever if and only if some \(B_+(d)>0\). Moreover if one exists,
+\[
+ \limsup_{d\to\infty}\frac{\lgx(1+B_+(d))}{s_d}
+              =g_++P(g_+)\ge\theta,\qquad
+ g_+=\limsup_{t\to\infty}\frac{\lgx(1+A_+(t))}{t}.
+\]
+Thus the alternative of no infinite trajectory gives zero counts
+at every denominator, whereas a single such trajectory would give
+exponential counts along a sequence of reduced denominators.
+\end{corollary}
+\begin{proof}
+The forward branches \(81W/64,(243W-1)/128\) preserve
+the class \(4\bmod17\) in both directions. At integer inputs
+belonging to the infinite coding they give integers, by binary
+integrality, and these remain positive for \(W\ge1\).
+The value \(4\) itself fails the first-letter test.
+By \(W=17n+4\), the integers counted by \(A_+\) therefore
+correspond exactly to positive infinite normalized inputs.
+
+For a hit counted by \(B_+(d)\), stop its prefix \(P\)
+on reaching ternary cost \(d\). With the same notation as above,
+\[
+                Y=(3^h u-U_P)/2^H
+\]
+is an integer by binary integrality. It is positive since
+\(U_P\le3^J/115\), and is in the required class modulo 17.
+Thus it is counted by \(A_+(s_d-H+7)\). This proves one
+implication and gives the upper rate by the same shape argument
+as in Theorem~\ref{thm:ap-transfer29}.
+
+For the converse suppose there is a positive infinite integer
+start. Then \(A_+(t)\to\infty\), since iterating it gives
+strictly increasing starts. Fix \(0<p<1\) and use the same
+\(D\) as in the theorem. Along a subsequence attaining \(g_+\)
+take
+\[
+ l=\lceil(t-6)/D\rceil,\qquad w=\lfloor pl\rfloor,
+ \qquad d=4l+w,\qquad H=6l+w .
+\]
+Then \(t+1\le s_d-H\le t+5\) for large \(t\).
+Restrict first to integers \(Y\) counted by \(A_+(t)\) with
+\(Y\ge2^{t-2}\). If \(g_+>0\), one can choose the subsequence
+so that this restriction preserves the exponential rate.
+Indeed the maximum count in a single dyadic interval below
+\(2^t\) is at least \(A_+(t)/t\), and its upper exponent
+\(t'\le t\) tends to infinity. Replacing \(t\) by \(t'\)
+preserves the upper rate. If \(g_+=0\), use dyadic intervals
+containing an iterate of the given start at unbounded heights.
+
+For each retained \(Y\), set \(u=U_P+2^H Y\) for all words
+of this shape, subject to the last-letter rule below. Then
+\[
+         3^d\le2^{s_d-7}\le u
+           \le 3^d/115+2^{s_d-1}<2^{s_d}.
+\]
+The congruence modulo 17 and infinite membership follow by
+inversion. To ensure \(3\nmid u\), use a final A when
+\(Y\not\equiv0\bmod3\), since then \(3\mid U_P\).
+For \(Y\equiv0\bmod3\) use a final B, since then
+\(U_P\equiv2^{H-7}\bmod3\). Each option retains a positive
+fraction depending only on \(p\) of the \(\binom lw\) words
+for all large \(t\). All pairs produce distinct indices by
+the prefix residue at two. This proves existence and the lower
+rate \(f(p)+\tau(p)g_+\). Maximizing over \(p\) gives the
+assertion.
+\end{proof}

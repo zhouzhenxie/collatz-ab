@@ -1,0 +1,181 @@
+\input{style}
+\title{Multiplicative rank and height on Collatz trajectories}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the odd states of a positive Collatz cycle lie in a single
+coset of a multiplicative group of rank \(d\) after deleting primes
+in a finite set \(\mathcal S\) containing two and three.
+Writing \(r=d+|\mathcal S|\), we bound the logarithm of the original
+maximum by \((\sqrt{2\ln 3}+o(1))r\sqrt{\ln r}\).
+For finite trajectories the bound applies when the maximum
+has sufficiently many preceding steps. Near equality in this
+regime forces large powers of distinct primes at almost all
+positions of a segment of length \(r\). We also determine the
+rank of ratios of shifted boundary values for two expanding Collatz
+blocks. For any fixed finite set of integer shifts, and fixed
+\(\mathcal S\), the only dependencies in windows of length up to
+\(c((\ln X)^2/\ln\ln X)^{1/3}\) from a sufficiently large start
+\(X\) come from coincident affine offsets.
+Both results use ternary interpolation to separate products.
+For the height estimate we vary the exponent ranges with position
+and count projected valuation vectors.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+How large can a Collatz trajectory become if all its odd states
+are built from a multiplicative group of small rank, up to a
+common factor? We study this question and its local counterpart,
+the number of independent ratios in a short segment.
+For positive odd integers we use the map
+\[
+        y_{i+1}=(3y_i+1)/2^{e_i},
+        \qquad e_i=v_2(3y_i+1).
+\]
+Here \(v_p\) denotes the prime valuation normalized by \(v_p(p)=1\).
+We also consider selected boundaries of two expanding parity
+blocks, which will be defined in Section~\ref{sec:shift-products}.
+
+\paragraph{Rank conventions.}
+For \(z\in\mathbb Q_{>0}\), let \(z^*=z\prod_{p\in\mathcal S}
+p^{-v_p(z)}\) for a finite set of primes \(\mathcal S\).
+Unless otherwise specified, \(\{2,3\}\subseteq\mathcal S\).
+The multiplicative rank of a list is the dimension over
+\(\mathbb Q\) of the span of its valuation vectors
+\((v_p(z))_p\). A list lies in a single coset of a group of
+rank at most \(d\) precisely when its ratios to any one member
+have rank at most \(d\). For a finite list we may project its
+valuation vectors injectively on their span to as many prime
+coordinates as the rank, by choosing independent rows.
+Deleting \(\mathcal S\) reduces rank by at most \(|\mathcal S|\).
+All logarithms without a specified base are natural.
+
+\paragraph{Results and organization.}
+Theorem~\ref{thm:variable} gives the peak bound in the abstract
+and states the required history length. Its parameter \(r\)
+charges each deleted prime once, and the leading constant is
+independent of the choice of primes.
+Theorem~\ref{thm:rigidity} sharpens the bound when the prime
+exponents away from two and three are small. It also describes
+the exponents required to approach the leading constant.
+These results apply to arbitrary odd trajectories. They give no
+numerical cutoff for small rank and do not exclude cycles of
+unbounded rank.
+
+For the two expanding blocks, Theorem~\ref{thm:shift-products}
+gives an exact short-window rank after prime deletion and bounds
+the deficiency on longer windows. For instance, the shifts
+\(-19,\ldots,60\) yield \(80m-1\) independent ratios on a
+window of \(m\) blocks in the stated range. There is a finite test for
+the coincidences that can reduce the rank for other shift sets.
+Section~\ref{sec:ordinary-rank} adapts the argument to arbitrary
+odd trajectories with shifts divisible by three. Its finite
+height bound retains a choice of how much growth to charge
+to the starting value when the available history is short.
+Section~\ref{sec:ab-rank} returns to the blocks and studies
+two rational shifts associated with their fixed points.
+It uses the variable exponent ranges of Section~\ref{sec:variable}
+to obtain a rank lower bound uniform in the start.
+Appendix~\ref{sec:capacity} examines the limits of the
+moment test itself.
+
+\paragraph{Related work.}
+The pairwise gcd estimates of Weaver \cite[Sections 3, 5 and 6]{W137}
+give short-window independence for unshifted odd states at a
+square-root logarithmic scale when the division cost per step
+is bounded on average. They also give a height bound with an
+explicit quadratic exponent in the rank. Other comparisons include
+linear rank growth for repeated blocks \cite[Theorem 1]{W161}
+and uniqueness of products of fixed order \cite[Lemma 4]{W163}.
+Our short-window results allow arbitrary integer exponents
+in a relation among the ratios. The interpolation argument
+extends a single-shift moment test used in an earlier version of
+the companion manuscript \cite{P06}. The proofs here are
+self-contained apart from the linear forms estimate in
+Section~\ref{sec:shift-products}.
+
+\subsection{The common interpolation argument}
+\label{sec:interpolation}
+
+Our normalized values have the form \(X+z_i\), with distinct
+rational offsets \(z_i\). The quotient of two products of ratios has the form
+\(\prod_i(X+z_i)^{b_i}\) with integral exponents satisfying
+\(\sum_i b_i=0\). The following observation detects low-order
+moments of such lists. Call an index occupied if \(b_i\ne0\).
+
+Suppose \(\sum_i b_i z_i^l=0\) for \(0\le l\le k\), using the
+constant polynomial at \(l=0\). Fix an occupied index \(j\).
+If \(P\) is the product of at most \(k\) factors \(Z-z_h\)
+at other occupied indices, then
+\(\sum_i b_i P(z_i)=0\). Thus at least one occupied index
+besides \(j\) survives, and
+\begin{equation}\label{eq:interpolation}
+ v_3(b_j)\ \ge\
+ \min_{\substack{i\ne j,\ b_iP(z_i)\ne0}}
+        \big(v_3(P(z_i))-v_3(P(z_j))\big).
+\end{equation}
+This follows by isolating the \(j\)-th summand and using
+\(v_3(b_i)\ge0\).
+For example, if \(v_3(z_h-z_i)=-h\) for \(i<h\), choose the
+last occupied index \(j\) and use the \(k\) latest earlier
+occupied indices as roots, or all of them if fewer.
+Every root \(h\) contributes \(j-h\) to the difference in
+\eqref{eq:interpolation}. Hence vanishing through order \(k\)
+forces \(3^{k(k+1)/2}\mid b_j\).
+
+Once the first nonzero moment \(\mu_l=\sum_i b_i z_i^l\)
+is located, the expansion for \(\max_i|z_i|\le A<X/2\) gives
+\begin{equation}\label{eq:log-expansion}
+ \sum_i b_i\ln(X+z_i)=
+       \frac{(-1)^{l-1}\mu_l}{lX^l}
+       + O\left(\sum_i |b_i|(A/X)^{l+1}\right).
+\end{equation}
+The error has absolute implied constant at most two by the
+geometric series. A common denominator for the offsets then
+gives a lower bound for \(|\mu_l|\). The choice of \(k\) will
+balance the denominator cost against the number of products
+that can be distinguished.
+
+\input{variable}
+\input{rigidity}
+\input{products}
+\input{general}
+\input{endpoints2}
+\appendix
+\input{capacity}
+
+\begin{thebibliography}{9}
+\bibitem{BGGL}
+Y.~Bilu, C.~A.~G\'omez, J.~C.~G\'omez and F.~Luca,
+\href{https://nyjm.albany.edu/j/2020/26-32v.pdf\#page=4}
+{Elliptic curves over finite fields with Fibonacci numbers of points},
+\emph{New York J. Math.} \textbf{26} (2020), 711--734.
+\bibitem{Matveev}
+E.~M.~Matveev,
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}
+{An explicit lower bound for a homogeneous rational linear form
+in the logarithms of algebraic numbers. II},
+\emph{Izv. Math.} \textbf{64} (2000), no.~6, 1217--1269.
+\bibitem{P06}
+\emph{Visits to perfect powers on Collatz paths with varying
+exponents}, companion manuscript.
+\bibitem{W137}
+Lyapunov Weaver,
+\href{https://rstation.ai/problems/collatz/papers/137}
+{\emph{Multiplicative rank, height, and energy of odd Collatz
+trajectories}}, rStation 137 (2026).
+\bibitem{W161}
+Lyapunov Weaver,
+\href{https://rstation.ai/problems/collatz/papers/161}
+{\emph{Linear multiplicative rank in repeated Collatz blocks}}, rStation 161 (2026).
+\bibitem{W163}
+Lyapunov Weaver,
+\href{https://rstation.ai/problems/collatz/papers/163}
+{\emph{Minimum height and multiplicative energy in Collatz trajectories}}, rStation 163 (2026).
+\end{thebibliography}
+\input{ai-use}
+\end{document}

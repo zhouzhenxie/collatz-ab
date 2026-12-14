@@ -1,0 +1,99 @@
+\subsection{A vector selected by three short factors}
+\label{sec:fixed-three}
+
+\begin{proposition}\label{prop:fixed-three}
+Fix an infinite positive path and an integer \(h\ge1\).
+Put \(H=\max(32,h)\), \(M=H+\lceil\lgx(x_0+4)\rceil\).
+There is a single integer vector \(z\), supported on the
+three intervals of length \(2H\) starting at
+\(0,100M,1000M\), with \(\|z\|_\infty<2^{11000M}\) and
+\(\sum_i z_i x_i=0\), for which
+\[
+     \sum_i z_i C_i(L+r)=u_L\in(0,1)
+                      \qquad(0\le r\le h)
+\]
+on a set of lengths \(L\) of upper natural density at least
+\(2^{-3(2H+h-1)}\). The values \(u_L\) assume infinitely many
+distinct values. The density estimate is independent of the
+initial height. For \(h=0\) the same bounds with \(H=32\)
+hold at all sufficiently large lengths.
+\end{proposition}
+
+\begin{proof}
+Use \(A=100M\), \(B=1000M\). Choose a triple of factors of
+length \(2H+h-1\) at \(L,L+A,L+B\) occurring with at least the
+asserted upper natural density, by the pigeonhole principle.
+Restrict to these lengths. At each \(j\in\{0,A,B\}\) use the
+vector \(v_j\) from the construction in
+Lemmas~\ref{lem:force-kernel} and~\ref{lem:force-move},
+padded on \([j,j+2H)\). The same choice works at all these
+lengths. Indeed the local kernel uses only the specified
+terminal factor, with fixed padding if needed. The rescaling
+by the range of sliding counts uses only
+\[
+  (b_{L+j+i}-b_{j+i})-(b_{L+j}-b_j)
+      =(b_{L+j+i}-b_{L+j})-(b_{j+i}-b_j)
+      \quad(0\le i<2H).
+\]
+Thus all three translation sums are constant over each
+window of lengths. The construction itself needs no lower
+bound on \(x_j\) for this conclusion or for its nonzero
+slope. In fact if \(g_i\) is the original local kernel,
+\(B_i=b_{L+j+i}-b_{j+i}\) and \(\Phi\) is the common
+rescaling from Lemma~\ref{lem:force-move}, then
+\[
+  \sum_{i<2H}(v_j)_{j+i}S_{[j,j+i)}
+    =\Phi s^{-B_0}\sum_{i<2H}g_i S_{[L+j,L+j+i)}\ne0 .
+\]
+Write \(X_j=\sum_i(v_j)_i x_i\),
+\(F_j=\sum_i(v_j)_i S_i=S_j f_j\). Then
+\[
+  \|v_j\|_\infty<2^{6H},\quad
+  |X_j|<2^{j+10M},\quad
+  0<|f_j|<2^{9H},\quad 2^{14H}f_j\in\mathbb Z .
+\]
+The bounds follow from \(x_{i+1}\le2x_i\) and the local
+slopes being at most \(2^{2H}\) with denominators dividing
+\(2^{14H}\). Also \(X_A\ne0\) by Lemma~\ref{lem:force-move},
+since \(x_A\ge\lambda^A>2^{22H}\).
+
+The two ratios \(X_0/F_0\) and \(X_A/F_A\) are distinct.
+Indeed the latter has binary order at least \(6A-23H\),
+whereas the former is zero or has order at most
+\(10M+14H\). Consequently the integral vector
+\[
+    w=\pm 2^{7(A+2H)}(F_Av_0-F_0v_A)
+\]
+has zero slope and, with the appropriate sign, boundary sum
+\(0<X(w)<2^{1000M}\). Its norm is also below \(2^{1000M}\),
+using \(|F_j|<2^{j+9H}\).
+
+The positive generator \(\gamma\) of
+\(\mathbb Z F_0+\mathbb Z F_B\) satisfies
+\[
+  2^{-7100M}<\gamma\le 2^{-6B+46H}.
+\]
+In fact \(2^{7(B+2H)}\) clears both denominators, the odd
+part of the reduced numerator divides that of \(F_0\) and is
+at most \(2^{23H}\), and the binary order is at most
+\(v_2(F_B)\le-6B+23H\). The cleared integers have magnitude
+below \(2^{8200M}\), so Bezout's identity gives a combination
+\(v\) of \(v_0,v_B\) of slope \(\gamma\) and norm below
+\(2^{8210M}\). In particular \(|X(v)|<2^{9230M}\).
+Set
+\[
+          z=X(w)v-X(v)w .
+\]
+The asserted norm bound follows by the triangle inequality.
+Then \(X(z)=0\) and its slope \(F(z)=X(w)\gamma\) lies
+strictly between zero and \(1/(x_0+4)\).
+Since \(x_i+C_i(L)=S_i m_{L+i}x_{L+i}\) and
+\(m_nx_n\) tends to a value in \([x_0,x_0+4]\),
+the common target belongs to \((0,1)\) after discarding
+finitely many lengths. Finally its binary order is at least
+\(6L\), by integrality of the shifted boundaries and the
+odd denominators of the inverse slopes on each length
+\(L\) segment. This rules out a finite set of targets. For \(h=0\) take
+the vector constructed for \(h=1\), since the convergence
+used above holds along the entire sequence of lengths.
+\end{proof}

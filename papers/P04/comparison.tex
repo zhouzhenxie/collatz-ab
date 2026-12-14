@@ -1,0 +1,43 @@
+\paragraph{Two words.}
+A word of length \(d\) with \(b\) letters B has \(4d+b\)
+odd steps and \(6d+b\) divisions by two. The aligned construction
+of Weaver \cite[Theorems~1 and 4]{Weaver} uses a common
+odd-step count and allows variable division totals.
+Here both counts may differ. Theorem~\ref{thm:unbalanced}
+allows one word to be a single letter. For equal lengths,
+Theorem~\ref{thm:word-cancellation} gives explicit bounds
+for two to seven types. Its proof uses the fact that a common
+future fixes a residue at two, while a common past fixes a
+residue at three.
+
+For longer concatenations, Theorem~\ref{thm:plane} gives
+\(x_0>2^N\) for \(N\ge512D\) letters and at most
+\(D^{1/4}/\lgx D\) words in the parsing, provided the
+larger word length \(D\) is sufficiently large.
+Theorem~\ref{thm:plane-spacers} allows short insertions.
+These results use polynomial cancellation and a logarithmic
+form estimate. Their starting thresholds are unspecified.
+
+\paragraph{Approximate returns.}
+For fixed \(k\), a return compares two factors with at most
+\(k\) unequal letters in corresponding positions. The copy
+bound in Section~\ref{sec:copycost} accounts for overlaps by
+charging the union of the later occurrences. It also lets
+us count parts of the earlier occurrences in
+Section~\ref{sec:returns-both}. On a fixed infinite positive
+path, Corollary~\ref{cor:fourteen} treats a density-one set
+of lengths, and Theorem~\ref{thm:return-spread} gives a
+different test at every sufficiently large length.
+Throughout these consequences the initial integer is fixed.
+In the finite estimates it can vary with the word.
+
+\paragraph{Switch positions.}
+For a run of length \(r\) the pair of exponents is
+\((6r,4r)\) or \((7r,5r)\). Section~\ref{sec:run-projections}
+gives short relations on these vectors and bounds the fraction
+of run length lists that can occur at a prescribed height.
+Section~\ref{sec:signed-buckets} uses cumulative exponents at
+switches. It permits a prescribed partition and signs, and
+relates the minimum support of a relation to the dimension
+of the space spanned by the relations. Both tests use the
+same family of integer samples.

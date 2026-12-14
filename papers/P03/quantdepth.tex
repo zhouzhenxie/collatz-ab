@@ -1,0 +1,343 @@
+\section{A rate for the mean depth}
+\label{sec:quantdepth}
+For \(x\ge1\) write \(\ell_1(x)=\ln(e+x)\) and
+\(\ell_{i+1}(x)=\ln(e+\ell_i(x))\).
+Recall \(F\) and \(B\) from Section~\ref{sec:subpower} and set
+\(G=1+F\).
+
+\begin{theorem}\label{thm:quantdepth}
+Uniformly in the fixed-root windows above, for each fixed
+\(1<r<B\),
+\[
+ \ln\left(\frac1N\sum_{a<T\le a+N}r^{M_I(T)}\right)
+       \ll_r \frac{\ell_1(G)}{\ell_4(G)},\qquad
+ \sum_{j\in I}\min(t_j,N)
+       \ll N\frac{\ell_1(G)}{\ell_4(G)}
+       \ll N\frac{\ell_1(N)}{\ell_4(N)} .
+\]
+\end{theorem}
+
+The additional saving comes from counting the exceptional
+\emph{scales} in the proof of Theorem~\ref{thm:allscales}.
+No bound on the location of the final exception is used.
+In particular this theorem does not supply a threshold beyond
+which a particular scale ratio has no exceptions.
+
+\subsection{A quantitative subspace estimate}
+
+Let \(P\) be a sufficiently large integer, put \(A=P^{1000P}\)
+and use scales \(Q=16P^l\), \(l\ge1\). Discard \(Q<A^{20}\).
+Use \(S=\{\infty,2,3\}\) and base-two logarithmic heights.
+We record a consequence of Evertse and Ferretti
+\cite[Theorem~3.1]{EF}. Let \(2\le n\le A\), with a fixed
+basis of rational forms at each of the three places, each
+determinant of local absolute value one. Suppose that
+\begin{itemize}
+\item a vector in \(\mathbb Z[1/6]^n\) has logarithmic
+projective height between \(Q/A^2\) and \(AQ\),
+\item the logarithmic inhomogeneous heights of all forms are
+at most \(Q/A^4\) and their values have local absolute values
+at most the respective maximum norms of the vector,
+\item the unnormalized product of the absolute values of the
+forms is at most \(2^{-Q/A^2}\).
+\end{itemize}
+Then all such vectors, over all eligible scales, lie in
+at most \(\exp(A^{O(1)})\) proper rational subspaces.
+Indeed the product of the local maximum norms is at least
+the projective height \(H\). In logarithms to base \(H\) the
+normalized exponents sum to at most \(-n-A^{-3}\).
+Truncate individual exponents below \(-2n\), then round upwards
+to multiples of \(A^{-4}/(6n)\). Even with a truncated entry
+the sum remains at most \(-n-A^{-4}\). Increase entries towards
+zero if necessary to make this an equality. There are at most
+\((C A^6)^{3n}\) resulting arrays, choosing the increase
+deterministically. Apply the cited theorem with field
+\(\mathbb Q\), parameter \(A^{-4}\), \(R=3n\) and degree
+one. Its large-height requirement holds even using the larger
+threshold \(\max(H^*,n^{n A^4})\), with \(H^*\) the maximum
+inhomogeneous height of the fixed forms. For one fixed system take this bound at the smallest scale under consideration. The count follows
+from (3.10).
+
+\subsection{Two estimates outside a controlled set of scales}
+
+Use any at most \(100P\) marks
+\(j_1<\cdots<j_m\) for the same root, followed by a terminal
+position \(T\) with \(T-j_1\le3Q\). Retain the notation
+\(a_i,f_i,g_i,R_i,V_i,h'_{j_i}\) in the proof of
+Lemma~\ref{lem:window-depth}, using this \(T\).
+Put \(\lambda=P^{-14}\). Except for at most
+\(\exp(A^{O(1)})\) scales, the following hold for every such list,
+without restriction on the preceding trajectory.
+\begin{enumerate}
+\item If every \(h'_{j_i}\ge Q/P\), at most one index satisfies
+\(g_i-f_i<\lambda Q\).
+\item If every \(g_i-f_i\ge\lambda Q\), then for any index \(b\)
+maximizing \(h'_{j_b}\),
+\begin{equation}\label{eq:quantdepth-sum}
+ \sum_{i\ne b}h'_{j_i}
+   \le \rho\sum_i(g_i-f_i)+Q/P^2,\qquad \rho=\lgx3 .
+\end{equation}
+\end{enumerate}
+
+To count failing scales, pick one witness on each. By coloring
+the integers \(l\) modulo \(\lceil 30\log_P A\rceil\) we may
+suppose consecutive scales differ by a factor at least \(A^{30}\).
+This costs only \(O(P)\) colors.
+
+For the first assertion take two offending indices \(i<k\).
+Choose \(d\in\{3,5,7\}\) so neither \(a_i\) nor \(a_k\)
+belongs to \((Q/P^{d+2},Q/P^d]\). For \(z=i,k\) replace
+\(Q_z\) of Lemma~\ref{lem:window-depth} by \(-1\)
+when \(a_z>Q/P^d\), otherwise retaining it. Write \(q_z\)
+for the resulting odd integer. Then
+\[
+          v_2(R_iq_k-R_kq_i)\ge Q/P^d .
+\]
+The difference is nonzero by the real ratio estimate of
+Section~\ref{sec:largerbase}, since both marks have positive
+depth. Each term is a binary unit of the form \(3^{-f_z}\)
+times a rational of height at most
+\(2\lambda Q+Q/P^{d+2}+4\), with only powers of three in
+its denominator. Their projective height has logarithm at
+most \(100Q\) and at least \(Q/P^d-1\), by clearing powers of
+three and using the nonzero binary difference on primitive
+coordinates. Use coordinate forms except for replacing the
+first by the difference at two. The small factors above cost
+less than \(Q/(2P^d)\) in the logarithm of the three-place
+product. The quantitative estimate applies and each resulting
+rational line can occur on only one of these separated scales
+by the two height bounds. This proves the first assertion.
+
+\subsection{Counting possible monomial dependencies}
+
+For \(m=1\) the sum is empty. Suppose the second assertion fails with fixed \(m\ge2\) and \(b\).
+Form the formal monomials in \(2^{a_1},\ldots,2^{a_m}\) of
+degree at most \(D=P^6\), and write \(e(M)\) for their binary
+exponents. There are at most \((D+1)^m\), and even \(m\)
+times this number is less than \(A\). We count the witnesses
+by a finite branching procedure. Each node is a collection
+of witnesses with selected identities
+\[
+             e(M)-e(M')=c
+\]
+common to the collection. Initially there are none. Use the
+equivalence classes generated by these identities, with the
+induced constant differences. At every noninitial node these
+differences have absolute value at most \(Q/A^{10}\) on all
+its scales, as verified below. A new identity will always
+merge two classes.
+
+Choose representatives by least degree first, breaking ties by
+a fixed order. Write \(n_t\) for the number of representatives
+of degree at most \(t\). Choose a multiple \(m\le t\le D\)
+of \(m\) with
+\(n_t/n_{t-m}\le1+P^{-3}\). This is possible since
+\((1+P^{-3})^{\lfloor D/m\rfloor}>(D+1)^m\) for large \(P\).
+Use all \(M R_i\) with representatives of degree at most \(t\)
+as coordinates. Their logarithmic projective height is at most
+\(100(D+1)Q\), on clearing a common power of three. It is
+at least \(\lambda Q\) since two \(R_i\)'s have ternary orders
+separated by at least \(\lambda Q\).
+
+At two make precisely the block replacements in
+Lemma~\ref{lem:window-depth}, using \(b\) and the representatives
+of degree at most \(t-m\). The forms are fixed on this node,
+since each product reduces to its representative times a fixed
+power of two. Their logarithmic inhomogeneous heights are at
+most \(3Q/A^{10}+\lgx(2m)\). The diagonal transformations
+are the differences with the \(b\)-th entry retained. Indeed
+every positive exponent increment in the suffix formula is
+at least \(\lambda Q\) since \(a_i\ge g_i-f_i\), so even
+after reduction the new representative has strictly larger
+evaluated exponent. Ordering by that exponent at any one
+witness gives triangular blocks and determinant of absolute
+value one. Even if a reduction uses a negative exponent,
+the values of the forms have binary absolute value at most
+one, which is the local maximum norm since the constant
+monomial occurs. Use coordinates at infinity and three.
+
+The logarithm of the unnormalized product is at most
+\[
+ n_t\left(\rho\sum_i(g_i-f_i)+O(m)\right)
+        -n_{t-m}\sum_{i\ne b} h'_{j_i} \le -Q/A^2 ,
+\]
+since \(\rho\sum_i(g_i-f_i)\le24Q\) and
+\eqref{eq:quantdepth-sum} fails. The quantitative estimate
+covers these witnesses by \(\exp(A^{O(1)})\) proper subspaces.
+Assign each witness to one such subspace.
+
+Within each assigned collection scan the vectors in increasing
+scale order. Set aside the at most \(A\) vectors adding to the
+rational span of all preceding ones, counting those vectors
+as individual exceptions. On each of the at most \(A+1\)
+intervening runs the previous span is fixed and proper. It
+has an integer annihilator giving a fixed relation
+\[
+             \sum_i R_i Z_i=0,\qquad Z_i=\sum_M c_{i,M} M ,
+\]
+with the coefficients not all zero. For every scale \(Q\)
+in the run their absolute values are at most \(2^{Q/A^{20}}\).
+Indeed use maximal minors from preceding independent primitive
+vectors, each of logarithmic height at most \(AQ/A^{30}\),
+and the dimension bound \(A\). This avoids any height
+requirement on the subspaces supplied by the theorem.
+
+Let \(i\) be the largest index with some \(c_{i,M}\ne0\).
+If \(Z_i\ne0\), then \(v_3(Z_i)\ge\lambda Q\) by the
+separation of the \(g_i\)'s and integrality of the other \(Z\)'s.
+Consider the vector of all representatives \(M\) of degree
+at most \(t\), including one. Its logarithmic height is
+\(\max_M e(M)\le7D\cdot3Q\), and is at least \(\lambda Q/2\)
+by comparing \(3^{\lambda Q}\le |Z_i|\) with the sum defining it.
+It has dimension at least two. At three replace one coordinate
+by \(Z_i\) divided by a nonzero coefficient of least ternary
+order, replacing that coefficient's coordinate. The determinant
+is a unit, the form has logarithmic inhomogeneous height
+at most \(Q/A^{20}\), and the retained ternary order is at
+least \(\lambda Q/2\). All other forms are coordinates, and
+every coordinate has product one over the three places.
+The quantitative estimate again covers these vectors by
+\(\exp(A^{O(1)})\) proper rational subspaces.
+When \(Z_i=0\) there is already a fixed proper subspace.
+
+For each of these last subspaces choose a nonzero integer
+annihilator \((d_M)_M\). The equation \(\sum_M d_M M=0\)
+forces a tie between two nonzero terms at minimum binary order.
+For a fixed tied pair this gives the new identity
+\[
+        e(M)-e(M')=v_2(d_{M'})-v_2(d_M)
+\]
+between distinct representatives. Split by such pairs, then
+discard and count the first witness of each nonempty child.
+On its remaining scales all exponent differences fixed within
+the enlarged classes have absolute value at most \(Q/A^{10}\).
+Indeed the differences hold also on that discarded witness,
+where all exponents are at most \(21D Q/A^{30}\).
+This verifies the invariant without any bound on \(d_M\).
+
+Each descent reduces the total number of classes, initially
+at most \(A\), and branches and individual exceptions at a node
+together number at most \(\exp(A^{O(1)})\).
+Thus the total number of exceptional scales is bounded by
+\(\exp(A^{O(1)})\), including the choices of \(m,b\), colors
+and initial small scales. This proves the two assertions.
+
+\subsection{Applying the count to ordered intersections}
+
+In the size group \(Q/P<u_j\le Q\) of
+Theorem~\ref{thm:allscales}, take the intervals meeting a
+test cell of length \(Q/16\). The two-start bound there gives
+at most \(100P\) intervals. For any scale outside the exceptions,
+use the window from their first start through the last right
+endpoint, of length at most \(3Q\). All local precisions are
+at least \(6Q/P\). Delete at most one start by assertion 1
+to ensure that every gap between remaining starts has
+\(g_i-f_i\ge\lambda Q\), also after passage to any sublist.
+
+The total binary cost of the intervals is \(O(Q)\), with an
+absolute constant. To check this directly, also drop the last
+start if its terminal gap fails the separation test. Recompute
+with the same right endpoint. The gaps now all pass, because
+extending a preceding gap cannot move its last A backwards.
+Use assertion 2, noting that each omitted interval and the
+index of greatest precision cost at most \(7Q\) each.
+
+For an intersection \(D=[j,z)\) in the proof of (*) with
+\(|D|>Q/(4P)\), repeat the same argument with the exact
+right endpoint \(z\), using \(j\) as anchor. If the terminal
+gap beginning at \(k\) fails the test, omit that last start
+temporarily. As in (*), the cost of the omitted interval is
+covered by \(\rho\nu([k,z))\), while the last A in the new
+final gap lies within \(\lambda Q\) ternary steps of \(k\)
+or earlier. Thus the sum in (*) is at most
+\[
+        K\mu(D)+\rho\lambda Q+Q/P^2.
+\]
+This is at most \(C\mu(D)\) for any fixed \(C>K\) and
+sufficiently large \(P\). The smaller intersections still
+use the elementary two-start bound. Hence the averaging
+constant \(C_r\) of Theorem~\ref{thm:allscales} holds on all
+nonexceptional scales for sufficiently large \(P\) in terms
+of each fixed \(1<r<B\). On an exceptional scale use the
+pointwise bound \(100P\) on its contribution.
+
+To finish, apply the proof of Corollary~\ref{cor:subpower}
+with \(r<r'<B\) fixed and \(k\) fixed in terms of \(r\).
+For the deep marks of length at least \(N/G^k\), the logarithm
+of the normalized moment at \(r'\) is bounded by
+\[
+       O_r\left(\ln P +1+\frac{\ln G}{\ln P}
+                         +P\exp(P^{O(P)})\right).
+\]
+Here the first term allows the initial covering by complete
+cells, the next two count contributing scales, and the last
+accounts for all exceptions. The shortest ungrouped lengths
+\(u_j\le16\) cost at most 16 at any level.
+For large \(G\) choose \(P=\lfloor\sqrt{\ell_3(G)}\rfloor\).
+Then \(P^{O(P)}=\ell_2(G)^{o(1)}\), so the exceptional term
+is \(\ell_1(G)^{o(1)}\), and \(\ln P\asymp\ell_4(G)\).
+The discarded short deep intervals and the shallow count
+are handled as in Corollary~\ref{cor:subpower}, with constants
+independent of \(P\). Bounded \(G\) is covered by that corollary
+directly. Jensen's inequality and the right-edge estimate
+of Theorem~\ref{thm:tails} give the length bound. The final
+comparison uses \(G\le N+1\) and eventual monotonicity.
+\hfill\(\square\)
+
+\subsection{All positions and an arbitrary common binary unit}
+
+\begin{corollary}\label{cor:unit-depth}
+Let \(U\) be any element of \(\mathbb Z_2^\times\). In any
+interval \(I=[a,a+N)\) of a normalized integer trajectory
+defined through \(a+N\), use \emph{every} position, setting
+\[
+ h_j=v_2(X_j-U3^{J_j}),\qquad
+ t_j=\lfloor h_j/7\rfloor,\qquad X_j=127(115n_j+27).
+\]
+Allow \(+\infty\) when the difference vanishes. Define \(F\)
+and \(M_I(T)\) using these depths. Both bounds of
+Theorem~\ref{thm:quantdepth} hold uniformly in \(U\).
+In particular \(U=5635\cdot3^{-J_p}\) removes all surrounding-letter
+and binary-cost restrictions on positions tested after \(p\).
+\end{corollary}
+
+\begin{proof}
+A positive depth forces A since \(X_j\) is then odd.
+At all such positions \(n_j\equiv60\bmod64\), so
+\(3^{J_k-J_j}\equiv1\bmod64\) for two of them with \(j<k\).
+Thus \(16\mid J_k-J_j\). With increments four and five
+the gap is either four, in which case the word is
+\(\mathrm A^4\), or at least seven.
+
+The only use of the previous spacing of 25 in the local
+scale arguments is to exclude equality in the real ratio
+test for two low-cost indices. For gaps at least seven
+\((17/81)(81/64)^7>1\) suffices. For a gap of four the
+indices must be consecutive in the list. In the notation
+of the first scale assertion, \(W_i=\mathrm A^4\) gives
+\(H_{W_i}/P_i=(1-(64/81)^4)/17\), and therefore
+\[
+ \left|\frac{R_i q_k}{R_k q_i}\right|
+                 \ge (81/64)^4-1>1.
+\]
+All congruences eliminating the common target use
+\(U3^{J_{j_1}}\) in place of the former \(C3^{J_{j_1}-J_p}\).
+No target enters the rational vectors of the subspace estimates.
+The three-mark elimination in Theorem~\ref{thm:cone} likewise
+uses only a common target and the initial A of each gap.
+Its two successive congruences follow by substitution with
+this \(U\) in the same way. Its proof requires only the
+trajectory through the last mark for levels beyond the window.
+
+These facts give both the interval estimates in the preceding
+subsections and the qualitative spacing of
+Theorem~\ref{thm:largerbase}, whose low-cost ratio test is
+the same. For the shallow tail in Theorem~\ref{thm:tails},
+a stopping word at binary cost \(7k\) still fixes \(X_j\)
+modulo \(2^{7k}\), and hence fixes at most one residue for
+\(J_j\) modulo \(2^{7k-2}\) when \(t_j\ge k\), since \(U\)
+is a unit. This supplies all inputs to the moment proof
+and the right-edge estimate. All arithmetic precisions used
+there are truncated by the binary distance to the endpoint,
+so an infinite depth causes no change.
+\end{proof}

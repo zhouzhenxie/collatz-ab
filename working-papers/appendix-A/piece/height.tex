@@ -1,0 +1,215 @@
+\section{A height inequality for linear relations over a field of units}
+\label{sec:height}
+We prove an auxiliary result for rational sequences. It allows
+arbitrary rational functions of a fixed list of varying units
+as coefficients in a dependence. The key point is to retain the
+cost of a single basis even when those functions have large
+denominators.
+
+\subsection{The limiting field}
+Use \(\mathcal S\) consisting of infinity and a fixed finite set of primes, and \(|p|_p=p^{-1}\).
+Write \(h(a/b)=\lgx\max(|a|,b)\) in lowest terms, \(b>0\).
+We work along integer scales \(N\to\infty\), with a countable
+family of rational sequences of height \(O(N)\).
+Pass to a diagonal subsequence so that every polynomial over
+\(\mathbb Q\) in these sequences is either eventually zero or
+eventually nonzero. For every nonzero rational expression \(y\)
+we may assume the following limits exist,
+\[
+ \lim h(y)/N,\qquad
+ \rho_v(y)=\lim N^{-1}\lgx|y|_v\quad(v\in\mathcal S).
+\]
+All the quantities are bounded before passage to the limit,
+by the elementary height bounds for sums, products and inverses.
+We identify expressions equal eventually. The resulting field
+contains the subfield \(L\) of elements of height \(o(N)\).
+On nonzero elements of \(L\) all \(\rho_v\) vanish.
+Put \(\rho_v(0)=-\infty\). Each \(\rho_v\) is logarithmically
+multiplicative and satisfies the ultrametric upper bound on sums,
+including at the real place because the factor two disappears
+after normalization. Any independence over \(\mathbb Q\) in
+this field persists on further subsequences.
+
+We use the following consequence of the Subspace Theorem
+\cite[formula (1.1)]{EF}. On an independent list of rational
+sequences over \(\mathbb Q\) with common denominator away from
+\(\mathcal S\) of logarithm \(o(N)\), choose at each place a
+full independent system of fixed rational linear forms. The sum
+of the corresponding \(\rho_v\) of their values is nonnegative.
+Indeed a negative sum gives an exponentially small product.
+Clearing the indicated denominator costs \(2^{o(N)}\) in that
+product. Scaling the resulting vector of \(\mathcal S\)-integers
+to primitive integral coordinates cannot increase the product
+by the product formula. Its projective height is at most
+\(2^{O(N)}\). The theorem gives a fixed rational relation along
+an infinite subsequence, a contradiction. For one coordinate use
+the product formula directly.
+
+Choose finitely many positive units \(\prod_{p\in\mathcal S,\ p<\infty}p^{a_p}\) from the sequences,
+with integer exponents of magnitude \(O(N)\). Their group modulo
+\(L^\times\) is free abelian since it is finitely generated and
+\(h(u^m)=|m|h(u)\) prevents torsion. Lift a basis to
+\(u_1,\ldots,u_d\), and set
+\[
+ R=L[u_1^{\pm1},\ldots,u_d^{\pm1}],\qquad F=\operatorname{Frac} R .
+\]
+
+\begin{lemma}\label{lem:gauss}
+The ring \(R\) is a Laurent polynomial ring in the indicated
+variables. For a nonzero polynomial with distinct exponents
+and nonzero \(a_e\in L\),
+\[
+             \rho_v\left(\sum_e a_e u^e\right)=
+                       \max_e\rho_v(u^e)\qquad(v\in\mathcal S).
+\]
+\end{lemma}
+\begin{proof}
+First take a list of monomials independent over \(L\).
+Choose a rational basis \(\omega_j\) of the span of the
+coefficients. All \(u^e\omega_j\) are independent over
+\(\mathbb Q\). Their total logarithmic weight over the specified
+places is zero. At one place replace an attaining coordinate
+with nonzero coefficient by the displayed sum. The forms remain
+independent, so the preceding Subspace Theorem consequence gives
+the lower bound. The reverse bound follows from the ultrametric
+inequality.
+In a minimal dependence one monomial would equal a combination
+of an independent list. The weight vectors of distinct monomials
+are distinct, since equality makes all prime exponents in
+their ratio \(o(N)\). Each vector sums to zero. At some place
+the omitted monomial has smaller weight than a retained one,
+contradicting the formula. This proves both assertions.
+\end{proof}
+
+\subsection{The inequality}
+Let \(Y=(Y_1,\ldots,Y_m)\) be a list of nonzero
+\(\mathcal S\)-integer sequences in the limiting field.
+For an \(F\)-basis of their span write the \(Y_i\) as columns in
+that basis. Clear denominators from the maximal minors and remove
+their common factor in the unique factorization domain \(R\).
+Write \(P_I\) for the list indexed by
+column sets of size \(r=\dim_F\langle Y\rangle\).
+These are the Pl\"ucker coordinates up to a common Laurent unit.
+Such a unit has weight sum zero by Lemma~\ref{lem:gauss} and
+the product formula on monomials. Thus the next inequality is
+well-defined.
+
+\begin{theorem}\label{thm:height}
+We have
+\begin{equation}\label{eq:height}
+ \sum_{v\in\mathcal S}
+ \min_{I:P_I\ne0}
+ \left(\sum_{i\in I}\rho_v(Y_i)-\rho_v(P_I)\right)\ge0 .
+\end{equation}
+The same holds if a common denominator outside \(\mathcal S\)
+has logarithm \(o(N)\).
+\end{theorem}
+
+The proof uses a calculation for polynomial multiplication. We
+give it first, temporarily denoting an arbitrary valued field by
+\(F\).
+\input{volume}
+
+\subsection{Induction on the number of variables}
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+We keep the small common denominator condition throughout. It
+is preserved by multiplication by the chosen units. Clearing
+is only required at application of the Subspace Theorem. At \(d=0\) put \(F=L\). Choose a reference
+basis \(Z_b\) among the \(Y_i\) and express every \(Y_i\) in it.
+Let \(A_t\) be the rational span of all products of at most \(t\)
+of the finitely many coefficients, including 1. Its dimension
+\(a_t\) grows at most polynomially, hence
+\(\limsup a_{t-1}/a_t=1\).
+
+Take a rational basis \(\eta_j\) of \(A_t\) and use the
+\(ra_t\) independent coordinates \(Z_b\eta_j\).
+At each \(v\) take a minimizing basis \(I\) in
+\eqref{eq:height}. All its nonzero minor weights are zero.
+The \(Y_i\omega_j\) for \(i\in I\) and \(\omega_j\) in a basis
+of \(A_{t-1}\) are independent rational forms in these coordinates.
+Extend them by \(r(a_t-a_{t-1})\) coordinate forms.
+The coefficients of these forms are fixed rationals for fixed
+\(t\), and their evaluation uses only additional denominators
+of logarithm \(o(N)\). The Subspace Theorem consequence above
+gives
+\[
+ 0\le a_{t-1}\sum_v\min_{I:P_I\ne0}\sum_{i\in I}\rho_v(Y_i)
+                 +O(a_t-a_{t-1}).
+\]
+The constant depends only on the weights of the original basis.
+Let \(t\) run along a subsequence realizing the upper limit.
+
+Now suppose \(d>0\), put \(t=u_d\), and use \(R',F'\) for the
+ring and field on the other variables. Write \(c=m-r\).
+If \(c=0\), the sole minor can be taken to be one and the
+claim follows term by term from the product formula.
+Otherwise the space of \(F\)-linear relations has dimension \(c\).
+By complementary minors its primitive row-space coordinates
+\(Q_J\) are the \(P_{J^c}\) up to signs and a common unit.
+Indeed one can row reduce the column matrix to \([I\ B]\)
+after permuting columns and use \([-B^{\top}\ I]\)
+for relations. Thus \eqref{eq:height} is equivalent to
+\begin{equation}\label{eq:relation}
+ \sum_v\max_{|J|=c}\left(\rho_v(Q_J)+\sum_{i\in J}\rho_v(Y_i)\right)
+             \le\sum_i\sum_v\rho_v(Y_i).
+\end{equation}
+
+Take a basis \(K\) of the module of polynomial relations in
+\(F'[t]^m\). This module is free of rank \(c\), and is a direct
+summand since its quotient embeds in the limiting field as a
+torsion-free module over the principal ideal domain \(F'[t]\).
+The quotient is finitely generated and hence free.
+We may choose the leading coefficient vectors of the rows
+independent over \(F'\). If dependent, select a row of largest
+degree among those in a dependence, and cancel its leading term
+using polynomial multiples of the others. This is an invertible
+row operation decreasing the sum of row degrees.
+Write \(d_j=\deg K_j\). The row minors \(q_J=\det K_J\)
+have gcd one over \(F'[t]\), since the basis extends to a basis
+of the free module. Clear denominators in \(R'\) in each row,
+retaining the same notation. Now \(q_J\in R'[t]\) and their
+gcd in \(R'[t]\) is precisely the gcd \(g\in R'\) of all
+their coefficients, up to units. This follows from Gauss's lemma.
+Thus \(Q_J=q_J/g\) is a primitive list also in \(R\).
+
+Apply induction over \(F'\) to the list \(t^lY_i\) for
+\(0\le l\le T\), \(1\le i\le m\).
+Its full relation matrix over \(F'\) is \(K_T\) of
+Lemma~\ref{lem:volume}, since
+\(\deg\sum_j f_jK_j=\max_j(\deg f_j+d_j)\) for a nonzero
+polynomial combination, by independence of leading vectors.
+Let \(g_T\in R'\) be the gcd of its maximal minors.
+We claim
+\begin{equation}\label{eq:content}
+                  \rho_v(g_T)=(T+1)\rho_v(g)+O(1)
+\end{equation}
+for suitable choices of associates. Only finitely many irreducibles
+of \(R'\) can occur in \(g_T\), independently of \(T\).
+Indeed \(K(0)\) has full row rank over \(F'\) by the direct
+summand property. Choose a nonsingular constant-term minor.
+For each shift \(s\) keep its active rows \(j\) with
+\(s\le T-d_j\), and choose a fixed nonsingular square minor on
+those rows of \(K(0)\). Taking those columns at degree \(s\)
+yields a block triangular minor with these diagonal blocks.
+There are only finitely many choices of row subsets.
+
+For each possible prime factor \(\pi\) of \(g_T\) or \(g\)
+apply Lemma~\ref{lem:volume} to \(K\) over \(F'\) with logarithm
+\(-\operatorname{ord}_\pi\), all weights zero. It gives
+\[
+ \operatorname{ord}_\pi(g_T)=(T+1)\operatorname{ord}_\pi(g)+O(1).
+\]
+Choosing fixed representatives of this finite set of primes
+and taking products proves \eqref{eq:content}.
+
+Finally use the lemma at each \(v\), with \(\tau=\rho_v(t)\),
+\(\beta_i=\rho_v(Y_i)\). The Gauss extension is exactly
+\(\rho_v\) by Lemma~\ref{lem:gauss}, clearing denominators
+in \(F'\) if necessary. Divide the minors by \(g_T\) in the
+inductive inequality \eqref{eq:relation}. The terms \(W_T\)
+sum to zero because \(\sum_v\rho_v(t)=0\).
+Using \eqref{eq:content}, the left side is \(T+1\) times the
+desired left side plus \(O(1)\), while the right side is
+exactly \(T+1\) times the desired right side. Division and
+passage to the limit complete the induction.
+\end{proof}

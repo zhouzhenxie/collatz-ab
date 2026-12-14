@@ -1,0 +1,207 @@
+\section{Height and spacing at consecutive nonsingular Hankel orders}
+\label{sec:normal}
+
+For the rest of the paper assume one fixed positive legal
+path of infinite length. The implied constants may depend on
+its initial boundary \(x_0\). Retain \(a_i,y_i,Y_i\) from
+Section~\ref{sec:identity} and put
+\(\rho=\lgx 3\), \(\gamma=\lgx\lambda=4\rho-6\).
+A nonnegative integer \(n\) is called normal if
+\(\mathcal D_n=\det(a_{i+j})_{0\le i,j<n}\ne0\), taking \(\mathcal D_0=1\).
+At such an order let \(Q_n\) be the unique primitive integral
+polynomial with positive leading coefficient, of degree \(n\),
+for which \((Q_n(T)a)_j=0\) at \(0\le j<n\), with \(T\)
+the forward shift. A polynomial of degree \(r\) gives a
+recurrence on a prefix of length \(N\) if it kills \(a\) at
+all shifts \(0\le j<N-r\). Put \(u_n=(Q_n(T)Y)_0\).
+For a prefix of \(N\) letters let \(R_N\) be the rational rank of
+\((a_{i+j})_{0\le i<N-r,\,0\le j\le r}\), \(r=\lfloor N/2\rfloor\).
+Write
+\[
+ C(t)=\lgx\frac{2}{1+z}-\frac{t}{2}\lgx(1-z^2),
+ \qquad z=\frac1{1+t},\qquad K=\frac{6+C(19/100)}{\gamma}<18.503.
+\]
+
+\begin{theorem}\label{thm:normal}
+There are infinitely many normal orders. For consecutive ones
+\(n<m\), put \(L=m-1\). Then \(u_n,u_m\) cannot both vanish.
+If \(u_n\ne0\), one has
+\begin{equation}\label{eq:normal-cost}
+ (n+1)(x_0+4)\|Q_n\|_\infty
+ \ge 2^{6L-\gamma n+b_L-\rho b_n}
+ \ge 2^{(13-5\rho)n+6(L-n)} .
+\end{equation}
+In this case \(m<1.087n\) for all sufficiently large \(n\).
+For every pair one has \(m\le Kn+O(\log(n+2))\).
+Consequently for every sufficiently large real \(M\),
+some normal \(n\in[M,20.12M]\) satisfies
+\eqref{eq:normal-cost}. Throughout
+\(2n\le N\le n+m-1\) the same coefficient bound for \(u_n\ne0\) holds for every nonzero integral
+recurrence of order at most \(n\) on the prefix of length \(N\).
+
+For all consecutive positive normal orders the exact rank is
+\[
+ R_N=\begin{cases}
+ n,&2n-1\le N\le n+m-1,\\
+ N+1-m,&n+m-1\le N\le2m-1.
+ \end{cases}
+\]
+In particular \(R_N\ge N/(1+K)-O(\log(N+1))\).
+Whenever \(R_N\) is on a plateau with left order \(n\)
+and \(u_n\ne0\), it is at least \(N/2.087\) for large \(N\).
+If the limiting frequency \(b_j/j\) exists, the estimate
+\(m<1.087n\) on those orders improves to \(m=n+o(n)\).
+\end{theorem}
+
+\begin{proof}
+By the block maps \(Y_{i+1}=\lambda(Y_i+a_i/243)\).
+Since \(\lambda^{-i}Y_i=x_0+C_0(i)\) is nondecreasing,
+the normalized translation bound gives
+\[
+ \xi=\lim_{i\to\infty}\lambda^{-i}Y_i\in[x_0,x_0+4],
+ \qquad 0\le\xi\lambda^i-Y_i\le4s^{b_i}.
+\]
+For an integral polynomial \(Q\) killing \(a\) at the first
+\(L\) shifts, \(V_j=(Q(T)Y)_j=\lambda^j V_0\)
+for \(0\le j\le L\). In particular if \(\deg Q=n\), then
+\begin{equation}\label{eq:normal-binary}
+ 2^{6L+b_L}\mid 3^{b_n}V_0
+\end{equation}
+in the integers, since \(2^{-b_L}V_L\) has odd denominator.
+No nonzero rational polynomial kills all shifts. Otherwise clear
+denominators in one of
+minimal degree. Letting \(L\) tend to infinity gives \(V_0=0\),
+then \(\xi Q(\lambda)=0\) by real convergence.
+Dividing by \(T-\lambda\) gives a shorter annihilator of \(a\)
+since \((T-\lambda)Y=\lambda a/243\), a contradiction.
+
+Given a normal \(n\), let \(L\) be the first shift with
+\((Q_n(T)a)_L\ne0\) and set \(m=L+1\).
+Every leading square of size strictly between \(n\) and \(m\)
+is singular by the same relation. In the square of size \(m\)
+replace the last \(m-n\) columns by the convolutions with
+\(T^jQ_n\), \(0\le j<m-n\). The column operation is invertible.
+The upper right block is zero and the lower right block is
+anti-triangular with nonzero anti-diagonal. Thus \(m\) is normal.
+For \(2n-1\le N\le n+m-1\) the balanced rectangle contains the
+order \(n\) square, and the recurrence gives rank at most \(n\).
+For larger \(N\le2m-1\) the rectangle is obtained from the order
+\(m\) square by deleting \(2m-1-N\) rows and columns in total.
+The matching upper bound follows by adding one row or column at
+a time starting at \(N=n+m-1\).
+
+Let \(\mathcal A(Z)=\sum_{i\ge0}a_iZ^{-i-1}\) formally and let \(\Pi_n\)
+be the polynomial part of \(Q_n\mathcal A\). Its remainder begins with a
+nonzero term of degree \(-m\). Hence \(Q_m\Pi_n-Q_n\Pi_m\)
+is a nonzero constant. Indeed \(Q_m(Q_n\mathcal A-\Pi_n)\)
+has a nonzero constant term and no positive powers, while
+\(Q_n(Q_m\mathcal A-\Pi_m)\) has only negative powers.
+Their difference is polynomial. Moreover
+\[
+ u_n=x_0Q_n(\lambda)+\lambda \Pi_n(\lambda)/243
+\]
+by iteration of the boundary recurrence. The two consecutive
+values cannot vanish simultaneously, and \(Q_n(\lambda)\ne0\)
+whenever \(u_n=0\).
+If \(u_n\ne0\), \eqref{eq:normal-binary} and
+\(|u_n|\le (x_0+4)\lambda^n\|Q_n\|_1\)
+give \eqref{eq:normal-cost}, using \(b_L\ge b_n\) and
+\(b_n\le n\). Any polynomial of degree at most \(n\) satisfying the first
+\(n\) shifts is a multiple of \(Q_n\), integral if the coefficients
+are integral. If \(u_n=0\), the real estimate at shift \(L\)
+and \(|Q_n(\lambda)|\ge2^{-6n}\) give
+\begin{equation}\label{eq:normal-real}
+ \lgx\|Q_n\|_1\ge \gamma L-6n+(\rho-1)b_L+\lgx x_0-2.
+\end{equation}
+
+We record the relevant complementary-minor estimate explicitly.
+Suppose that a \(d\)-by-\((d+q)\) matrix of Hankel rows
+\((a_{i+j})_{0\le j<d+q}\) has rank \(d\) and its kernel
+contains the coefficient vectors of \(Z^kG\) for \(0\le k<q\),
+where \(G\) is primitive integral of degree \(d\).
+Let \(W\) be the range (maximum minus minimum) of
+\(\sum_i b_{i+\pi(i)}\) over injections from the chosen rows
+to the columns. If \(q=\lceil td\rceil\), \(t>0\) fixed, then
+\begin{equation}\label{eq:normal-minor}
+ \lgx\|G\|_1\le \rho W/q+C(t)d+O_t(\log(d+1)).
+\end{equation}
+Indeed let \(B\) have these \(q\) vectors as rows.
+Its maximal minors have gcd one, by independence of the shifts
+modulo each prime. They agree with the complementary row minors
+up to signs and one scalar, as seen by reducing the original
+matrix to \((I\ E)\) with kernel basis \((-E^t\ I)\).
+Multiplying all original minors by \(3^{u_+}/2^{u_-}\), where
+\(u_+,u_-\) are the extreme sums, gives integers bounded by
+\(d!211^d3^W\). By primitivity this also bounds the minors of \(B\).
+
+Choose \(|\zeta|=1\) maximizing \(|G(\zeta)|\) and take
+\(v_j\) to be the \(q\)-th roots of unity rotated by a common
+uniform random angle. Put \(w_j=\zeta(z+v_j)/(1+zv_j)\)
+with \(z=1/(1+t)\).
+By Cauchy--Binet and Hadamard,
+\[
+ \prod_j |G(w_j)|\prod_{i<j}|w_i-w_j|
+ \le \binom{d+q}{q}d!211^d3^W q^{q/2},
+\]
+by multiplying \(B\) by the evaluation matrix \((w_j^i)\).
+The mean log modulus of \(A+B'e^{i\theta}\) is
+\(\lgx\max(|A|,|B'|)\) in base two.
+Applying this to each root \(r\) of \(G(\zeta Z)\), using
+\(\max(|z-r|,|1-zr|)\ge(1+z)|1-r|/2\),
+bounds the mean of \(\lgx|G(w_j)|\) below by
+\(\lgx|G(\zeta)|+d\lgx((1+z)/2)\).
+The mean log of the Vandermonde factor is
+\(\frac q2\lgx q+\binom q2\lgx(1-z^2)\)
+by subtracting the fractional linear expressions and using
+orthogonality of the roots of unity.
+Now \(\|G\|_1\le(d+1)|G(\zeta)|\) by Fourier inversion,
+giving \eqref{eq:normal-minor}.
+
+Suppose \(u_n\ne0\) and \(m\ge1.087n\).
+Take \(d=n\), \(t=87/1000\), \(G=Q_n\) and the first \(n\)
+rows. These are available since \(q\le m-n\).
+If two injections differ positively on \(k\) rows, the gain
+there is at most the largest \(k\) column indices minus the
+smallest \(k\), in sum. Hence \(W\le(d+q)^2/4\).
+By \eqref{eq:normal-minor} the upper bound per degree is
+\(\rho(1+t)^2/(4t)+C(t)+o(1)<5.56\), whereas the lower bound
+from \eqref{eq:normal-cost} is at least
+\(13-5\rho+6t-o(1)>5.59\).
+If \(b_j/j\to\beta\), then for any fixed \(t>0\) and
+\(m\ge(1+t)n\) the same argument uses
+\(W\le\beta nq+o(n^2)\). Indeed the row indices cancel in
+the linear term and the two column sums differ by at most
+\(nq\). Taking arbitrarily small fixed \(t\) gives the asserted
+improvement since \(C(t)\to0\).
+
+It remains to bound gaps for \(u_n=0\), and we may suppose
+\(m\ge18.4n\). Write \(Q_n=Z^\ell G\), \(G(0)\ne0\),
+\(d=n-\ell\). Here \(d\ge1\) by positivity.
+Take \(t=19/100\), \(q=\lceil td\rceil\).
+Choose the rows with indices \(\ell+kd,\ldots,\ell+(k+1)d-1\)
+for one of \(0\le k<17\).
+The first \(d\) columns are independent on each such interval.
+Indeed the first \(n\) rows from \(\ell\) have rank \(d\)
+on those columns by \(\mathcal D_n\ne0\), and the recurrence \(G\)
+propagates row spans in both directions since its end coefficients
+are nonzero. All \(q\) shifts annihilate the selected rows.
+All entries occur before index \(L\), since
+\(\ell+17d+d+q-1\le18.19n\le L\) for large \(n\).
+Across these 17 choices the sum of the widths is at most
+\[
+ \sum_{i=\ell}^{\ell+17d-1}(b_{i+d+q-1}-b_i)
+ \le(d+q-1)b_L.
+\]
+Using the least width in \eqref{eq:normal-minor} gives
+\[
+ \lgx\|Q_n\|_1\le
+ \frac{119\rho}{323}b_L+C(19/100)n+O(\log(n+1)).
+\]
+Since \(119\rho/323<\rho-1\) by \(3^{204}>2^{323}\),
+\eqref{eq:normal-real} gives the claimed bound on \(m\).
+The lower rank bound follows at the right end of each plateau
+and hence everywhere by the rank formula. Finally consecutive
+normal orders with nonzero \(u\), ignoring orders with zero
+\(u\), have ratio at most \(1.087K+o(1)<20.12\), proving
+the scale assertion.
+\end{proof}

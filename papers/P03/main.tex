@@ -1,0 +1,80 @@
+\input{style}
+\numberwithin{equation}{section}
+\title{Branching and overlap bounds for carry arrays\\
+of two Collatz blocks}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Collatz blocks \(OOOOEE\) and \(OOOOOEE\), a bound on
+two-row carry minors defines a tree of continuations of a prefix.
+We relate its width to overlaps of intervals whose lengths are
+given by binary valuations. On a fixed positive infinite path
+the sum over all eligible roots of lengths starting before \(T\)
+and exceeding any fixed positive fraction of \(T\) is at most
+\((0.1322+o(1))T\), counting multiplicity. Long periodic
+intervals contribute to the same height bound. At a fixed root,
+the sum of depths in any window of length \(N\), each truncated at
+\(N\), is \(O(N\ln N/\ln\ln\ln\ln N)\). We also give conditions
+on factor entropy and returns of finite words that force
+repeated branching. The existence of an infinite integer path
+remains open.
+\end{abstract}
+
+\section{Introduction and main results}
+\label{sec:intro}
+\input{blocks}
+\input{overview}
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{array}
+\input{notation}
+\input{forks}
+\input{spine}
+\input{guard27}
+\input{local}
+\input{guard}
+
+\input{cone}
+\input{optimal}
+\input{mass}
+\input{periodmass}
+\input{rationalmass}
+
+\input{tails}
+\input{decay}
+\input{chains_B}
+\input{moments_B}
+\input{endpoint}
+\input{quantdepth}
+
+\input{jointdepth}
+\input{entropyguard}
+\input{normalguard}
+\input{returnguard}
+\input{separate}
+
+\input{scope}
+\input{ai-use}
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{BK}
+Y. Bugeaud and H. Kaneko,
+\emph{On the digital representation of smooth numbers}.
+\url{https://arxiv.org/abs/1704.00432}.
+\input{efref}
+\bibitem{Spines}
+\emph{Branching along one infinite word in two Collatz blocks},
+companion manuscript.
+\bibitem{Gcd}
+\emph{Common divisors and prime powers along two increasing
+Collatz blocks}, companion manuscript.
+\bibitem{Progressions}
+\emph{Progression counts and the shape of extremal steps in two
+Collatz residue sets}, companion manuscript, Corollary~7.3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+Gap templates vs direct affine evaluation, tuples 62402
+Direct equal-length multiset search, words 444 multisets 274179 critical pairs 2328
+Net counts checked 52 signed chains examined 7636540
+Three-type witness mass 105 and Collatz witness mass 2147, defect -3888 confirmed

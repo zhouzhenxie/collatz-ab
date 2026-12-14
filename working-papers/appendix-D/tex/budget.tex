@@ -1,0 +1,148 @@
+\section{The sum of the leg lengths}
+\label{sec:leg-budget}
+
+Keep the notation of Section~\ref{sec:carry-area}. For a positive
+zero cell use its rational label \(R=A2^V3^{-f}\), with
+\(U=\rho f,\ H=-\lgx(\xi-R)\), and write \(L_R=L_*=H+V-U\).
+A label is counted only once, even if it occurs at many cells.
+Put \(h=\lgx\xi\ge0\).
+
+\begin{theorem}\label{thm:leg-budget}
+For each integer \(M\ge4\), except at
+\(\exp(O(M\ln(2M)))\) powers of two \(T\ge1\), the following
+assertion holds simultaneously for all paths with \(h\le T/2\).
+For any nonempty set of at most \(M\) distinct labels from
+positive zero cells in rows \(i<T\), with no column cutoff,
+\begin{equation}\label{eq:sumlegs}
+                  \sum_R L_R\le \max_R H+h+T/M .
+\end{equation}
+In particular all labels in these rows with \(L_R\ge2T/M\)
+together number fewer than \(M\) and satisfy the same bound
+when nonempty.
+\end{theorem}
+
+The gain over separate projection estimates is that overlaps
+are counted with multiplicity. The argument uses the ranks of
+coordinate sets selected by the two endpoints of each interval.
+
+\begin{proof}
+At a positive zero cell \((i,j)\), the bounds in
+Section~\ref{sec:carry-area} give
+\[
+ 0\le V\le U+h,\quad -h\le U\le W_i<8T,\quad
+ -h\le H<G_i\le gT,\quad L_R>E_{j+1}-E_j\ge6 .
+\]
+Also \(L_R\le H+h\), proving the one-label assertion.
+Since \(g<1\), the last assertion follows by testing any \(M\)
+labels meeting the cutoff.
+
+Suppose that \(m\) distinct labels \(R_i\), with \(2\le m\le M\),
+violate \eqref{eq:sumlegs}. Here subscripts on the parameters
+refer to labels. Put
+\[
+ x_i=U_i/T,\quad v_i=V_i/T,\quad b_i=H_i/T,\quad
+ y_i=b_i+v_i,\quad l_i=y_i-x_i=L_{R_i}/T,\quad
+ \delta=1/(100M^3).
+\]
+Reorder so that \(b_m=\max b_i\).
+Discard \(T\le100M^3\,4^M\), at a cost of \(O(M)\) indices.
+
+\paragraph{Independence at a cut.}
+Let \(S\) be any rational subspace containing the vector
+\(z=(R_i)_{i=1}^m\) with Euclidean subspace height satisfying
+\(\lgx H_2(S)\le4^m\). Denote its dimension by \(d\).
+For any real \(s\), the coordinate forms on \(S\) indexed by
+\[
+                       x_i\le s<y_i-\delta
+\]
+are independent. Indeed for two such indices,
+\[
+  2^{\min(V_i,V_j)-\max(U_i,U_j)}
+       \le |R_i-R_j|\le2^{-\min(H_i,H_j)} .
+\]
+Here the first bound follows by clearing the larger ternary
+denominator and factoring out the smaller binary order.
+Since \(\max U\le sT\) and
+\(\min H>(s+\delta)T-\max V\),
+the binary orders differ by more than \(\delta T>4^m\).
+A minimal dependence would have nonzero integer coefficients
+of magnitude at most \(2^{4^m}\). In fact, extend all but one
+member to a coordinate basis and use the primitive integral
+Pl\"ucker coordinates of \(S\) in Cramer's rule. The term of
+least binary order remains unique after multiplication by
+these coefficients, a contradiction.
+
+Write \(r(I)\) for the rank on \(S\) of coordinates in \(I\).
+For a coordinate basis \(I\) put \(x(I)=\sum_{i\in I}x_i\)
+and similarly for \(y\). The greedy basis formula gives
+\begin{align*}
+ \max_I y(I)-\min_J x(J)
+ &=\int_{\mathbb R}
+ \left(r\{i:x_i\le s\}+r\{i:y_i>s\}-d\right)\,ds\\
+ &\ge \sum_i(l_i-\delta)_+\ge\sum_i l_i-m\delta .
+\end{align*}
+Indeed the two extreme bases respectively maximize and minimize
+the number of entries above every cut for their own weights.
+The sets under the integral cover all coordinates since
+\(y_i\ge x_i\). The integrand is the dimension of the
+intersection of their spans, at least the number of independent
+coordinates active at the cut.
+
+\paragraph{The exceptional subspace.}
+At two and three take the coordinate forms, with bounds
+\(-v_i,x_i\) for the logarithms of their absolute values divided
+by \(T\). At infinity use \(Z_i-Z_m\) for \(i<m\) and \(Z_m\),
+with bounds \(-b_i\) and \(h/T\), respectively. Elsewhere take
+coordinates with zero bounds. These bounds have sum
+\[
+                  B=b_m+h/T-\sum_i l_i<-1/M.
+\]
+Round up to multiples of \(1/(300M^3)\), with total cost
+at most \(e=1/(100M^2)\). There are
+\(\exp(O(M\ln(2M)))\) possible arrays, since all entries
+are bounded in absolute value by ten. Subtract each column
+mean and divide by \(F=100\) to obtain weights \(c_{iv}\).
+Their column sums are zero and the sum of column maxima is
+at most one. With \(Q=2^{FT}\), the twisted height satisfies
+\[
+ \prod_v \max_i |L_i^{(v)}(z)|_v Q^{-c_{iv}}
+       \le 2^{T(B+e)/m}\le Q^{-1/(2M^2F)} .
+\]
+The combined list of forms has at most \(2m\) members.
+Its nonzero maximal minors have absolute value one, being
+tree determinants for edges joining \(i\) to \(m\) or to a
+new vertex zero. Each form has Euclidean height at most
+\(\sqrt2\).
+
+By \cite[(2.19)--(2.21), Proposition~17.5]{EF}, the exceptional
+subspace is rational and proper, has nonnegative weight
+by comparison with the zero space, and has
+\(\lgx H_2\le4^m\). Suppose it contains \(z\) and take it
+for \(S\) above. Choose \(I\) maximizing \(y(I)\) and \(J\)
+minimizing \(x(J)\). At two use \(I\), at three use \(J\).
+At infinity choose \(i_0\in I\) maximizing \(b_i\) on \(I\).
+Use \(Z_{i_0}\) and the differences \(Z_i-Z_{i_0}\)
+for \(i\in I\setminus\{i_0\}\). These are independent on
+\(S\). Each is a combination of original forms of unrounded
+weights at most \(h/T\) and \(-b_i\), respectively, since
+\(-b_i\le h/T\) and \(b_i\le b_{i_0}\) on \(I\).
+Expanding the exterior product thus yields a basis from
+the original list with at most that sum of weights.
+The sum of minimum basis weights before rounding is at most
+\[
+          b_{i_0}+h/T+x(J)-y(I)\le B+m\delta .
+\]
+Consequently \(F\) times the centered subspace weight is at most
+\[
+        (1-d/m)B+m\delta+e\le-1/M^2+2/(100M^2)<0 .
+\]
+This excludes the exceptional subspace.
+
+\paragraph{Counting scales.}
+Apply \cite[Theorem~2.3, (2.22)--(2.25)]{EF} with parameter
+\(1/(2M^2F)\). For a fixed array the possible \(Q\) are
+below \(m^{2M^2F}\) or in at most \(4^m M^{O(1)}\) intervals
+\([Y,Y^{2M^2F\ln(6m)})\). Each interval costs \(O(\ln(2M))\)
+dyadic \(T\), since \(\lgx Q=FT\). Summing over arrays
+and dimensions gives the stated exception count.
+\end{proof}

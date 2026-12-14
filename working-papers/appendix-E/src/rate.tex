@@ -1,0 +1,246 @@
+\section{A rate valid at every observation length}
+\label{sec:ratebox}
+
+For \(x\ge1\) set \(\ell_1(x)=\ln(e+x)\) and
+\(\ell_{i+1}(x)=\ln(e+\ell_i(x))\). Write
+\[
+                       \Psi(x)=\ell_1(x)\ell_3(x)/\ell_2(x).
+\]
+Thus \(\Psi(x)=o(\ln x)\) as \(x\to\infty\).
+
+\begin{theorem}\label{thm:ratebox}
+Under the assumptions of Theorem~\ref{thm:box}, for some
+constant \(C=C(A,B)>0\) the count in that theorem is at least
+\[
+                            N^2\exp(-C\Psi(N)).
+\]
+For the digit changes of Corollary~\ref{cor:changes} the
+corresponding lower bound is \(M^2\exp(-C'\Psi(M))\) with
+\(C'\) allowed to depend on \(A,\tau\).
+\end{theorem}
+
+We count exceptional scales simultaneously for all targets and
+all locations. Their positions need not be known. For the
+geometric step it is important to use larger observation squares
+for larger triangles inside the same erosion step.
+
+\subsection{A uniform count of exceptional scales}
+
+\begin{lemma}\label{lem:ratescales}
+Fix an integer \(R\ge2\). Except at
+\(\exp(O_{A,B}(R\ln(2R)))\) scales \(t=2^l,\ l=0,1,\ldots\),
+every square of side \(Rt\) and every real target satisfy
+the conclusion of Theorem~\ref{thm:rankmass}.
+\end{lemma}
+\begin{proof}
+At a failing scale use \(m=2R+2\) labels. Normalize as in
+Section~\ref{sec:rankmass}, obtaining \(z_i\), \(X_i,Y_i\) and
+\(\theta\). For clarity, in this proof write
+\(x_i=X_i/t,\ y_i=Y_i/t,\ s_i=x_i+y_i\).
+Reorder so \(s_m=\max_i s_i\). Discard scales
+\(t<C_{A,B} 16^m\), costing \(O_{A,B}(m)\) indices.
+Then \(s_m\le 2R+0.01\) and \(m\ge6\).
+
+Use the coordinate forms at all finite places and, at infinity,
+\(Z_i-Z_m\) for \(i<m\) together with \(Z_m\).
+Let \(b_{iv}\) be the following upper bounds for the logarithms
+of the local form values divided by \(t\).
+For \(p\mid A\) use \(x_i(\operatorname{ord}_p A)\lgx p/a\),
+and for \(p\mid B\) use \(y_i(\operatorname{ord}_p B)\lgx p/b\).
+Other finite places use zero. At infinity take
+\[
+           -s_i-1\quad(i<m),\qquad 0\quad(i=m),
+\]
+increasing these real-place bounds by \(1/t\) to allow
+\(|z_i-z_m|\le 2^{1-(s_i+1)t}\) and \(|z_m|\le2\).
+Call the array before this increase \(b^0\).
+Its total sum is \(s_m+1-m\). Round the increased bounds
+upwards to multiples of \(1/(100m^2h)\), where \(h\) is the
+number of places consisting of infinity and the prime divisors
+of \(AB\). Denote the resulting bounds by \(b'\). Their total
+increase from \(b^0\) is at most \(1/(50m)\).
+There are \(\exp(O_{A,B}(m\ln m))\) arrays.
+
+For each array subtract the column means and divide by
+\(F=100h m\), giving weights \(c_{iv}\) of zero column sum
+whose column maxima sum to at most one. Put \(Q=2^{Ft}\).
+Put \(b_*=\sum_{i,v} b'_{iv}\). The twisted height of \cite[(2.13)]{EF} satisfies
+\[
+ \prod_v\max_i |L_i^{(v)}(z)|_v Q^{-c_{iv}}
+             \le 2^{t b_*/m}
+             \le Q^{-1/(2mF)} .
+\]
+All local determinants have absolute value one, and so do
+all nonzero maximal minors from the combined list of forms.
+Indeed each difference corresponds to an edge joining
+vertices \(i,m\), and a coordinate joins \(i\) to a new vertex
+zero. A nonzero maximal minor is a tree determinant, of
+magnitude one by removing leaves.
+
+We show that \(z\) avoids the exceptional subspace \(U\)
+of \cite[(2.21)]{EF}. This is the part requiring control
+of dependencies between the coordinates.
+This rational proper subspace has weight at least zero,
+by comparison with the zero space. Its Euclidean height
+has base-two logarithm at most \(4^m\), by
+\cite[Proposition~17.5 and the discussion after (2.21)]{EF},
+since the forms have Euclidean height at most \(\sqrt2\).
+Suppose \(z\in U\), let \(d=\dim U\ge1\), and use the
+matroid of coordinate restrictions to \(U\).
+
+Every half-open interval of width \(\lambda=1-1/(10m)\) in the \(x_i\)
+indexes independent restrictions. Indeed for different
+labels
+\[
+  2^{-\max(X_i,X_j)-\max(Y_i,Y_j)}
+        \le |z_i-z_j|
+        \le 2^{1-t-\min(X_i+Y_i,X_j+Y_j)}.
+\]
+Thus in such a band the \(Y_i\) are pairwise at distance
+at least \(t/(10m)-1\). A minimal dependence on the band has
+integer coefficients bounded by \(2^{4^m}\) in absolute
+value. To see this, extend all but one of its members to a
+coordinate basis on \(U\), and use Cramer's rule with the
+primitive integral Pl\"ucker coordinates of \(U\).
+For the participating index of largest \(Y_i\), a prime
+\(p\mid B\) witnesses the minimal denominator exponent \(v_i\)
+as in Section~\ref{sec:rankmass}. Its denominator at \(p\)
+has order greater than \((v_i-1)\operatorname{ord}_p B\).
+The gap to every other order, multiplied by \(\lgx p\), is
+at least \(((t/(10m)-1)/b-1)\operatorname{ord}_p B\lgx p\).
+This exceeds \(4^m\) by the discarded-scale condition.
+The least valuation is unique even after the coefficients
+are inserted. This contradicts the proposed dependence.
+
+Let \(I,J\) be bases maximizing and minimizing the sum of
+first weights \(x_i\). The width \(W\) of these sums satisfies
+\(W\ge\lambda(m-d)\) by \eqref{eq:rankmass-band} applied to \(x_i/\lambda\).
+At primes over \(A\) take the basis \(J\) and at primes
+over \(B\) take \(I\). At infinity let \(i_0\in I\) maximize
+\(s_i\) on \(I\). The independent forms \(Z_{i_0}\) and
+\(Z_i-Z_{i_0}\) for \(i\in I\setminus\{i_0\}\) are respectively
+combinations of forms of unrounded weights at most \(0\) and
+\(-s_i-1\). Indeed subtract the two differences with anchor
+\(m\), interpreting \(Z_m-Z_m\) as zero. Expanding their
+nonzero exterior product yields a basis from the prescribed
+list of at most this total weight.
+The sum of the minimum basis weights for \(b^0\) is therefore
+at most
+\[
+     \sum_{j\in J}x_j+\sum_{i\in I}y_i
+            -\sum_{i\in I\setminus\{i_0\}}(s_i+1)
+       =s_{i_0}+1-d-W .
+\]
+Consequently the centered weight \(w(U)\) of
+\cite[(2.19)--(2.20)]{EF} satisfies
+\[
+ F w(U)\le s_m+1-d-W-\frac d m(s_m+1-m)+\frac1{50m}
+ \le (m-d)\left(\frac{2R+1.01}{m}-\lambda\right)+\frac1{50m}<0 .
+\]
+This contradiction excludes \(U\).
+
+Now \cite[Theorem~2.3, (2.22)--(2.25)]{EF} applies with
+dimension \(m\), at most \(2m\) forms and parameter \(1/(2mF)\).
+It puts \(Q\) below \(m^{2mF}\) or in at most
+\(4^m(mh)^{O(1)}\) intervals of the form
+\([Y,Y^{2mF\ln(6m)})\). As \(\lgx Q=F2^l\), each interval
+costs \(O(\ln(2mh))\) indices. Including all rounded arrays
+gives the assertion.
+\end{proof}
+
+\subsection{Propagation through exceptional scales}
+
+Use \(K,R_0,D,\beta\) as in Section~\ref{sec:fullbox}.
+We first show, for \(0<t\le u\le R_0\), that
+\begin{equation}\label{eq:scale-bridge}
+               D(u)\ll (u/t)^\beta D(t).
+\end{equation}
+For \(u\) at least a sufficiently small constant times \(R_0\)
+use \eqref{eq:fullbox-start} at \(t\) and the full area of \(K\).
+Otherwise discard from the set counted at \(u\) a strip of
+width \(10u\) at the boundary of \(K\). This costs \(O(uR_0)\),
+at most half its area by \eqref{eq:fullbox-start} at \(u\),
+as \(\beta<1\).
+
+Every remaining point is within sup distance \(u\) of a point
+outside all original triangle interiors. Indeed a point inside
+one has a slack less than \(u/3\), so it suffices to move to
+a corresponding side. Take a maximal collection of these
+outside points at mutual sup distances greater than \(4u\).
+The squares of radius \(5u\) around them cover the remaining
+set. There are therefore \(\gg D(u)/u^2\) centers. The squares
+of radius \(2u\) are disjoint and inside \(K\). The translated
+estimate of Theorem~\ref{thm:erosion} gives area
+\(\gg u^2(t/u)^\beta\) counted at \(t\) in each such square.
+This proves \eqref{eq:scale-bridge}.
+
+Now take a sufficiently large dyadic integer \(M\).
+Consider dyadic \(t\ge2\) with \(64M^2t\le R_0\).
+Call this step regular if Lemma~\ref{lem:ratescales}
+at ratio \(4M\) permits all the scales
+\(s=t/2,t,2t,\ldots,Mt/2\).
+The number of other steps is at most
+\(\exp(O_{A,B}(M\ln(2M)))\), including the factor
+\(1+\lgx M\) for the possible shifts.
+At every regular step
+\begin{equation}\label{eq:rate-loss}
+             D(t)-D(t/2)\ll M^{-1}D(64M^2t).
+\end{equation}
+For triangles of size \(L\ge Mt\) use the same squares
+of side between \(Mt\) and \(2Mt\) as in
+Section~\ref{sec:fullbox}. Only \(O(1)\) such triangles
+meet any square. The area lost there is \(O(Mt^2)\), and
+every contributing square is entirely counted at \(16Mt\)
+up to its boundary. This gives \(O(D(16Mt)/M)\) in total.
+
+For the class \(s\le L<2s\) instead tile \(K\) by squares of
+side between \(Ms\) and \(2Ms\). Every contributing square
+is counted at \(16Ms\), since the slack varies by at most
+\(4Ms\) and \(t\le2s\). The corners of triangles in this
+class meeting the square lie in a square of side \(4Ms\).
+Regularity bounds their number by \(O(M)\), allowing the
+two exceptional labels as before. Each loses at most
+\(O(st)\) in the erosion step. The total for this class is
+therefore
+\[
+             \ll \frac{D(16Ms)}{(Ms)^2}Mst
+               \le \frac{t}{Ms}D(64M^2t).
+\]
+The geometric sum of \(t/s\) is bounded, proving
+\eqref{eq:rate-loss}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratebox}]
+Let \(k=\lgx(64M^2)\). At every regular step the fraction
+lost is \(O(M^{2\beta-1})\) by \eqref{eq:scale-bridge}.
+Here \(2\beta<1\). If the preceding \(k\) steps from
+larger scales are also regular, multiplying those bounds
+gives, with a fixed constant \(C_1\),
+\[
+       D(64M^2t)/D(t)\le (1-C_1 M^{2\beta-1})^{-k}\ll1.
+\]
+Thus the fractional loss at such a step is \(O(1/M)\).
+All other steps have bounded logarithmic loss by
+\eqref{eq:scale-bridge} with ratio two.
+
+Start at the largest dyadic \(t\) with \(64M^2t\le R_0\),
+assuming it is at least two. By \eqref{eq:fullbox-start}
+the initial logarithmic loss relative to \(R_0^2\) is
+\(O(\ln M)\). Continue down to \(1\), then use
+\eqref{eq:scale-bridge} once to reach \(1/2\).
+The first \(k\) steps and the steps within \(k\) subsequent
+steps of any exception cost at most
+\(\exp(C_0 M\ln(2M))\) in total logarithmic loss.
+Consequently
+\[
+ \ln\frac{R_0^2}{D(1/2)}
+       \ll_{A,B} \frac{\ln N}{M}+\exp(C_0 M\ln(2M)).
+\]
+Take the largest dyadic integer \(M\le c\ell_2(N)/\ell_3(N)\)
+for sufficiently small fixed \(c>0\). For large \(N\)
+the exponential term is at most \(\sqrt{\ln N}\).
+Apply the lattice-cell comparison of Theorem~\ref{thm:box}
+and increase \(C\) for bounded \(N\), using the origin.
+The digit assertion follows as in Corollary~\ref{cor:changes}
+since \(\Psi(c_1 M)\sim\Psi(M)\) for fixed \(c_1>0\)
+and the \(O_A(M)\) padding loss is negligible.
+\end{proof}

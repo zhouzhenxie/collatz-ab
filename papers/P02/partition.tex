@@ -1,0 +1,65 @@
+\clearpage
+\section{Partition by two stopping rules}
+For a word \(V\), let \(J(V)\) count its odd steps and
+\(E(V)=J(V)+2|V|\) all its steps. Its affine map is
+\[
+ x\longmapsto \frac{3^{J(V)}x+t_V}{2^{E(V)}}.
+ \qquad Q(V)=\frac{t_V}{3^{J(V)}} .
+\]
+We write \(\res{z}{v}\) for the least nonnegative residue modulo
+\(2^v\) of a rational with odd denominator, using modular inversion.
+The legal starts of \(V\) form precisely the class
+\(\res{-Q(V)}{E(V)}\). In fact, increasing a legal start by the
+prefix modulus increases its endpoint by an odd number.
+The next letter therefore selects exactly one lift. The full
+affine formula identifies the class by integrality of its output.
+This is the block form of the parity encoding theorem of R.~Terras,
+\href{https://doi.org/10.4064/aa-30-3-241-252}{\emph{A stopping time problem on the positive integers}},
+Acta Arith. 30 (1976), 241--252, Theorem~1.2 and Corollary~1.3.
+This proves that every \(m_n\) exists. Composition gives
+\begin{equation}\label{eq:composition}
+ Q(LR)=Q(L)+2^{E(L)}3^{-J(L)}Q(R).
+\end{equation}
+
+\paragraph{Two cutoffs.}
+For a target depth \(n\), stop \(L\) at the first block boundary
+where \(J(L)\ge a\). Put \(k=|L|\), \(j=J(L)\), \(e=E(L)=j+2k\).
+Stop \(R\) at the first subsequent boundary where
+\(E(R)\ge b=\min(B_0,6(n-k))\). Here \(1\le a\le4(n-1)\)
+and \(B_0>0\). Since \(k\le\lceil a/4\rceil\) and each of
+the \(n-k\) remaining letters supplies at least six steps, both
+cuts exist. The stopped prefixes are prefix-free, so their
+classes are disjoint. Group them by \((j,b)\), with
+\(a\le j\le a+4\). The right list is shared by every left word in
+a group, even when the left lengths differ.
+
+\paragraph{Counting without generating the words.}
+Let \(N_c(v;k,j)\) count first crossings of the threshold
+\(v\) with \(k\) letters, total cost \(j\) and single-letter
+costs \(c,c+1\). Separating the last letter gives
+\[
+ N_c(v;k,j)=\sum_{\substack{f=c,c+1\\j-f<v\le j}}
+        \binom{k-1}{j-f-c(k-1)} ,
+\]
+with invalid binomials zero. Use \(N_4(a;k,j)\) on the left
+and \(N_6(b;l,t)\) on the right, where \(l=|R|\) and
+\(t=E(R)\). Each stopped pair represents \(2^{n-k-l}\) words.
+Summing with this weight yields \(2^n\). The unweighted list
+sizes below count each right list once per group. Programs I and
+II are described in Section~\ref{sec:methods}.
+\[
+\begin{array}{c|r|rr|r|rr}
+ & n&a&B_0&\mbox{groups}&\mbox{left}&\mbox{right}\\ \hline
+ \mathrm{I}&62&137&180&17&2143962088&2856741053\\
+ &63&138&186&18&2502556604&5513017539\\
+ &65&143&191&19&5423970485&10114263483\\
+ &66&145&197&22&7391145211&19870210864\\ \hline
+ \mathrm{II}&62&136&182&20&1836824187&4684149525\\
+ &63&137&187&22&2143962088&8672603386\\
+ &65&142&192&18&4646518692&10486747756\\
+ &66&144&198&20&6331772817&20572807955
+\end{array}
+\]
+\noindent
+The weighted identity checks the mathematical partition.
+It cannot detect a programming error that skips a pair during merging.

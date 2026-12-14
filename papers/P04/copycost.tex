@@ -1,0 +1,174 @@
+\section{A joint cost for a bounded list of copies}
+\label{sec:copycost}
+
+The preceding estimates use a prescribed parsing. We now allow
+overlapping occurrences with arbitrary displacements. For a set
+of letter positions use additive weights
+\(E,W,G\) given on a word \(U\) by
+\[
+ E(U)=\lgx D_U,\qquad W(U)=\lgx P_U,\qquad G(U)=W(U)-E(U).
+\]
+Write \(g=5\lgx3-7\) and \(\delta=g/(6+g)\).
+A copy consists of equal factors at starts \(s,s+a\) with
+\(a>0\). Its target is the later interval. We permit overlaps
+throughout. Here and below empty intervals cost zero.
+
+\begin{lemma}\label{lem:union-copycost}
+In a legal prefix of length \(T\), let \(B\) be the union of
+the targets of at most \(m\) copies. For fixed \(m\) we have
+uniformly in the word and its positive initial integer
+\[
+  W(B)\le\lgx x_0+G([0,T))+o_m(T),\qquad
+  (6+g)|B|\le\lgx x_0+gT+o_m(T).
+\]
+The same holds with a fixed number of letter mismatches
+per comparison.
+\end{lemma}
+
+The bounded-list lemma and its proof are shared with the
+companion manuscript \cite[Lemma~5.1]{CommonTargets}, where
+they are used for linear combinations of translations. We
+include the argument here to make the return bounds independent
+of that manuscript.
+
+\paragraph{A consequence of the Subspace Theorem.}
+Work along a sequence of scales \(T\to\infty\), with finitely
+many rational input sequences of logarithmic height \(O(T)\).
+Here height is the logarithm to base two of the larger of
+the absolute numerator and positive denominator in lowest terms.
+Pass to a subsequence where every polynomial in these sequences
+over \(\mathbb Q\) is eventually zero or eventually nonzero,
+and for every nonzero rational expression the limits
+\[
+     \rho_v(y)=\lim T^{-1}\lgx|y|_v,\qquad
+     v\in S=\{\infty,2,3\},
+\]
+exist. Use \(|p|_p=1/p\). This follows by countability and
+the height bounds for fixed rational expressions. Identify
+sequences which agree eventually. Independence over
+\(\mathbb Q\) now persists on every further subsequence.
+
+For independent sequences in \(\mathbb Z[1/6]\), a fixed basis
+of rational forms at each of these places gives a nonnegative
+sum of the corresponding weights of all the values.
+Otherwise their product would be exponentially small. Clearing
+powers of two and three preserves the product. Passing to a
+primitive integral vector cannot increase it. The projective
+height is at most \(2^{O(T)}\), so division by the corresponding
+powers of the maximum norms and the Subspace Theorem
+\cite[(1.1)]{EF} give a fixed dependence on a subsequence.
+In dimension one use the product formula directly.
+
+Consider any finitely generated group of positive units
+\(2^a3^b\) among these sequences. Modulo fixed rational
+constants this group is free abelian, as a positive sequence
+with constant positive power is constant. Lift generators of
+a basis to units \(u_1,\ldots,u_d\).
+Distinct monomials \(u^s\), \(s\in\mathbb Z^d\), are independent
+over \(\mathbb Q\). Indeed take a shortest relation and divide
+by one term, so a fixed rational linear combination of
+independent units equals one. The largest absolute prime
+exponent \(M\) among these units tends to infinity, since
+otherwise all units would be fixed on a subsequence.
+At some place one of these units has absolute value at least
+\(2^{M/2}\), since its three logarithms sum to zero. Fix that
+place and coordinate by passage to a subsequence. In the
+coordinate bases replace this coordinate there by the form
+equal to one. The product is at most \(2^{-M/2}\), impossible
+by the same argument at scale \(M\), since all heights are
+\(O(M)\).
+Moreover the real weight of any nontrivial fixed rational
+linear combination is the largest weight of its participating
+monomials. For a smaller weight, replace one attaining
+coordinate at infinity by that form. The sum of weights would
+be negative since each unit has total weight zero.
+
+\paragraph{Distinct pieces.}
+For any parsing into a bounded number of nonempty pieces,
+with distinct types \(U_1,\ldots,U_b\), we claim
+\begin{equation}\label{eq:union-parse}
+ E([0,T))\le\lgx x_0+\sum_{i=1}^b W(U_i)+o(T).
+\end{equation}
+Suppose first that a sequence violating this by a fixed
+positive multiple of \(T\) satisfies \(\rho_\infty(x_0)>0\),
+passing to limits as above. We may fix the pattern of types
+and have \(\lgx x_0=O(T)\) by violation. For each occurrence
+\(j\) let \(m_j'\) be the inverse slope before the occurrence.
+Generate the unit group above by the \(m_j'\). With
+\(C_i=c_{U_i}\), we have
+\[
+       m_{[0,T)} x_T=x_0+\sum_j m_j' C_{i(j)},
+\]
+where \(i(j)\) is its type. Each \(m_j'=a_j u^{e_j}\)
+has fixed rational \(a_j\), fixed exponent vector \(e_j\),
+and nonpositive real weight.
+
+In the box \(F=[-l,l]^d\cap\mathbb Z^d\), consider the list
+\[
+        u^s x_0,\quad u^s C_i \qquad(s\in F,\ 1\le i\le b).
+\]
+Choose a basis greedily by increasing real weight, giving
+the \(x_0\)-columns precedence in ties. All \(x_0\)-columns
+survive. Indeed in a dependence on earlier columns, putting
+all tied \(x_0\)-columns on the same side yields a sum of
+unchanged weight by the monomial property, whereas all
+other terms have smaller weight.
+
+Keep the coordinate bases except at two. There replace each
+\(u^s x_0\) by \(u^s m_{[0,T)}x_T\) whenever
+\(s+e_j\in F\) for all \(j\). Each replacement adds a fixed
+combination of earlier basis columns, because all added terms
+have strictly smaller real weight. Thus independence is
+preserved. At least a fraction \(1-o_l(1)\) of the indices
+allow replacement as \(l\to\infty\).
+For an unchanged \(x_0\)-column the sum of weights is at most
+\(\rho_\infty(x_0)\), and replacement lowers this upper bound
+by \(\lim E([0,T))/T\) by integrality of \(x_T\).
+A column from \(C_i\) costs at most \(\lim W(U_i)/T\),
+since \(0<C_i\le4\) and its denominator divides \(P_{U_i}\).
+All basis coordinates are in \(\mathbb Z[1/6]\).
+The nonnegative sum of weights, divided by \(|F|\) and taken
+as \(l\to\infty\), contradicts the violation.
+
+For unrestricted initial height discard the first
+\(\lfloor\eta T\rfloor\) letters for a fixed small
+\(\eta>0\). If this cuts a piece, split every occurrence of
+its type at the same offset before discarding the prefix.
+The total distinct-piece cost cannot increase, since \(W\)
+is additive. The new initial height grows at least linearly
+in \(T\) by expansion, and increases over the old one by at
+most \(\eta T\) bits by \(x_{i+1}\le2x_i\). The discarded
+binary cost is at most \(7\eta T\). Taking \(\eta\) sufficiently
+small thus rules out any fixed positive violation.
+
+\begin{proof}[Proof of Lemma~\ref{lem:union-copycost}]
+First split comparisons at all mismatches, discarding the
+mismatched positions at bounded cost. For a fixed
+\(0<\eta<1\), replace each displacement \(a\) by
+\(d=a\lceil\eta T/a\rceil\), shortening the corresponding
+target on the left by \(d-a<\eta T\), or deleting it if
+necessary. Every retained letter equals the one \(d\) places
+earlier by successive applications of the original equality.
+The lost length is \(O_m(\eta T)\) for a fixed mismatch bound.
+
+Cut at the new target endpoints, at \(0,T\), and at all
+translates of these points by nonnegative integer combinations
+of the new displacements that stay in \([0,T]\). There are
+boundedly many cuts since each displacement is at least
+\(\eta T\). Each resulting interval inside the shortened union
+can be moved backwards by a covering displacement into a
+single interval of the partition. An interior cut of its image
+would give an interior cut before moving. Iterate until reaching
+the complement, which takes at most \(1/\eta\) moves.
+Refine the complement at all terminal image endpoints and
+pull the finer cuts back to each original covered interval.
+This gives a bounded parsing with all pieces represented in
+the complement. Hence \eqref{eq:union-parse} gives
+\[
+ E([0,T))\le \lgx x_0+W([0,T)\setminus B)
+                  +O_m(\eta T)+o_{m,\eta}(T).
+\]
+Let \(\eta\) decrease to zero. Rearranging gives the first
+claim. For the second use \(E(B)\ge6|B|\) and
+\(G([0,T)\setminus B)\le g(T-|B|)\).
+\end{proof}

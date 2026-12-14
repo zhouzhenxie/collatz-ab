@@ -1,0 +1,193 @@
+\section{When the source of a return must also be counted}
+\label{sec:returns-both}
+
+Compare two length-\(D\) factors at \(s,s+a\), where \(s\ge0\)
+and \(a\ge1\). Call this a return if there are at most \(k\)
+letter mismatches. The integer \(k\ge0\) is fixed throughout this section.
+We call \([s,s+D)\) the source and \([s+a,s+a+D)\) the target.
+
+\subsection{All lengths and unrestricted displacements}
+
+\begin{theorem}\label{thm:two-distances}
+Suppose a legal prefix of length \(T\) contains two returns
+of length \(D\), at different positive displacements \(a,b\).
+For \(D\le T\le CD\) with fixed \(C\), uniformly
+\[
+   \lgx x_0\ge (6+g)\big(D+\min(D,a,b)\big)-gT-o_{C,k}(D).
+\]
+Consequently, on any fixed infinite positive trajectory and
+for all sufficiently large \(D\), among all length-\(D\) returns
+in the first \(\lfloor14.97D\rfloor\) letters with displacement
+at least \(D\), at most one distinct displacement occurs.
+There is no restriction on the alignment of the starts.
+\end{theorem}
+
+\begin{proof}
+Let \(K\) be the intersection of the two targets and \(t\) the
+earlier target start. If \(K\) is empty the two targets already
+cover \(2D\) positions. Otherwise the two intervals
+\(K-a,K-b\) match with at most \(2k\) errors, since each
+is compared to \(K\). Their later occurrence
+\(K-\min(a,b)\) is another target. Its right endpoint
+is at most \(t+D-\min(a,b)\), so at most
+\(\max(0,D-\min(a,b))\) positions of it can overlap the
+original union. The three targets together cover at least
+\[
+   2D-|K|+|K|-\max(0,D-\min(a,b)).
+\]
+Apply Lemma~\ref{lem:union-copycost}. Finally
+\(2(6+g)-14.97g>0\) by \(g<.925\).
+\end{proof}
+
+Multiple pairs may still have the same displacement.
+For a longer prefix, the next estimate permits a sparse list
+of exceptional distances. The list works for every integer
+length in a full dyadic interval.
+
+\subsection{A common exceptional list over a range of lengths}
+
+Fix \(C\ge1\) and an integer \(L\ge2\). On one legal trajectory,
+finite or infinite, consider lengths \(L\le D\le2L\) and returns
+at all positive displacements. For a prefix length
+\(1\le T\le CD\) count only positions in \([0,T)\).
+The return targets may lie arbitrarily far beyond that prefix.
+Let \(U\) be the union of the sources and targets of any
+chosen family of returns of length \(D\), clipped to this prefix.
+
+\begin{theorem}\label{thm:exceptional-distances}
+For each integer \(M\ge4\) there is a set \(F\) of positive
+integer displacements, depending on the trajectory, \(C,L,M,k\),
+but independent of \(D,T\), such that for all \(Y\ge1\)
+\[
+      |F\cap[1,Y]|\le
+      \lceil 2CM\rceil\,(1+MY/L).
+\]
+For every choice of returns avoiding \(F\), simultaneously,
+\[
+ W(U)\le \lgx x_0+G([0,T))+O_C(L/M)+o_{C,k}(L).
+\]
+The little-oh term is uniform in \(M\). In this estimate one
+can include in \(U\) the clipped targets of \emph{all} returns
+of length \(D\), including those at exceptional displacements.
+\end{theorem}
+
+\begin{proof}
+Partition the source starts in \([0,2CL)\) and the positive
+displacements separately into half-open intervals of length
+\(L/M\), starting the partitions at zero. Put each return in
+the box specified by its source start and displacement, using
+all lengths \([L,2L]\) at once. For every nonempty box put
+the displacement of one longest return in that box into
+\(F\). The bound on \(F\) follows by counting boxes.
+
+Take a return outside \(F\) whose source meets the prefix.
+The selected return in its box has a different displacement
+and length at least \(D\). Its source overlaps the
+chosen source in an interval \(I\) of length at least
+\(D-L/M\). Write \(p\in(0,L/M]\) for the difference in
+displacements in absolute value. On the overlap of the two
+translated copies of \(I\), comparisons to the original
+letters show that the two factors on \(I\) shifted by \(p\)
+match over \(|I|-p\) letters with at most \(2k\) mismatches.
+Indeed each discrepancy must occur in at least one of the
+two original comparisons. Thus all but at most \(2L/M\)
+positions of the chosen source form a target inside that
+source. This also holds after clipping on the right.
+
+It suffices to keep a bounded number of sources and targets.
+Before clipping, cover the union of the intervals with starts
+less than \(T\) by an inclusion-minimal subfamily. At most two
+of them can contain the same position, since the middle of
+three intersecting intervals of equal length is redundant.
+Their lengths sum to at most \(2(T+D)\), so at most
+\(2(C+1)\) are needed. Retain targets as they are and replace
+the selected sources as just proved. All resulting clipped
+targets have earlier sources inside the prefix. Apply
+Lemma~\ref{lem:union-copycost}, charging lost letters at
+most \(5\lgx3\) each. The number of comparisons and their
+error bounds are independent of \(M\). If \(T=o(L)\), even
+the entire prefix has weight \(o(L)\). This proves uniformity.
+\end{proof}
+
+\subsection{Returns near multiples of the length}
+
+\begin{theorem}\label{thm:both-density}
+Fix \(C\ge1\), \(\alpha,\beta\ge0\) with \(\alpha+\beta<1\)
+and \(0<\sigma<(1-\alpha-\beta)/2\).
+For any one legal trajectory, outside at most
+\(O_{C,\alpha,\beta,\sigma}(L^{1-\sigma/2})\) integer lengths
+\(D\in[L,2L]\), the following holds simultaneously for
+\(1\le T\le CD\). Take the clipped union \(U\) of all targets
+of length \(D\) and all sources of returns satisfying
+\[
+                |a-jD|\le D^\beta,\qquad 1\le j\le D^\alpha
+                     \quad(j\ \mathrm{integral}).
+\]
+Then uniformly
+\[
+ W(U)\le\lgx x_0+G([0,T))+o(D),\qquad
+ (6+g)|U|\le\lgx x_0+gT+o(D).
+\]
+Here and below \(o(D)\) can depend on the fixed parameters and
+the fixed number of mismatches.
+\end{theorem}
+
+\begin{proof}
+Use \(M=\lceil L^{\sigma/2}\rceil\) in
+Theorem~\ref{thm:exceptional-distances}, increasing it to
+four if necessary. There are \(O_C(L^{\alpha+\sigma})\)
+exceptional displacements up to \((2L)^{1+\alpha}+(2L)^\beta\).
+For any such \(a\) and each of \(O(L^\beta)\) integer errors
+\(e=a-jD\), the length must divide \(a-e>0\).
+The elementary divisor bound \(d(n)\ll_\eta n^\eta\)
+follows by using \(t+1\le p^{\eta t}\) at every sufficiently
+large prime and absorbing the finitely many small primes by
+a constant. Hence at most \(O(L^{\alpha+\beta+3\sigma/2})\)
+lengths are lost, by taking \(\eta=\sigma/(2(1+\alpha))\).
+This implies the claimed exception bound. The assertions now
+follow by the two weight inequalities used above.
+\end{proof}
+
+\begin{corollary}\label{cor:fourteen}
+On any fixed infinite positive path, at a set of lengths
+\(D\) of natural density one the following conclusions hold.
+\begin{enumerate}
+\item For any fixed positive integer \(q\), write \(r\) for the
+number of slots among the first \(q\) consecutive length-\(D\)
+words whose word has Hamming distance at most \(k\) from
+the word of another slot. Count both members of each pair. Then
+\(r\le\lfloor\delta q\rfloor\) for all sufficiently large
+such lengths. In particular the first fourteen words have
+pairwise distance greater than \(k\). The first 22 and 29
+contain at least 21 and 27 different words, respectively.
+\item For fixed \(\alpha,\beta\) as above, all returns satisfying
+the displayed displacement condition have
+\(s\ge(6/g-o(1))D\). If \(a\ge D\), they also satisfy
+\(s+a+D\ge (2/\delta-o(1))D\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Sum the power-saving exception counts over dyadic intervals.
+For the first assertion take \(T=qD\), using, for example,
+\(\alpha=1/2,\ \beta=0\) so every fixed slot difference is
+allowed eventually. Each counted slot contributes its entire
+length to \(U\). Thus \(r\le\delta q+o(1)\), giving the
+integer bound. As \(14\delta<2\), no pair is possible.
+If any slots are repeated they supply at least one distinct
+word besides the \(q-r\) unpaired slots. The numerical claims
+follow from \(22\delta<3\) and \(29\delta<4\).
+A single density-one set can be used for countably many
+fixed choices with thresholds depending on the choice.
+Indeed, on each dyadic interval impose the first \(m\)
+conditions once their combined exceptional fraction is below
+\(1/m\), increasing \(m\) to infinity sufficiently slowly.
+For the second assertion use \(C=16\). At \(T=s+D\) a
+whole source is covered. At \(T=s+a+D\) with \(a\ge D\)
+two disjoint intervals are covered. If either endpoint exceeds
+\(16D\), the corresponding claim already holds.
+\end{proof}
+
+These density-one conclusions concern a single path as the
+length varies. In the finite estimates the exceptional sets
+may depend on that path. No threshold is supplied for the
+asymptotic errors from the Subspace Theorem.

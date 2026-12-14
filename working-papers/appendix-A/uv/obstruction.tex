@@ -1,0 +1,100 @@
+\subsection{The remaining BA alternative for unbounded width}
+\label{sec:ba-obstruction}
+
+Write \(x_j,y_j,z_j\) for the first three carries in column
+\(j\), and \(\nabla_j=y_jz_{j+1}-y_{j+1}z_j\).
+Put \(L_{81}=8546\) and \(L_{243}=12838\).
+
+\begin{proposition}\label{prop:ba-obstruction}
+For a fixed BA prefix consider any prefix-closed subtree
+of the continuations at threshold eight. If its finite level
+widths are unbounded, it has an infinite path with either an
+eventually zero second row or the following eventual restriction.
+\[
+ (d_j,x_j,y_j)\in\{U=(64,1,-50),\ V=(128,2,-97)\},
+       \qquad U\mbox{ is always followed by }V.
+\]
+In the second case both letters recur infinitely often,
+\(\Delta_j=3(x_{j+1}-x_j)\), and at every sufficiently
+late A position \(j\) one has \(\nabla_j=L_{p_2}\).
+In particular, unbounded widths still imply a positive infinite
+trajectory if the subtree excludes this one signed value at
+all A positions beyond a fixed index, testing it as soon as
+the next column is present.
+\end{proposition}
+\begin{proof}
+Choose a path through subtrees of unbounded widths as in
+Theorem~\ref{thm:larger-forks}. It takes the A side at
+infinitely many splits admitting long enough alternatives
+for the core test. Fix a quadruple recurring infinitely often.
+From the A successor to the next occurrence of that source,
+all vertices belong to the corresponding return set.
+Among the ten BA quadruples two return sets are empty, six
+have second carry zero throughout, one consists only of
+\((64,1,14)\), and the last is \(\{U,V\}\). The singleton
+would give a constant A tail with constant top digit, impossible
+since \(17\nmid63\). In the last case the source is \(V\)
+and the A successor is \(U\). The core forbids \(U\to U\),
+so both letters recur. The displayed states give
+\(y_j=-3-47x_j\), proving the minor identity.
+
+For clarity let \(r=p_2\). If the current vertex is \((d,x,y)\)
+and the next one is \((e,X,Y)\), let \(c\) denote the outgoing
+ternary digit on the third row. The next such digit \(C\)
+and next third entry \(Z\) satisfy
+\[
+ b=A(81,d,y)-Y,\qquad
+ C=\lfloor(c+rb)/e\rfloor,\qquad Z=eC-rb.
+\]
+Start with either vertex and every \(0\le c<r\).
+After three iterations the possible digits at \(U,V\) and
+the subsequent entries on the three edges are as follows.
+\[
+\begin{array}{c|cc|rrr}
+ r&U&V&Z_{VU}&Z_{UV}&Z_{VV}\\\hline
+ 81&77&68,75&68&-39&37\\
+ 243&231&204,227&204&139&111
+\end{array}
+\]
+The digit sets are invariant under taking all successors.
+These checks and the return sets are verified in
+\texttt{check\_obstruction.py}. Every late A is centred
+in \(VUV\), giving \(-50Z_{UV}+97Z_{VU}=L_r\).
+\end{proof}
+
+\begin{corollary}\label{cor:ba-irrational}
+In the \(U,V\) alternative of Proposition~\ref{prop:ba-obstruction}
+the normalized two-adic input \(\beta\) is irrational.
+\end{corollary}
+\begin{proof}
+On this tail the leading row has
+\(b_{0j}=[-x_j/243]_{d_j}=5\) for A and \(10\) for B.
+If \(\beta\) were rational its two-adic bits would eventually
+repeat. At every late block boundary the next bit determines
+the letter by parity of \(b_{0j}\), hence also the number of
+bits to advance. The position modulo the bit period evolves
+deterministically on a finite set, so the letters eventually
+repeat as well.
+
+Take a repeated tail beginning at \(h\), with one period
+of binary cost \(E\) and packed top digit \(Z\), the earliest
+block occupying the least significant bits. Then
+\[
+       \beta=c_h+D_hZ/(1-2^E).
+\]
+As a real number, the fractional part of \(-\beta\) thus has
+the binary expansion of \(Z/(2^E-1)\) shifted by \(E_h\)
+places. Before the shift this is a repetition of the \(E\)-bit
+word for \(Z\), a concatenation of \(000101\) and \(0001010\)
+in reverse block order. Even across period boundaries there
+are no adjacent ones.
+
+Yet on absolute values the inverse affine maps
+\(s\mapsto (d s+t)/p\) are contractions preserving
+\([27/115,4/17]\). The periodic tail has its negative input
+given by the fixed point on this interval with the sign
+reversed. The finite prefix therefore also gives
+\(-\beta\in[27/115,4/17]\subset(7/32,1/4)\).
+Its first five bits after the binary point are \(00111\),
+a contradiction.
+\end{proof}

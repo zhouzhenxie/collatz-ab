@@ -1,0 +1,122 @@
+\section{A local estimate for triangles of one orientation}
+\label{sec:packing}
+
+Put \(\gamma=\log_2 3\). Use coordinates \((x_1,x_2,x_3)\)
+with \(x_3=-x_1-x_2\), measuring area by \(dx_1\,dx_2\).
+A triangle and its erosion are
+\[
+ T(a)=\{x_i\ge a_i\ (1\le i\le3)\},\quad
+ L=-\sum_i a_i>0,\qquad T(a;t)=T(a+(t/3,t/3,t/3)).
+\]
+A triangle of nonpositive size is taken to be empty, ignoring
+zero-area boundaries. Write \(B_R=[-R,R]^2\) in the first two
+coordinates. The following estimate is uniform over finite packings
+and does not require containment in a prescribed outer triangle.
+
+\begin{theorem}\label{thm:erosion}
+Suppose finitely many \(T(a)\) have disjoint interiors, and
+the origin is not interior to any of them. Then
+\[
+ \left|B_{2R}\setminus\bigcup_a T(a;t)\right|
+                \gg R^\gamma t^{2-\gamma}\qquad(0<t\le R).
+\]
+The constant is absolute.
+\end{theorem}
+
+\begin{proof}
+Rescale to \(R=1\). For each triangle form the section of a cube
+\[
+ K(a;t)=\{a_i-t/3\le x_i\le a_i+L-t/3\ (1\le i\le3)\}.
+\]
+These sections, which can be hexagons, have disjoint interiors
+for the same \(t\). Indeed for distinct \(a,b\) put
+\(c_i=\max(a_i,b_i)\). Then \(\sum c_i\ge0\).
+After relabelling, \(c_1=a_1,c_2=a_2,c_3=b_3\), since one
+triangle cannot contain the other. A point in the two interiors
+would give
+\(b_3<x_3+t/3<a_3+L=-a_1-a_2\), a contradiction.
+By cutting the three corners from the expanded triangle, or
+by inclusion and exclusion in the cube, one obtains
+\[
+ |K(a;t)|=\tfrac12\big((L+t)^2-3t^2+
+              3(t-L)_+^2-(t-2L)_+^2\big)
+          =4|T(a;t/2)|-3|T(a;t)|.
+\]
+All three sets have the same fixed point under cyclic
+permutation of the three slack coordinates, hence the same
+centroid whenever nonempty.
+
+\paragraph{Localizing the area identity.}
+Take a fixed smooth cutoff \(0\le\phi\le1\), supported on
+\(B_2\), equal to one on \(B_1\). Write \(I(A)=\int_A\phi\).
+For \(0<t\le1/8\) we claim
+\[
+ \sum_a\left|I(K(a;t))-4 I(T(a;t/2))+3 I(T(a;t))\right|
+                                                          \ll t^2.
+ \tag{1}\label{eq:localize}
+\]
+If \(L\le t/2\) there is nothing to show. For \(t/2<L\le1\)
+we prove a bound \(O(t^2L^2)\) per triangle. Subtract from
+\(\phi\) its affine Taylor polynomial at the common centroid
+\(c=(a_1+L/3,a_2+L/3)\). This leaves the expression unchanged.
+The remainder \(\psi\) and its first and second derivatives
+are respectively \(O(L^2),O(L),O(1)\) within distance \(O(L)\).
+When \(L\le t\), area alone now gives the bound.
+When \(t<L\), the three removed caps have total area \(3t^2/2\),
+so their cost is \(O(t^2 L^2)\). For the remaining terms use
+the integral of \(\psi\) over a triangle of size \(h\) with
+fixed centroid \(c\),
+\[
+                  F(h)=h^2\int_{\Delta}\psi(c+hy)\,dy ,
+\]
+where \(\Delta\) has size one and centroid zero.
+For \(L-t\le h\le L+t\), differentiating twice gives
+\(F''(h)=O(L^2)\). Both the constant and linear parts cancel in
+\(F(L+t)-4F(L-t/2)+3F(L-t)\), proving the estimate.
+
+For \(L>1\) use \(\phi\) itself. On the same range \(h\asymp L\)
+the integrand after two derivatives is \(O(1+h+h^2)\) and
+supported on a set of area \(O(h^{-2})\) in \(\Delta\).
+Thus \(F''(h)=O(1)\) and the caps give \(O(t^2)\) as well.
+All contributing original triangles meet \(B_3\): in the case
+of an expanded point lower-bound violations in the three
+coordinates total at most \(t\) and can be repaired by moving
+at most \(t\) in each coordinate. The small triangles thus have
+\(\sum L^2=O(1)\) by disjointness. Each contributing large one
+contains a size \(1/2\) subtriangle through a point of \(B_3\),
+lying in \(B_4\), by homothety about that point. There are \(O(1)\)
+such triangles. This proves \eqref{eq:localize}.
+
+\paragraph{The local deficit.}
+Let \(A(t)=\int\phi-\sum_a I(T(a;t))\). Disjointness of the
+sections and \eqref{eq:localize} imply
+\[
+                       4A(t/2)\ge3A(t)-Ct^2 .
+\]
+For each \(1/2\le r\le1\), the boundary of \(B_r\) contains
+a point outside all the original interiors. Otherwise connectedness
+would put it in one interior, which by convexity contains the
+origin. Within sup distance \(t/7\) of this point no eroded
+triangle can occur, since the third coordinate changes by at
+most \(2t/7<t/3\). Integrating the resulting uncovered lengths
+on square boundaries gives \(A(t)\gg t\).
+
+Choose a fixed sufficiently small \(t_0\le1/8\). Iteration gives
+\[
+ A(t_0/2^k)\ge (3/4)^k\left(A(t_0)
+            -\tfrac C3 t_0^2\sum_{j\ge0}3^{-j}\right)
+        \gg (3/4)^k .
+\]
+Use monotonicity between these arguments and above \(t_0\).
+Since \(2^{\gamma-2}=3/4\), rescaling proves the theorem.
+\end{proof}
+
+The exponent is optimal for this geometric statement. Inside a
+large oppositely oriented triangle successively remove the central
+triangle of half the side in each of the three remaining components.
+Choose the origin on the first removed triangle's boundary and the
+outer triangle large enough to contain \(B_2\) in its interior.
+After \(k\) stages the remaining area is \(O((3/4)^k)\) and
+the sum of the sizes removed is \(O((3/2)^k)\). Erosion by
+\(t=2^{-k}\) adds \(O(t(3/2)^k)\). This example imposes no
+arithmetic restrictions on the triangles.

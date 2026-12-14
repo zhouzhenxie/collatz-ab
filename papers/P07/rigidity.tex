@@ -1,0 +1,98 @@
+\section{Large prime exponents near the height bound}
+\label{sec:rigidity}
+
+Use the unshifted odd states and the parameters of
+Theorem~\ref{thm:variable}. The following restrictions concern
+prime exponents in the original states, before deletion. The history in this section consists of the
+\(ru^3\) steps immediately preceding the chosen peak, including
+their endpoints.
+
+\begin{theorem}\label{thm:rigidity}
+Suppose a maximum has at least \(ru^3\) predecessors and
+\(r\to\infty\).
+\begin{enumerate}
+\item If \(0\le\alpha<1\) and \(v_p(y)\le K^\alpha\) for
+every \(p\ge5\) and every state in that history, then
+\[
+                 K\le \big(\sqrt{(1+\alpha)\ln3}+o(1)\big)
+                         r\sqrt{\ln r}.
+\]
+\item Suppose instead that
+\(K=(\sqrt{2\ln3}+o(1))r\sqrt{\ln r}\).
+There is a segment of \(r\) consecutive odd states such that,
+for each fixed \(0<\epsilon<1\), one can assign distinct
+primes \(p\ge5\) to \(r-o(r)\) of its positions, with
+\(v_p(y)\ge K^{1-\epsilon}\) at every assigned position.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+It suffices to work with \(K\asymp r\sqrt{\ln r}\) by
+Theorem~\ref{thm:variable}, passing to a countersequence
+in the first assertion if needed. Choose the same segment
+of \(m=ru\) steps as in that proof, before choosing any
+constant \(0<c<\liminf K/(r\sqrt{\ln r})\). Put
+\(\beta=c^2/(2\ln3)\). With \(k_j,C_j\) from that proof,
+\[
+ \frac{\ln C_j}{\ln K}=\beta\min\{1,(r/j)^2\}+o(1)
+ \quad\hbox{uniformly},\qquad
+ \sum_{j=1}^m\ln C_j=(2\beta+o(1))r\ln K .
+\]
+Use these ranges on the ratios \(R_j/R_0\) instead of
+\(R_j/R_{j-1}\). The products are still distinct. The last
+differing node has the same coefficient bound, and the
+reference coefficient is now at most \(m C_1\), which adds
+only \(O(\ln m)\) to the logarithmic error estimate.
+
+Take the \(r\) projected rows of the proof, padding with zeros
+if needed. In the volume argument of
+Lemma~\ref{lem:variable-project} write each scaled column
+of prime valuations of \(R_j/R_0\) as a sum of three columns, with
+the same scale \(C_j\) on each. For a fixed \(0\le\alpha<1\)
+the unscaled parts are as follows.
+\begin{itemize}
+\item The large part contains the \(p\ge5\) entries of the
+valuation vector of \(y_j\) exceeding \(K^\alpha\).
+\item The small part contains its remaining \(p\ge5\) entries.
+Its Euclidean norm is \(O(K^{(1+\alpha)/2})\), since the
+sum of its entries is \(O(K)\).
+\item The last part subtracts the fixed reference vector on
+\(p\ge5\) and includes the full ratio entries at two and
+three. Such columns span a space of dimension at most three.
+\end{itemize}
+All unscaled norms are \(O(K)\). Expanding the determinants
+by multilinearity gives at most
+\(3^r\binom{m+r}{r}=\exp(o(r\ln K))\) terms.
+Consequently some nonzero determinant term has logarithmic
+magnitude at least \((2\beta-o(1))r\ln K\).
+
+In the first assertion there are no large parts. All but at
+most three columns of the term, including any unit coordinate
+columns, have norm at most \(K^{\beta+(1+\alpha)/2+o(1)}\).
+Thus \(2\beta\le\beta+(1+\alpha)/2\). If the claimed bound
+failed we could choose \(c>\sqrt{(1+\alpha)\ln3}\), giving
+a contradiction.
+
+For the second assertion take \(\alpha=1-\epsilon\).
+The logarithmic norm of each column divided by \(\ln K\)
+is at most \(1+\beta+o(1)\).
+Fix \(\eta>0\). Relative to this bound a small part, a unit
+coordinate column, or a large part from \(j>(1+\eta)r\)
+loses at least
+\[
+             \delta=\min\{\epsilon/2,\
+                      \beta(1-(1+\eta)^{-2})\}>0
+\]
+up to \(o(1)\). Hence at most
+\(((1-\beta)/\delta+o(1))r\) columns are of these types.
+The remaining large parts can be matched to distinct nonzero
+rows by taking a nonvanishing permutation term of the
+determinant. They come from distinct positions, since each
+determinant uses each original column at most once.
+Discarding positions \(j>r\) costs at most another
+\(\eta r\) assignments. The segment \(1\le j\le r\) was
+chosen independently of \(c,\epsilon,\eta\). Let
+\(c\) increase to \(\sqrt{2\ln3}\) and then let
+\(\eta\) decrease to zero. The maximum matching leaves
+\(o(r)\) positions unassigned.
+\end{proof}

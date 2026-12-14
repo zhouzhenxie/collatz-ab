@@ -1,0 +1,83 @@
+\subsection{Three observations at arbitrary heights and gaps}
+\label{subsec:three-point-classification}
+
+\begin{theorem}\label{thm:three-point-144}
+Suppose two equal-length sums of boundary values on one positive integer
+$A/B$ path agree. If cancellation leaves exactly three distinct values
+and at most $144$ terms on each side, then up to exchanging sides and
+taking an integer multiple the equality is
+\[
+              9\cdot479+16\cdot1154=25\cdot911.
+\]
+The path consists of the two blocks $479\xrightarrow{B}911\xrightarrow{A}1154$.
+Among paths of at least three blocks, the least order of a balanced
+equality supported on exactly three observations is $145$.
+\end{theorem}
+
+\begin{proof}
+Take the three observations in increasing order $x<y<z$, which is also
+their temporal order. Put $t=(z-y)/(y-x)$. The primitive coefficient
+vector, with positive end coefficients, is $(p,-p-q,q)$ for
+$t=p/q$ in lowest terms. It suffices to test the $6{,}329$ members of
+$\mathcal F=\{p/q:p,q\ge1,\ \gcd(p,q)=1,\ p+q\le144\}$.
+
+For a nonempty gap word $W$, express its affine map as
+$f_W(X)=a_WX+(a_W-1)c_W$. For the two single blocks the values of $c_W$
+are $65/17$ and $211/115$. Concatenating $U,V$ averages $c_U,c_V$ with
+positive weights $a_V(a_U-1),a_V-1$. Thus all $c_W$ lie in the same
+interval of diameter $3888/1955<2$. Let $U$ join $x$ to $y$ and $V$ join
+$y$ to $z$. With $a=a_U$ and $s=a_V-1$, direct substitution gives
+\begin{equation}\label{eq:three-point-ratio}
+ t=s+\frac{s}{a-1}\frac{x+c_V}{x+c_U},\qquad
+ \left|t-s-\frac{s}{a-1}\right|<\frac{2s}{m(a-1)}
+ \quad(0<m\le x).
+\end{equation}
+In particular $s<t\le143$. Every positive legal block starts at $x\ge15$,
+so $(x+c_V)/(x+c_U)<2$. For a given $s$, let $t_*$ be the least member
+of $\mathcal F$ strictly exceeding $s$, discarding $s$ if none exists.
+Every solution satisfies
+\[
+                a_V\le144,\qquad a<1+2s/(t_*-s).
+\]
+A length-$n$ word with $b$ letters $B$ has slope
+$(81/64)^n(3/2)^b$. Increasing $n$ until $(81/64)^n$ exceeds each bound
+therefore covers arbitrarily separated observations. The resulting
+search has $96$ right-gap types of length at most $21$ and, using the
+largest left bound, $660$ left-gap types of length at most $58$.
+
+For each pair of types use $m=m_{\min(|U|+|V|,10)}$, where $m_j$ is the
+least positive start admitting $j$ blocks, with unrestricted terminal
+parity. This is a lower bound on $x$ since all intervening blocks are
+legal. For each $j\le10$ we enumerate all $2^j$ words. If a word has
+map $(PX+C)/D$, its legal class is $-CP^{-1}\bmod D$: the unique legal
+class from Section~\ref{sec:collatz} has integral endpoint, and $P$ is
+odd. Its least nonnegative representative is positive since the first
+input is odd. The first three minima are $15,479,123359$, and the tenth
+is $4064541811069647$.
+
+Retaining both endpoints of the interval in
+\eqref{eq:three-point-ratio} leaves $31$ triples of gap types and ratio,
+all with $|U|=|V|=1$. For each actual pair of blocks, put
+$b_W=(a_W-1)c_W$ and $d=t-s$. The remaining equation is
+\[
+                          (da-t)x=b_V-d b_U .
+\]
+We test a vanishing coefficient for an identity, and otherwise test the
+unique root for positive integrality and legality of both blocks. The
+only solution is $(t,U,V,x)=(9/16,B,A,479)$, and there is no identity
+among the retained cases.
+
+The directory \texttt{three\_point\_certificate} contains both exact
+enumerations and their common sorted list of $31$ cases. The independent
+check uses $a_V=P_V/D_V$ and $pD_V-q(P_V-D_V)\ge1$ to give the coarser
+uniform bound $a<1+2\cdot144\max_V(P_V-D_V)$. It covers $32{,}045$
+left-gap types up to length $415$, computes $m_j$ by lifting individual
+parity steps, and solves the residual equation on each legal input class
+by evaluating two successive representatives.
+
+Every block endpoint is $20\bmod81$, whereas $479$ is $74\bmod81$.
+The final value $1154$ is even, so the exceptional path has no extension
+at either end. Conversely, the first three boundaries of every legal
+$AAA$ path satisfy $81x+64z=145y$; such paths exist by the word-class
+calculation in Section~\ref{sec:collatz}.
+\end{proof}

@@ -1,0 +1,305 @@
+\section{A fixed-root estimate on all depth scales}
+\label{sec:allscales}
+
+We use the notation of Sections~\ref{sec:cone} and~\ref{sec:tails}.
+Fix a root \(p\) and an interval \(I=[a,a+N)\) of positions after
+it on a trajectory defined through \(a+N\). Use \(t_j=t_{p,j}\)
+at marks and zero otherwise, and let
+\(M_I(T)=\#\{j\in I:j<T\le j+t_j\}\).
+The following estimates are uniform in the root, word and input.
+
+\begin{theorem}\label{thm:allscales}
+Put \(K=5\lgx3/7\) and \(B=1+1/K\).
+For every fixed \(1<r<B\),
+\[
+  \sum_{a<T\le a+N}r^{M_I(T)}=N^{1+o_r(1)},\qquad
+  \sum_{j\in I}\min(t_j,N)=o(N\ln N).
+\]
+In particular for each \(\alpha>0\), at most
+\(N^{1-\alpha\ln B+o_\alpha(1)}\) levels in the window
+have \(M_I(T)\ge\alpha\ln N\).
+On a fixed infinite integer trajectory, with \(p\) fixed and
+\(a=p+1\), the truncation in the second estimate may be omitted.
+No condition on the factor complexity is needed.
+\end{theorem}
+
+\subsection{A bound in a window of arbitrary location}
+
+Let \(L\) be a positive integer, let \(D=[s,s+L)\) be a window
+after the root, and put \(T=s+L\). At each mark in \(D\) write
+\[
+             h'_j=\min(h_{p,j},E_T-E_j),
+      \qquad \rho=\lgx 3 .
+\]
+For any interval \(D\) of positions let \(\mu(D)\) and
+\(\nu(D)\) denote its total binary and ternary costs, namely
+the increments of \(E\) and \(J\).
+This truncation measures the precision visible within the window.
+
+\begin{lemma}\label{lem:window-depth}
+For each fixed \(\epsilon>0\), as \(L\to\infty\),
+\[
+ \sum_{\substack{j\in D\ \mathrm{marked}\\ h'_j\ge\epsilon L}} h'_j
+                 \le \rho\nu(D)+2\mu(D)+o_\epsilon(L)
+\le (K+2)\mu(D)+o_\epsilon(L).
+\]
+The leading constant is independent of \(\epsilon\).
+\end{lemma}
+
+\begin{proof}
+There are \(O_\epsilon(1)\) selected marks. In fact set
+\(k=\lfloor\epsilon L/7\rfloor\). Partition \(D\) into
+intervals of length at most \(\lfloor k/2\rfloor\), for
+sufficiently large \(L\). In any nonempty part let \(j\)
+be the first selected mark. All selected marks there cover
+the level \(j+k\le T\), and the distances to it differ by
+a factor at most two. The three-mark bound in
+Theorem~\ref{thm:cone} now suffices.
+
+On a putative sequence of violations by a fixed positive multiple
+of \(L\), fix the number \(m\) of selected marks. Write them as
+\(j_1<\cdots<j_m\) and set \(j_{m+1}=T\).
+Use the interval notation of Section~\ref{sec:largerbase},
+\[
+ \begin{gathered}
+ W_i=[j_i,j_{i+1}),\qquad a_i=E_{j_{i+1}}-E_{j_i},
+ \qquad f_i=J_{j_i}-J_{j_1},\\
+ R_i=127H_{W_i}3^{-f_{i+1}},\quad
+ Q_i=2^{a_i}-1\ (i<m),\quad Q_m=-1,\quad
+ U=C3^{J_{j_1}-J_p}.
+ \end{gathered}
+\]
+At first the affine recurrence only gives
+\[
+ R_i\equiv Q_i U\pmod {2^{\lceil\epsilon L\rceil}} .
+\]
+Indeed for \(i<m\) the precision is at least
+\(\min(h'_{j_i},a_i+h'_{j_{i+1}})\), and the last interval
+uses the integral value at \(T\).
+
+Write \(-g_i=v_3(R_i)\), so that \(g_i=J_{v+1}-J_{j_1}\)
+for the last A at \(v\) in \(W_i\). Take a subsequence on
+which all normalized costs have limits. At most one index
+can have \(g_i-f_i=o(L)\). The proof from
+Section~\ref{sec:largerbase} applies unchanged, since it uses
+only a precision \(\gg L\) for the two indices in question.
+Specifically, at such indices \(R_i3^{f_i}\) has logarithmic
+height \(o(L)\). Replace \(Q_i\) by \(-1\) if \(a_i\gg L\),
+otherwise keep it. Two resulting approximations to \(U\)
+contradict the two-term Subspace Theorem estimate there.
+
+If there is such an index, discard its mark at cost at most
+\(\mu(D)\), and \emph{form the intervals anew} with the same
+terminal position \(T\), renumbering the retained marks.
+Every remaining interval has the same start and a weakly
+later end, so \(g_i-f_i\gg L\) now holds for every interval.
+In particular the \(g_i\) are separated by \(\gg L\).
+Empty lists are harmless.
+
+The full precision at each remaining mark is recovered by
+using the entire suffix to \(T\). With the notation recomputed
+on the new list, set
+\[
+ V_i=\sum_{z\ge i}2^{E_{j_z}-E_{j_i}}R_z
+     =127H_{[j_i,T)}3^{-(J_T-J_{j_1})}.
+\]
+The affine recurrence and the definition of \(h'_{j_i}\) give
+\[
+                V_i\equiv-U\pmod{2^{h'_{j_i}}}.
+\]
+Choose \(r\) with largest \(h'_{j_r}\), fixed on a subsequence.
+
+Use the nested monomial lists \(\mathcal M_t\) from
+Section~\ref{sec:largerbase}, now in the recomputed
+\(2^{a_i}\). As there, fix a diagonal subsequence so that
+differences of exponents are eventually constant or tend to
+one of the two infinities. Write \(n_t=|\mathcal M_t|\).
+For every fixed \(t\) the coordinates \(M R_i\),
+\(M\in\mathcal M_t\), are independent over fixed rationals
+even on further subsequences by ternary separation.
+Use these coordinates at infinity and three. At two replace
+the entire block indexed by each \(M\in\mathcal M_{t-m}\),
+for \(t\ge m\), by
+\[
+         M V_r,\qquad M(V_i-V_r)\quad(i\ne r).
+\]
+Here \(m\) may be taken as the original number of marks.
+Every new monomial has degree at most \(t\), so the forms
+are fixed rational linear combinations of the coordinates.
+They are independent. Order the monomial blocks by increasing
+binary exponent. A term with an unbounded exponent increment
+is in a later block. Constant increments within the block
+give an upper triangular transformation from \(R_i\) to
+\(V_i\) with ones on the diagonal. Taking differences from
+the retained \(r\)-th entry is invertible. Blocks outside
+\(\mathcal M_{t-m}\) are unchanged.
+
+All \(R_i\) are binary units. Thus each replaced block gains
+at least \(\sum_{i\ne r}h'_{j_i}\) in the binary order of
+the product. The initial base-two logarithm of the three-place
+product is
+\[
+ n_t\left(\rho\sum_i(g_i-f_i)+O_m(1)\right)
+                   \le n_t(\rho\nu(D)+O_m(1)).
+\]
+The Subspace Theorem consequence from Section~\ref{sec:mass}
+precludes a negative logarithm of order \(L\) for fixed \(t\).
+Divide by \(n_tL\) and let \(L\) tend to infinity, then let
+\(t\) increase with \(n_{t-m}/n_t\to1\), possible by polynomial
+growth. This bounds the sum excluding \(r\) by \(\rho\nu(D)+o(L)\).
+The two possible omitted marks each cost at most \(\mu(D)\), and \(\nu(D)\le5\mu(D)/7\).
+\end{proof}
+
+\subsection{Counting intersections in order of their starts}
+
+Use \(x=T-1\) as the integer variable for counting levels.
+Write \(u_j=\min(t_j,a+N-j)\) and \(A_j=[j,j+u_j)\).
+Thus \(M_I(x+1)\) counts intervals containing \(x\).
+Ignore empty intervals. For any window \(D\subseteq I\)
+containing the start \(j\), its local precision satisfies
+\[
+                  h'_j\ge\mu(A_j\cap D)
+\]
+because a single block has binary cost at most seven.
+
+Fix \(1<r<B\) and \(C>K\) with \((r-1)C<1\).
+For a fixed integer \(P\ge2\) consider
+\[
+              \mathcal A_Q=\{A_j: Q/P<u_j\le Q\}
+\]
+at a scale \(Q\) divisible by \(16P\). We work for \(Q\)
+sufficiently large depending on \(P,r,C\), but the constants
+in the moment bounds will be independent of \(P\).
+
+Let \(J\) be any interval of integers of length \(Q/16\).
+Take the family of all members of \(\mathcal A_Q\) meeting \(J\).
+Any interval of starts of length at most \(Q/(4P)\) contains
+at most two starts of this family. All those marks cover
+the level at distance \(Q/P\) from the first one,
+with distances differing by a factor at most \(4/3\), so
+the three-mark bound gives the claim. In particular the
+family has size \(O_P(1)\).
+
+\paragraph{One deletion for the entire family.}
+We claim that one can discard at most one member so that
+all nonempty intersections \(D=[j,z)\) of one or more
+remaining intervals satisfy
+\[
+ \sum_{\substack{A_i\ \mathrm{remaining}\\ j<i<z}}
+                    \mu(A_i\cap D)\le C\mu(D).              \tag{*}
+\]
+Here \(j\) is the largest start in the intersection, so
+\(A_j\cap D=D\). We must make the deletion independently
+of the intersection.
+
+Suppose this fails along a sequence \(Q\to\infty\).
+Pass to a subsequence of fixed family size, ordering by start
+and taking limits of all costs divided by \(Q\). As usual one
+can do this simultaneously for all subfamilies and intersections,
+of which there are boundedly many. Apply the initial part of
+the proof of Lemma~\ref{lem:window-depth} to the ordered starts,
+using the window from the earliest start to the largest right
+endpoint. This window has length between \(Q/P\) and \(3Q\),
+and every chosen mark has local precision at least \(6Q/P\).
+Thus at most one gap from a start to the next start has its
+last A within \(o(Q)\) ternary steps of its left endpoint.
+If such a gap occurs, delete the interval at its left endpoint.
+Every gap between consecutive surviving starts now has a last
+A at ternary distance \(\gg Q\) from the left endpoint. Indeed
+an enlarged gap retains the A's originally present. This
+property also holds upon passing to any subsequence of the
+surviving starts.
+
+Take a violating intersection \(D=[j,z)\) after this deletion.
+Since \(C>1\), there must be at least two later starts in \(D\),
+so \(|D|>Q/(4P)\). Use all surviving starts in \(D\), beginning
+with \(j\). Every gap except possibly the last gap to \(z\)
+has the separation just proved. Let \(k\) denote the last
+start. If the last A in \([k,z)\) is at distance \(\gg Q\)
+from \(k\), use all these starts. Otherwise pass to a subsequence
+where the distance is \(o(Q)\), and temporarily omit \(k\)
+in the arithmetic estimate, keeping the terminal position
+\(z\) unchanged. This temporary omission does not affect the
+family in (*).
+
+For the list in the arithmetic estimate the \(g_i\) are
+separated on scale \(Q\). Apply the monomial argument of
+Lemma~\ref{lem:window-depth} with terminal position \(z\),
+using \(j\) as the index of greatest precision, since
+\(h'_j=\mu(D)\). This argument uses the exact congruences for
+\(V_i\) and requires no minimum precision at the other starts
+once ternary separation is known. It gives a bound for the
+sum of intersection costs other than the one at \(j\) and
+the possible temporary omission, namely
+\[
+            \rho\sum_i(g_i-f_i)+o(Q).
+\]
+Without a temporary omission this is at most
+\(\rho\nu(D)+o(Q)\). With the omission, the final recomputed
+gap extends to \(z\), but its last A occurs by \(k+o(Q)\).
+Consequently the bound is at most
+\(\rho\nu([j,k))+o(Q)\). The omitted interval contributes
+at most \(\mu([k,z))\le\rho\nu([k,z))\), since both blocks
+are expanding. Thus in either case the left side of (*) is
+at most \(K\mu(D)+o(Q)\), a contradiction.
+
+\paragraph{Ordered intersections.}
+Let \(Z_Q(x)\) count all members of \(\mathcal A_Q\) containing
+\(x\), taking zero outside \(I\). We have
+\[
+                \sum_{x\in J}r^{Z_Q(x)}\ll_{r,C}|J|.
+\]
+Indeed the window around the family used above gives by
+Lemma~\ref{lem:window-depth} a total binary cost of \(O(Q)\)
+for the whole family, with an absolute leading constant.
+For the family remaining after the single deletion write
+\(Z'_Q\) for its count. For each \(n\ge1\) count unordered
+\(n\)-tuples by their unique order of starts. Begin with
+one interval, then use (*) successively on their intersections,
+without clipping them to \(J\). Since a length is bounded by
+its binary cost, this gives
+\[
+         \sum_{x\in J}\binom{Z'_Q(x)}{n}\ll Q C^{n-1}.
+\]
+Expand \(r^{Z'_Q(x)}\) by the binomial theorem and use
+\((r-1)C<1\). Restoring the one deleted member costs at
+most the factor \(r\) on \(J\), giving the claim.
+
+\subsection{Combining size ranges}
+
+For each \(Q=16P^l\), \(l\ge1\), form a function \(Z_Q^+\)
+constant on the grid cells of length \(d=Q/(16P)\) with
+origin zero, by taking the maximum of \(Z_Q\) in each cell.
+For \(x\) in a cell and \(y\) in its immediate predecessor,
+\(Z_Q(x)\le Z_Q(y)+2\). Indeed the starts in the two cells
+occupy a range of length at most \(Q/(4P)\). Averaging over
+the preceding cell and summing over each aligned cell \(J\)
+of length \(Q/16\), we get
+\[
+ \sum_{x\in J} r^{Z_Q^+(x)}
+       \le r^2\sum_{y\in J-d}r^{Z_Q(y)}\le C_r |J|.
+\]
+Here \(C_r\) is independent of \(P\), with \(C\) fixed in
+terms of \(r\). Every larger-scale \(Z_{Q'}^+\) is constant
+on \(J\).
+
+Cover \(I\) by complete aligned cells of length \(Q_{\max}/16\),
+using the smallest scale \(Q_{\max}=16P^l\ge N\).
+The total covering length is \(O_P(N)\). All scales below
+the required cutoff contribute a bounded count depending on
+\(P,r\) at each point, because there is only one interval per
+start. For the remaining scales average the product of
+\(r^{Z_Q^+}\) successively from smallest to largest. This gives
+\[
+ \sum_{a<T\le a+N} r^{M_I(T)}
+        \ll_{P,r} N C_r^{1+\log_P N}.
+\]
+Let \(N\) tend to infinity and then \(P\) tend to infinity.
+The reverse bound \(N\) is immediate. The large-overlap
+count follows by Markov's inequality, taking \(r\) up to
+\(B\). Jensen's inequality gives \(\sum_j u_j=o(N\ln N)\).
+The right-edge estimate of Theorem~\ref{thm:tails} costs
+\(O(N)\) to replace \(u_j\) by \(\min(t_j,N)\).
+Finally Proposition~\ref{prop:cone-single} permits removal
+of the truncation in the stated fixed-trajectory case.
+\hfill\(\square\)

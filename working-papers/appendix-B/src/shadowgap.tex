@@ -1,0 +1,71 @@
+\subsection{Separation of words between common targets}
+\label{sec:shadowgap}
+
+Consider factors of the word on the trimmed interval in
+Theorem~\ref{thm:target-shadow}. An edit is the insertion,
+deletion or substitution of one letter. Put
+\(\rho=\lgx3\), \(r=(5\rho-7)/7\).
+For a word \(V\), let \(E(V)\) and \(W(V)\) be the sums of
+\(\lgx d_i\) and \(\lgx p_i\), respectively.
+
+\begin{corollary}\label{cor:shadowgap}
+Let \(V\) be such a factor with denominator \(b\).
+\begin{enumerate}
+\item Let \(V'\) be a factor from another such interval with
+denominator \(b'\ne b\), possibly on a different path. Set
+\[
+                l=\max\{0,\lgx(\operatorname{lcm}(b,b')/1955)\}.
+\]
+Then every alignment requiring \(d\) edits satisfies
+\[
+                W(V)\le (d+1)l+5\rho d .
+\]
+If \(b'=b\), this bound still holds for a substitution-only
+alignment of unequal words, including two shifts in one interval.
+
+\item Let \(U\) be any legal segment starting at a positive
+integer \(n_0'\) in the normalized coordinate. Set
+\(A=\lgx(b(n_0'+1))\). The number \(d\) of edits between
+\(U\) and \(V\) satisfies
+\[
+         E(U)+7\le (A+7)\frac{(1+r)^{d+1}-1}{r}.
+\]
+In particular, take \(U\) from a fixed positive normalized
+start and \(|U|\asymp K-L\). Then the edit distance tends
+to infinity, since \(\lgx b=O(n)=o(K-L)\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Split any alignment at the edits into at most \(d+1\) matching
+strings. In the first assertion, states at the end of any
+match are different by their reduced denominators. With equal
+denominators and no gaps, coincident states would give identical
+words by the two directions of propagation.
+Along a match \(M\), the difference of the states is
+multiplied by \(2^{W(M)-E(M)}\). Clearing both states by
+\(\operatorname{lcm}(b,b')\), the final nonzero integer difference
+is therefore divisible by \(2^{W(M)}\), a power of three,
+and has magnitude at most \(\operatorname{lcm}(b,b')/1955\).
+This bounds \(W(M)\) by \(l\). Each edit consumes at most one
+additional letter of \(V\).
+
+For the second assertion compare the positive integer path
+\(n'_t\) with the negative states \(-r_i\) of
+Theorem~\ref{thm:target-shadow}. Along a match beginning at
+\(t\) in \(U\) and \(i\) in the trimmed interval, the initial
+positive integer \(b(n'_t+r_i)\) is divisible by
+\(2^{E(M)}\) since the final difference is integral after
+the same scaling. Hence
+\[
+ E(M)\le \lgx(b(n'_t+1))\le A+rE(U_{<t}),
+\]
+where \(U_{<t}\) is the consumed prefix. The last inequality
+uses \(n'_{t+1}+1\le (p_t/d_t)(n'_t+1)\), with parameters
+of \(U\), and the bound \(\lgx(p_t/d_t)\le r\lgx d_t\).
+If \(X\) is the consumed binary cost before a match,
+then after that match and its next edit the new cost is
+at most \((1+r)X+A+7\). Charge a final fictitious cost of
+seven after the last match. Iteration from zero gives the
+asserted estimate.
+\end{proof}

@@ -1,0 +1,97 @@
+\subsection{Allowing arbitrary insertions between cells}
+
+We retain \(U,V,u,D\) and the additive weights of this section.
+The inserted words need not be related to one another.
+
+\begin{theorem}\label{thm:plane-spacers}
+Consider a concatenation of \(q\) cells from \(U,V\) of total
+length \(N\), with \(N\ge4096D\) and \(q\le D^{1/4}/\lgx D\).
+Insert arbitrary strings of A and B at the \(q+1\) cuts,
+including both ends, of combined length
+\[
+                         L\le D/(q^4\lgx^3 D).
+\]
+If the resulting \(N+L\) letters are legal, then
+\(x_0>2^{.04N}\) for all sufficiently large \(D\), uniformly.
+\end{theorem}
+
+\begin{proof}
+Write \(h=L+\lgx q\). We record the adjustment to
+Lemma~\ref{lem:two-word-gap}. Use degree \(8q\) per variable,
+coefficient bound \(M_*=2^{1000h}\) and the height condition
+\[
+        \mathcal H(m_U^{h_1}m_V^{h_2})>M_*
+      \quad(0<\max(|h_1|,|h_2|)\le8q).
+\]
+The conclusion that the value dominates the largest evaluated
+term times \(2^{-o(D)}\) still holds. Indeed take
+\(2000h\) as the cutoff for nearby projections. For a primitive
+direction of maximum norm \(H_0\) the other lines are at distance
+at least \(D/(4H_0)\) in projection, since \(qh=o(D)\).
+The polynomial on the leading line has degree \(l\le8q/H_0\).
+The rational root test applies. With coefficient bit bound
+\(1000h\) and scale \(20Dq\), Lemma~\ref{lem:grid-value}
+bounds the loss in the binary logarithm by
+\[
+      O(l^4 h\lgx(2q)\lgx D)=o(D/H_0),
+\]
+since \(q^4h=O(D/\lgx^3 D)\).
+This proves the adjustment, including the case of bounded \(q\).
+
+Use the original coordinate without a fixed point shift.
+The total inverse translation can be written, at the inverse
+slopes, as
+\[
+                        c_U F_U+c_V F_V+F_0 .
+\]
+At each cell or inserted string use the monomial of the
+preceding cell counts. Its coefficient in the corresponding
+cell polynomial is the product of all previous inserted inverse
+slopes. For a string use \(F_0\) and multiply this product
+by the normalized translation of the string. Empty strings
+contribute zero. Thus \(3^{5L}\) clears all three polynomials
+and each resulting sum of absolute coefficients is at most
+\(4(q+1)3^{5L}\le 2^{9h}\). We have used the composition
+formula in Section~\ref{sec:setup}.
+
+Set \(R=5.95N\), clip the first degree at \(8q\), and use the
+same equations separately for all three polynomials with
+this new cutoff and \(E<6N\). Their combined number divided
+by the number of unknowns is below
+\[
+     3(\Lambda^2-1)<.93,\qquad
+        \Lambda=(6+14/4096)\,1.133/5.95 ,
+\]
+since \(9q+1<8\Lambda q\). The cleared row sums in absolute
+value are at most \(2^{9h}\), so digits up to \(M_*\)
+suffice by \(.93\cdot1011<1000\).
+In the absence of a short relation apply the adjusted lemma.
+
+If the height condition fails, use the same rounding as before
+with \(0\le a\le8q\), \(1\le b\le8q\). The cumulative
+exponent errors are \(O(q^2+qh)=o(D/q)\). After collecting
+like powers, even when \(a=0\), a common multiplier of
+\(6^{O(q^2+qh)}\) again gives absolute row sums at most
+\(2^{O(q^2+qh)}\). The ratio of the three sets of scalar
+equations to the number of coefficients is below \(.45\):
+use \(3(6\cdot1.134/5.95-1)<.44\) and \(d+1>3000\).
+The same integer pigeonhole argument and leading-term
+dominance apply because \(\rho f-e\gg D/q\).
+
+In both cases each term of the discarded part uses a core
+prefix of binary cost at least \(.05N-o(D)\), hence of
+log slope greater than \(.002N\). The extra inverse slopes
+are at most one. Thus the same real comparison proves
+nonvanishing, using that the full expression before the
+auxiliary multiplication is the final boundary times the total
+inverse slope, at least \(x_0\). Here the final boundary means
+the boundary after all \(N+L\) letters. The truncated value
+has binary order at least \(6N-o(D)\), absolute value at most
+\((x_0+4)2^{o(D)}\), and odd denominator at most
+\(2^{R+7.925D+o(D)}\), since both translation denominators
+divide \(\max(P_U,P_V)\). It follows that
+\[
+ \lgx(x_0+4)\ge .05N-7.925D-o(D)>.04N+1
+\]
+for large \(D\).
+\end{proof}

@@ -1,0 +1,41 @@
+\input{style}
+\title{Factor complexity of an exceptional\\two-state Collatz carry sequence}
+\author{}
+\date{Working paper \(\cdot\) 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a BA carry array with an interval of prescribed
+top digits 5 and 10. In any parsing into a bounded number of
+pieces we bound the total length of distinct pieces from
+below by comparing all basis projections of two affine codes. For every fixed \(A\ge1\),
+an interval starting by column \(An\) and of length
+\(\lceil8.62A\rceil n\) has more than \(An\) distinct factors
+of length \(n\) for all large \(n\). Consequently the factor
+complexity of any infinite exceptional two-state tail divided
+by length tends to infinity. Among the first \(T\) letters
+of such a tail, copies of earlier factors of length at least
+\(\tau T\) cover at most \(0.77854 T\) positions for fixed
+\(\tau>0\) and large \(T\), even allowing a fixed number
+of mismatches. Whether such a tail exists remains open.
+\end{abstract}
+\section{The two blocks}
+\input{blocks}
+Sections~\ref{sec:carry}--\ref{sec:uv-code} recall the reduction
+to the two-state tail. Section~\ref{sec:height} gives the height
+inequality used in Section~\ref{sec:uvfactor}.
+\input{array}
+\input{notation}
+\input{forks}
+\input{obstruction}
+\input{codes}
+\input{height}
+\input{uvcost}
+\input{uvbounds}
+\appendix
+\input{uvdict}
+
+\begin{thebibliography}{9}
+\input{efref}
+\end{thebibliography}
+\end{document}

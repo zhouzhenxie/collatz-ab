@@ -1,0 +1,36 @@
+\input{style}
+\numberwithin{equation}{section}
+\title{Common targets for two Collatz blocks\\[4pt]
+\large Interpolation, boundary sums and prime factors}
+\author{Phase 29 \(\cdot\) Working draft B1}
+\date{13 December 2026 \(\cdot\) Unsubmitted}
+\begin{document}
+\maketitle
+\noindent
+This archive includes the earlier constructions needed for the
+arguments below. The interpolation result in
+Section~\ref{sec:interpolate} is followed by its carry and word
+separation arguments. Section~\ref{sec:allengths} treats zero boundary
+sums. Section~\ref{sec:repeat-height} studies the prime factors of
+normalized observations. Claims about an infinite positive path are
+conditional on its existence. Whether such a path exists remains open.
+\setcounter{tocdepth}{1}
+\tableofcontents
+\section{The two blocks}
+\input{blocks}
+\input{force}
+\input{forceplus}
+\input{forcezero}
+\input{forcepoly}
+\input{forcetwin}
+\input{ceiling}
+\input{interpolate}
+\input{shadow}
+\input{shadowgap}
+\input{allengths}
+\input{fullcount}
+\input{repeat}
+\begin{thebibliography}{99}
+\input{efref}
+\end{thebibliography}
+\end{document}

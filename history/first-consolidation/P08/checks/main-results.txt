@@ -1,0 +1,15 @@
+python3 -B checks/check_kernels.py
+kernel compression on legal paths 252
+two distinct vectors at equal totals 120
+threshold words and recurrent cases 1096 16
+PASS
+python3 -B checks/check_lengths.py
+legal shifted edge and slope cancellation checks (180, 36)
+legal sparse interpolation checks 78
+PASS
+python3 -B checks/check_lower.py
+lower density constants and variable cutoffs 4095
+PASS
+python3 -B checks/check_same.py
+legal sparse vectors 16 prescribed equalities 64
+PASS

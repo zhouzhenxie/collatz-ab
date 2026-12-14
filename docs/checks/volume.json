@@ -1,0 +1,22 @@
+{
+  "pages": 202,
+  "body_pages_exactly_equal": 201,
+  "bookmarks_original": 124,
+  "bookmarks_total": 134,
+  "verified_links": {
+    "toc": 9,
+    "internal": 545,
+    "external": 77
+  },
+  "physical_page_starts": [
+    2,
+    29,
+    35,
+    87,
+    114,
+    126,
+    136,
+    154,
+    191
+  ]
+}

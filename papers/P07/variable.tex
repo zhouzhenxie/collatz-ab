@@ -1,0 +1,162 @@
+\section{A height bound from unequal exponent ranges}
+\label{sec:variable}
+
+Consider a finite segment or cycle of the positive odd map of
+Section~\ref{sec:intro}. Suppose that after deleting
+\(\mathcal S\), its states \(y_i^*\) lie in a single coset of
+a multiplicative group of positive rationals of rank \(d\).
+In this section and the next, write \(r=d+|\mathcal S|\).
+
+\begin{theorem}\label{thm:variable}
+Let \(Y\) be the maximum on a finite trajectory or cycle and
+\(K=\ln Y\). Set \(u=\lceil(\ln r)^{1/8}\rceil\).
+If some occurrence of \(Y\) has at least \(ru^3\) preceding
+steps, allowing repeated traversals on a cycle, then
+\[
+                 K\le \big(\sqrt{2\ln3}+o(1)\big)r\sqrt{\ln r}
+                       \qquad(r\to\infty).
+\]
+For a shorter history \(K\le\ln y_0+ru^3\ln2\).
+In particular the first estimate applies to bounded starting
+states and to cycles. The coefficient is less than \(1.483\).
+\end{theorem}
+
+We allow more exponent choices at earlier positions. To separate
+two products we need only test the coefficient at the last
+differing position by ternary interpolation. The projection
+bound below depends on just the \(r\) largest ranges.
+
+\subsection{A projection count}
+\begin{lemma}\label{lem:variable-project}
+If \(v_1,\ldots,v_m\in\mathbb Z^r\) have Euclidean norms at
+most \(L\ge1\) and \(C_1\ge\cdots\ge C_m\ge1\) are integers,
+\(m\ge r\), then
+\[
+ \#\left\{\sum_{j=1}^m a_jv_j:0\le a_j<C_j,\ a_j\in\mathbb Z\right\}
+    \le \binom{m+r}{r}L^r\prod_{j=1}^r C_j .
+\]
+\end{lemma}
+\begin{proof}
+The half-open unit cubes at the distinct integer points
+have disjoint interiors and lie in the sum of the segments
+\([0,C_jv_j]\) and the unit coordinate segments. The volume
+of a sum of segments from zero is the sum of absolute
+determinants over all choices of \(r\) generating vectors.
+For completeness, adding a nonzero segment increases volume
+by its length times the \((r-1)\)-dimensional volume of the
+orthogonal projection of the previous sum onto its normal
+hyperplane, by integrating lengths of parallel sections.
+Induction on dimension and number of segments proves the
+formula, since each projected determinant times the length
+is the absolute determinant using the new vector. In dimension
+one this is additivity of lengths, and zero segments can be
+dropped. The count follows by the determinant bound by the
+product of column norms.
+\end{proof}
+
+\subsection{A segment and its normalized ratios}
+\begin{proof}[Proof of Theorem~\ref{thm:variable}]
+Suppose for some constants \(c_1>c>\sqrt{2\ln3}\) that
+\(K\ge c_1 r\sqrt{\ln r}\) on an unbounded sequence of \(r\)
+with the required history. Then
+\[
+              K\ge c' r\sqrt{\ln K}
+\]
+eventually for any fixed \(c<c'<c_1\), by monotonicity of
+\(x/\sqrt{\ln x}\) for large \(x\). Put \(m=ru\), \(t=u^2\).
+In the last \(mt\) steps ending at \(Y\), select a segment of
+\(m\) steps whose states are all at least \(X\exp(-m/t)\),
+where \(X\) is the first state of the segment. Otherwise start
+at the left endpoint of the history and move forward by at
+most \(m\) steps to a state smaller by a factor exceeding
+\(\exp(m/t)\). Repeating until fewer than \(m\) steps remain
+takes at least \(t\) moves. The resulting state is less than
+\(Y\exp(-m)\), contradicting \(y_{i+1}\le2y_i\).
+We also have \(H=\ln X\ge K-mt\ln2=(1-o(1))K\).
+
+Use local indices \(0,\ldots,m\) on this segment and write
+\[
+ E_j=\sum_{i<j}e_i,\qquad
+ R_j=2^{E_j}3^{-j}y_j=X+z_j,\qquad
+ z_j=\sum_{i<j}\frac{2^{E_i}}{3^{i+1}}.
+\]
+Every state in the history is at least \(Y2^{-mt}\).
+Multiplying the odd-step identities gives
+\[
+       2^{E_j}3^{-j}
+       =\frac{X}{y_j}\prod_{i<j}(1+1/(3y_i))
+       \le\exp(m/t+1).
+\]
+Thus \(0\le z_j\le A=m\exp(m/t+1)\) and
+\(\ln A=o(r)\). Also \(v_3(z_j-z_i)=-j\) if \(i<j\).
+
+\subsection*{Separating the products}
+For \(1\le j\le m\) take integers
+\[
+      k_j=\left\lfloor
+         \frac{c\,r\sqrt{\ln K}}{(\ln3)\max(j,r)}
+                         \right\rfloor,\qquad
+      C_j=3^{k_j(k_j+1)/2}.
+\]
+The smallest \(k_j\) tends to infinity since
+\(\sqrt{\ln K}/u\to\infty\), and \(\ln C_1=O(\ln K)\).
+We claim that all products
+\[
+            \prod_{j=1}^m (R_j/R_{j-1})^{a_j},
+                \qquad 0\le a_j<C_j,\quad a_j\in\mathbb Z,
+\]
+are distinct. Take two different lists and let \(j\) be their
+last differing position. Their quotient has exponents
+\(b_i\) on \(R_i\), \(0\le i\le j\), with sum zero,
+\(|b_i|\le2C_1\), and crucially \(0<|b_j|<C_j\).
+
+By \eqref{eq:interpolation}, vanishing of the moments through
+order \(k_j\) would force \(C_j\mid b_j\). Thus some moment
+\(\sum_{i=0}^j b_i z_i^l\), \(1\le l\le k_j\), is nonzero.
+
+At the first nonzero moment of order \(l\), its absolute
+value is at least \(3^{-jl}\) by the common denominator.
+Since \(A<X/2\) eventually, the relative remainder in the
+expansion \eqref{eq:log-expansion} of \(\sum_i b_i\ln(X+z_i)\) after this leading
+term has magnitude at most
+\[
+              4(m+1)C_1 k_j A^{k_j+1}3^{jk_j}/X.
+\]
+Its logarithm is bounded above by
+\[
+       -H+c\,r\sqrt{\ln K}
+                 +O(\ln K)+o\big(r\sqrt{\ln K}\big),
+\]
+which tends to minus infinity since \(H=(1-o(1))K\) and
+\(c<c'\). This proves distinctness.
+
+\subsection*{The cost of the largest ranges}
+The rank of the ratios before deletion is at most \(r\),
+since the factors \(2^{E_j}3^{-j}\) disappear upon deletion.
+Project to independent prime valuation rows, padding with
+zeros to \(r\) rows. This projection is injective on the group
+generated by the ratios. Each projected column has norm at
+most \(10K\), since
+\[
+ \sum_p |v_p(R_j)|\le (K+E_j\ln2+j\ln3)/\ln2<5K
+\]
+for large \(r\), using \(m=o(K)\).
+Lemma~\ref{lem:variable-project} and distinctness give
+\[
+      \sum_{j=r+1}^m\ln C_j
+        \le r\ln(10K)+\ln\binom{m+r}{r}
+        \le(1+o(1))r\ln K ,
+\]
+since \(\ln(e(1+u))=o(\ln K)\). On the other hand, the
+floor in \(k_j\) has uniformly negligible relative effect,
+so
+\[
+ \sum_{j=r+1}^m\ln C_j
+   =(1+o(1))\frac{c^2 r^2\ln K}{2\ln3}
+                    \sum_{j=r+1}^{ru}\frac{1}{j^2}
+   =\left(\frac{c^2}{2\ln3}+o(1)\right)r\ln K .
+\]
+This contradicts \(c>\sqrt{2\ln3}\).
+The shorter-history assertion follows from the same stepwise
+growth bound, and \(ru^3=o(r\sqrt{\ln r})\).
+\end{proof}

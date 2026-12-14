@@ -1,0 +1,78 @@
+\subsection{Examples with variable step and a difference between the primes}
+\label{sec:ap-examples}
+
+Let \(\theta\) be the positive solution of
+\(3^{-4\theta}+3^{-5\theta}=1\).
+For \(p=2,3\), let \(M_p(s,T)\) be the maximum over units
+\(a\in\mathbb Z_p^\times\) and intercepts \(b\in\mathbb Z_p\)
+of the number of integers \(0\le u<p^s\) with
+\(au+b\bmod p^T\in K_{p,T}\).
+
+\begin{proposition}\label{prop:ap-examples}
+For all \(T\ge s\ge1\),
+\[
+ M_2(s,T)\gg\max\{2^{\theta s},2^{\delta T-(T-s)}\},
+ \qquad
+ \frac{3^{\theta s}}{\sqrt{1+s}}\ll M_3(s,T)\ll 3^{\theta s}.
+\]
+In particular at three no fixed exponential improvement
+over the count at precision \(s\) is possible for unrestricted
+unit steps, even with arbitrarily large extra precision.
+\end{proposition}
+\begin{proof}
+For any integer \(m\ge1\), take every word stopped on first
+reaching ternary cost \(m\). Its cost \(J\) lies in
+\([m,m+4]\). There are at least \(3^{\theta m}\) such words,
+by summing the disjoint cylinder probabilities \(3^{-\theta J}\).
+No stopped word is a prefix of another.
+
+First take \(m=\lfloor s/\lgx3\rfloor\), assuming \(s\ge2\).
+Use the binary inverse branches. Append only A's to each
+stopped word, giving the value \(U_V/3^J\) in the binary set.
+The values are distinct by the first differing letter.
+With the common step \(a=3^{-m-4}\) and \(b=0\), their indices
+\[
+             u=3^{m+4-J}U_V
+                     \le 3^{m+4}/115<2^s
+\]
+are distinct nonnegative integers. They work at every precision.
+The finitely many small \(s\) are harmless. Alternatively take
+step one and average over intercepts modulo \(2^T\). The
+average count is \(2^{s-T}|K_{2,T}|\ge2^{s-T+\delta T}\),
+giving the other binary bound.
+
+At three take \(m=s\) and use the contractions \(D_{3,C}\)
+of Section~\ref{sec:affine-sieve}. Under the ternary letter law let \(q=3^{-5\theta}\).
+The total ternary cost of the first \(k\) letters has mean
+\(k(4+q)\) and variance \(kq(1-q)\le k/4\).
+Take \(k_-,k_+\) by rounding \(s/(4+q)\mp\sqrt{s}\)
+outwards. At these two lengths the means are at least
+\(4\sqrt{s}\) away from \(s\) in opposite directions.
+For large \(s\) both lengths are in \([1,s]\).
+By Chebyshev's inequality the first crossing lies in this
+range of lengths \([k_-,k_+]\) with probability at least
+\(1-2/64\). In that range there are only \(O(\sqrt{s})\)
+possible binary costs \(H=J+2k\), since \(s\le J\le s+4\).
+Every stopped word has probability at most \(3^{-\theta s}\),
+so one group of common \(H\) has size
+\(\gg 3^{\theta s}/\sqrt{1+s}\).
+Appending only A's gives the values \(-T_V/2^H\) in that
+coding, with \(0\le T_V\le 3^{s+4}/115<3^s\).
+The first differing letter again gives distinct values.
+Use the common step \(-2^{-H}\), zero intercept and indices
+\(T_V\). The upper bound follows by projection to precision
+\(s\), since distinct indices stay distinct there and
+\(|K_{3,s}|\le3^{\theta(s+4)}\).
+\end{proof}
+
+These examples allow the step to vary with \(s\).
+For the first binary construction and any fixed finite \(T\)
+one can even choose positive ordinary integer coordinates.
+Lift the step modulo \(2^{T+6}\) to a positive multiple of 17,
+and the zero intercept at this same precision to an integer above
+four congruent to four modulo 17. Then every input is
+\(W=17n+4\) with \(n>0\). Each hit realizes its prescribed
+prefix up to the first binary cost at least \(T\), since that
+prefix costs at most \(T+6\) and the compositions give integral
+successive states. The lifting depends on \(T\) and gives no
+single positive input surviving all tests.

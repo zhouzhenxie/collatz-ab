@@ -1,0 +1,221 @@
+\section{Simultaneous overlaps at different starting positions}
+\label{sec:cone}
+
+We use a single finite or infinite normalized integer trajectory
+and vary the position where its suffix is taken.
+The following estimates are uniform in the trajectory and its
+initial height. In particular no asymptotic distribution of
+the letters is needed.
+
+Use global indices and prefix exponents \(J_i,E_i\).
+Let \(T\ge2\) be an integer through which the trajectory is
+defined. Use as roots the positions \(1\le p<T\) with
+\(w_{p-1}w_p=BB\). At a root prepend A to the suffix
+starting at \(p\), as in Proposition~\ref{prop:spine-width}.
+For \(p<j<T\), use the marks and depths
+\[
+\begin{split}
+ & w_{j-1}w_j=BA,\qquad E_j-E_p\equiv21\pmod {54},\\
+ & X_j=127(115n_j+27),\qquad C=115\cdot49,\qquad
+ t_{p,j}=\left\lfloor v_2(X_j-C\,3^{J_j-J_p})/7\right\rfloor .
+\end{split}
+\]
+Indeed \(128n_p\equiv27\pmod{243}\) gives
+\(4-64n_p\equiv31=2^{20}\pmod{81}\), and \(50\equiv2^{47}\)
+there. The order of two is 54 and the prepended A costs six.
+For a finite trajectory these are arithmetic tests, including
+positions before any specified onset of zero carries.
+Write \(\mathcal C_T\) for the marked pairs satisfying
+\(t_{p,j}\ge T-j\), and \(M_p(T)\) for their count at \(p\).
+
+\begin{theorem}\label{thm:cone}
+Put \(\rho=\lgx3\), \(B=1+7/(5\rho)\).
+For every \(0\le\theta<1\) and \(1<b<\sqrt B\),
+\[
+ \sum_{(p,j)\in\mathcal C_T}(T-j)^\theta\ll_\theta T,
+ \qquad
+ \sum_{p\ \mathrm{root}} b^{M_p(T)}\ll_b T .
+\]
+In particular at most \(O_b(Tb^{-m})\) roots have overlap at
+least \(m\) at the same level. The normalization here is by
+the length of the trajectory, even if the roots are sparse.
+\end{theorem}
+
+\begin{proof}
+On a segment \(W=[j,k)\) write \(P=3^{J_k-J_j}\),
+\(D=2^{E_k-E_j}\). In our coordinate
+\[
+ D X_k=P X_j+127H_W,\qquad
+ H_W=\sum_{\substack{j\le i<k\\w_i=A}}
+          2^{E_i-E_j}3^{J_k-J_{i+1}} .
+\]
+For \(w_j=A\) we have \(H_W\) odd and
+\(1/81\le H_W/P\le1/17\), by the first term and the
+geometric majorant of ratio \(64/81\).
+
+\paragraph{Separation in two coordinates.}
+Take distinct \((p,j),(q,k)\in\mathcal C_T\) with \(j<k\).
+Put \(g=J_q-J_p\), possibly negative. Substitution gives
+\[
+ v_2\big(C\,3^{J_k-J_q}(D-3^g)-127H_W\big)
+                     \ge 7(T-k)+E_k-E_j .                 \tag{1}
+\]
+Here the other error has order at least \(7(T-j)\), which
+is no smaller. Crucially, the quantity in parentheses is
+nonzero. If \(i\) is the last A of \(W\), then
+\(v_3(H_W)=J_k-J_{i+1}\), by the unique term of least order.
+For \(g\le0\) the first term has order at least \(J_k-J_p\),
+strictly greater. For \(g>0\) its order is \(J_k-J_q\).
+Equality would require \(q=i+1\), impossible since the
+predecessor of \(q\) is B. Both constants are prime to three.
+
+Apply Yu's estimate in
+Bugeaud and Kaneko \cite[Theorem~2.1, (2.2)]{BK}
+to the product of \(3^{J_k-J_q}\) and the rational factor
+\(C(D-3^g)/(127H_W)\), with exponent one on that factor.
+The latter is a two-adic unit of logarithmic height
+\(O(k-j+|p-q|)\) after clearing any negative power of three.
+Together with (1) this gives
+\[
+               T-k\ll (k-j+|p-q|)\ln(2T).                \tag{2}
+\]
+When \(j=k\) and \(p\ne q\), subtraction and the order of
+three modulo \(2^{7(T-j)}\) give instead
+\[
+              5|p-q|\ge |J_p-J_q|\ge2^{7(T-j)-2}.        \tag{3}
+\]
+This also implies (2) with \(k=j\).
+
+For \(1\le L\le T\), count pairs with \(L\le T-j<2L\).
+At each \(j\) the spacing (3) gives a bound
+\(1+20T2^{-7(T-j)}\). Alternatively, partition the rectangle
+of side lengths \(T,L\) into squares of side
+\(c L/\ln(2T)\), allowing partial squares at the edges.
+By (2) with sufficiently small absolute \(c>0\), each
+contains at most one point. The two estimates give
+\[
+ \#\{(p,j)\in\mathcal C_T:L\le T-j<2L\}
+ \ll \min\{ L+T2^{-7L},\ T\ln^2(2T)/L\}.                 \tag{4}
+\]
+Sum over dyadic \(L\), multiplying by \((2L)^\theta\).
+Use the first bound up to \(L=\sqrt T\ln(2T)\) and the
+second above. The result is
+\(O_\theta(T+(\sqrt T\ln(2T))^{1+\theta})=O_\theta(T)\).
+
+\paragraph{Three overlaps at one root.}
+Take \(j<k<l\) counted at the same \(p\) and put
+\(U=[k,l)\). Apply (1) to both successive pairs with \(g=0\).
+Eliminating \(C3^{J_k-J_p}\) and cancelling the odd factor
+127 shows that
+\[
+ H_W P_U(D_U-1)-H_U(D_W-1)
+   \quad\hbox{is divisible by}\quad 2^{7(T-l)+E_l-E_k}.
+\]
+The integer is positive since \(H_W/(D_W-1)>1/81\)
+and \(H_U/(P_U(D_U-1))\le1/(17\cdot63)\).
+It is strictly less than \(P_W P_U D_U\).
+Cancelling the size \(D_U\) against the extra divisibility
+therefore gives
+\[
+          7(T-l)<\rho(J_l-J_j)\le5\rho(l-j),
+          \qquad T-j>B(T-l).
+\]
+Taking every other position backwards, a root with \(m\ge1\)
+overlaps has largest distance at least
+\(B^{\lfloor(m-1)/2\rfloor}\).
+Now put \(\theta=2\ln b/\ln B<1\). At such a root,
+\(b^m\) is bounded by \(b^2\) times the largest distance
+raised to \(\theta\). The first estimate and the trivial
+count for roots with no overlaps prove the second.
+\end{proof}
+
+This does not bound the overlap at a single fixed root
+uniformly in \(T\). The simultaneous estimate exploits the
+change in the exponent of three when the root varies.
+
+\begin{corollary}\label{cor:cone-proportion}
+For \(m\ge1\) put
+\[
+ A_m=\max\left(1+25(m-1),\
+             \left\lceil B^{\lfloor(m-1)/2\rfloor}\right\rceil\right).
+\]
+Uniformly in \(T,m\),
+\[
+ \#\{p:M_p(T)\ge m\}
+ \le \frac{2560}{127}\,2^{-7A_m}T+O(\sqrt T\ln(2T)).
+\]
+For \(m=2\) the coefficient of \(T\) is below \(2^{-177}\).
+Also
+\[
+ \sum_p M_p(T)
+ \le\left(\frac1{39}+\frac{20}{128\cdot127}\right)T
+              +O(\sqrt T\ln(2T)).
+\]
+\end{corollary}
+\begin{proof}
+Since \(w_j=A\), we have \(n_j\equiv60\bmod64\).
+Substitution gives \(X_j/C\equiv3^{11}\pmod{64}\).
+For any covering pair this forces \(J_j-J_p\equiv11\bmod16\).
+Thus two covering positions for the same root at distance \(g\),
+with \(c\) B letters between them including the earlier position,
+satisfy
+\[
+           6g+c\equiv0\bmod54,\qquad 4g+c\equiv0\bmod16.
+\]
+For two roots at the same position the second modulus increases
+to 32 by (3). Testing \(0\le c\le g\) gives the respective
+lower bounds 25 and 39. Indeed the only pairs with
+\(1\le g\le39\) at modulus 16 are
+\((25,12),(36,0),(39,36)\), and only the last passes at 32.
+
+A root counted at threshold \(m\) therefore supplies a pair
+at distance \(T-j\ge A_m\), using also the three-position
+bound above. Up to distance \(\sqrt T\ln(2T)\) sum
+\(1+20T2^{-7(T-j)}\) over the permitted distances.
+For the remaining dyadic ranges the second bound of (4)
+sums to \(O(\sqrt T\ln(2T))\).
+This gives the first estimate. Counting all pairs instead,
+use \(1+T/39\) for distance one and sum the geometric
+series from distance two to obtain the second estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:cone-single}
+Let \(g=J_j-J_p\), \(d=\min(g,v_3(X_j))\).
+Uniformly over marked pairs, for each \(\epsilon>0\),
+\[
+             7t_{p,j}\le\lgx X_j-\rho d
+                          +\epsilon(g-d)+O_\epsilon(1).
+\]
+In particular if \(l\) consecutive B letters just before \(j\)
+lie in \([p,j)\), then
+\[
+     7(t_{p,j}+l)\le\lgx X_{j-l}
+                     +\epsilon(J_{j-l}-J_p)+O_\epsilon(1).
+\]
+Along a fixed infinite integer trajectory this gives
+\(\limsup t_{p,j}/j\le(5\rho-7)/7<0.133\) as \(j\) tends
+to infinity, allowing the root to vary.
+\end{proposition}
+\begin{proof}
+Write \(Y=X_j/3^d,\ Z=C3^{g-d}\). These integers are unequal
+by reduction of the original difference modulo 115.
+At infinity and three take coordinate forms, and at two use
+the difference and the second coordinate. Their product
+on \((Y,Z)\) is at most \(CY2^{-7t_{p,j}}\).
+The first estimate is elementary if \(Z\le Y\) by the size
+of the difference. Otherwise the projective height is at
+most \(Z\). On dividing by the squared local maxima the
+product is at most \(CY2^{-7t_{p,j}}\) times the inverse
+squared height, since the vector is integral.
+If \(7t_{p,j}-\lgx Y-\epsilon(g-d)\) were unbounded above,
+take a sequence along which it tends to infinity. Necessarily
+\(g-d\) tends to infinity. The
+Subspace Theorem \cite[(1.1)]{EF}
+gives a fixed ratio \(Y/Z\) on an infinite subsequence,
+using any exponent \(0<\delta<\epsilon/\rho\).
+But \(Z\) is odd, so this would fix \(v_2(Y-Z)\), a contradiction.
+
+The B run gives \(128^l X_j=243^l X_{j-l}\), so \(d\ge5l\).
+Finally \(n_j+1\le(243/128)^j(n_0+1)\), and \(\epsilon\)
+can be arbitrarily small.
+\end{proof}

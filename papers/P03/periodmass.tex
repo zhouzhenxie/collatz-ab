@@ -1,0 +1,125 @@
+\subsection{Long periodic intervals and rational comparison paths}
+\label{sec:periodmass}
+
+Fix \(\epsilon>0\) and a function \(L=L(N)\ge0\) with
+\(L=o(N)\). Call an interval \([a,b)\subseteq[0,T)\)
+eligible if \(b-a\ge\epsilon N\) and there are rationals
+\(0\le c_u\le127/17\) for \(a\le u\le b\) with reduced
+denominators at most \(2^L\), prime to six, such that
+\[
+       2^{e_u}c_{u+1}=3^{f_u}c_u-127\,{\bf1}_{w_u=A}
+                   \qquad(a\le u<b).
+\]
+Here \(e_u=E_{u+1}-E_u,\ f_u=J_{u+1}-J_u\) in this display.
+Thus \(-c_u\) follows the same affine maps as \(X_u\).
+For a union of intervals let \(J\) count the ternary exponents
+of the covered letters, counted once each.
+
+\begin{theorem}\label{thm:periodmass}
+For the union \(Q\) of all eligible intervals,
+\[
+ \sum_{(p,j)\in\mathcal D_\epsilon}h_{p,j}
+           +\rho J(Q)\le\lgx X_T+o_{\epsilon,L}(N).
+\]
+In particular the same bound holds for the union of all
+intervals of length at least \(\epsilon N\) and period at
+most \(q(N)=o(N)\), even for incomplete final periods.
+\end{theorem}
+\begin{proof}
+On an interval of period \(r\), continue the word periodically
+in both directions. At each phase take \(c=127H_V/(P_V-D_V)\)
+for the next \(r\) letters \(V\). These are the negatives of
+the affine fixed points and obey the required recurrence.
+The inverse maps on \(c\) preserve \([0,127/17]\), and the
+denominators are prime to six and at most \(3^{5r}\).
+Thus we may take \(L=5\rho q(N)\) for the periodic claim.
+
+Consider inclusion-maximal eligible intervals. Two distinct
+ones overlap in \(o(N)\) letters. Indeed the difference of their
+rational comparisons at the start of the overlap has binary
+order at least its binary cost, whereas a nonzero difference
+has order at most \(2L+O(1)\) by clearing denominators.
+Equality of the two values would join the paths. Consequently
+there are \(O_\epsilon(1)\) intervals, by ordering their left
+endpoints. If \(a>0\), then
+\[
+                  v_3(X_a+c_a)< J_a-J_{a-1}.
+\]
+Otherwise the preceding inverse step for \(c\) stays in the
+same real interval and has denominator dividing that of \(c_a\).
+The required divisibility follows by subtracting the known
+step for \(X\). This contradicts maximality. Hence along the
+interval \(v_3(X_u+c_u)=J_u-J_a+O(1)\) when \(a>0\), and
+the lower bound \(J_u-J_a\) holds also when \(a=0\).
+
+Call the positions from \(\mathcal D_\epsilon\) deep. If such
+a \(j\) belongs to \([a,b]\), then \(b-j=o(N)\). Otherwise
+\(v_2(X_j+c_j)\ge E_b-E_j\) implies that the positive sum
+\(C3^{J_j-J_p}+c_j\) has binary order \(\gg N\).
+This contradicts the small-sum consequence in
+Section~\ref{sec:mass}, since \(c_j\) has logarithmic height
+\(o(N)\) and clearing its denominator costs only \(2^{o(N)}\).
+A zero \(c_j\) gives an immediate contradiction.
+
+Choose a point \(s\) for each interval. If every \(c_u=0\),
+the interval is a maximal B run. Use its end, merging it with
+a deep point there if present. Otherwise all \(c_u\) are
+positive, since an A step ending at zero would require
+\(c_u=127/81\). Use \(s=b\) unless a deep point \(j\) is in
+\([a,b]\), in which case take \(s=j-1\). For large \(N\) at
+most one such \(j\) occurs by deep-point separation. Thus
+\(s=b-o(N)\) in every case. A chosen point that was not
+merged is called pure.
+
+Order the pure and deep points together as in
+Corollary~\ref{cor:run-mass}. Each pure point \(j_i=s\)
+uses the shift \(c_i=c_s\) from its interval and carries
+\(\omega_i=v_3(X_s+c_s)\ge J_s-J_a\). For a merged point
+the same lower bound holds with zero shift. The total
+requested ternary cost \(J(Q)\) is at most the sum of these
+orders plus \(o(N)\). For \(i>1\),
+\[
+                   \omega_i\le f_i-f_{i-1}+o(N)
+\]
+in the prefix notation of Theorem~\ref{thm:mass}. For a pure
+point this follows from the bound at \(a>0\) and the overlap
+estimate, since a previous deep point lies before \(a\) and
+a previous pure point is at most \(a+o(N)\). An interval
+starting at zero necessarily supplies the first point.
+For a deep point the only issue is a preceding B run extending
+leftwards past the previous point. It cannot pass a previous
+deep point, whose letter is A, or a pure maximal B end.
+At a positive comparison point the number of consecutive
+preceding B letters within its interval is \(o(N)\), since
+each increases \(v_3(c)\) by five and \(v_3(c_s)\le L+O(1)\).
+
+Thus a pure predecessor still gives a ternary separation
+of at least \(\epsilon N-o(N)\) from the earlier span.
+After a deep predecessor, a pure point is at distance
+\(\gg_\epsilon N\), since the predecessor lies before \(a\)
+and the chosen point is \(b-o(N)\). In the argument with \(\kappa\) in
+Corollary~\ref{cor:run-mass}, its denominator now divides
+\(\operatorname{den}(c_i)3^{\max(0,f_i-f_{i-1}-\omega_i)}\).
+It remains positive and bounded and is a binary unit.
+The same small-sum argument gives the required separation.
+Finally the product of all selected shift denominators is
+\(2^{o(N)}\), since there are boundedly many points. Clearing
+it in the two-basis calculation costs \(2^{o(N)}\) in bounded
+dimension. The real differences remain \(O(M_{i-1})\), so
+the product bound proves the theorem.
+\end{proof}
+
+For a fixed infinite trajectory put \(g=5\rho-7\). The growth
+bound \(\lgx X_T\le\rho J_T-E_T+O(1)\) lets us cancel the
+growth on \(Q\). Since each covered letter costs at least six
+binary bits and each uncovered letter contributes at most \(g\)
+to growth, we obtain
+\[
+ 7\sum_{(p,j)\in\mathcal D_\epsilon}t_{p,j}
+     +(6+g)|Q|\le gT+o_{\epsilon,L}(T).
+\]
+Thus even the sum of the long-branch lengths and the number
+of covered letters has upper density at most
+\(g/(6+g)<0.1336\), counting possible overlaps between these
+two contributions. This says nothing uniform about intervals
+below the fixed fractional length threshold.

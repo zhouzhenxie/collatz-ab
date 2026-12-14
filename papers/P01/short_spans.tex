@@ -1,0 +1,78 @@
+\section{An all-start certificate for spans of at most sixteen blocks}
+\label{sec:short-span-certificate}
+
+Let \(A(x)=(81x+65)/64\) and \(B(x)=(243x+211)/128\) have their prescribed
+input parity words \(OOOOEE\) and \(OOOOOEE\). The boundary values of every
+positive integer path of at most sixteen blocks form a \(B_{24}\) set. Thus two multisets of 24 boundary values have equal sums only if they coincide.
+The last value may be even. The order is sharp for these short paths.
+
+We give the reduction for an order bound $1\le h<32$, then take
+$h=24$. Cancel terms shared by two putative representations. Restrict the word to
+the first and last participating boundary times, numbered \(0\) and \(n\).
+The signed multiplicities then satisfy
+\[
+ c_0c_n\ne0,\qquad \sum_{i=0}^n c_i=0,\qquad
+ \sum_{c_i>0}c_i=-\sum_{c_i<0}c_i\le h,\qquad
+ \sum_{i=0}^n c_i x_i=0 .
+\]
+Spans zero and one cannot give a nontrivial relation because the boundary
+values strictly increase. Fix a longer word and write
+\(x_i=(P_i x_0+C_i)/D_i\), starting with \((P_0,C_0,D_0)=(1,0,1)\).
+A block \((p x+b)/d\) appends the triple
+\((pP_i,pC_i+bD_i,dD_i)\). Put \(D=D_n\). The legal input class is
+\(-C_n P_n^{-1}\pmod D\). Indeed, integrality of the
+last image forces integrality of the first block by reduction modulo its
+denominator, since the numerator multiplier of the remaining word is odd.
+Iteration gives all the prescribed input parities. The least nonnegative
+representative $m$ is odd, so it is positive. Every legal start is
+therefore \(m+tD\) with \(t\ge0\).
+
+For each \(i\), apply the inverse of the suffix from \(i\) to \(n\) to
+zero and denote the result by \(-e_i\). Both inverse maps send
+\([-4,0]\) into \((-4,0]\), so \(0\le e_i<4\), including \(e_n=0\).
+With \(Y=x_0+C_n/P_n\) one has \(x_i=(P_i/D_i)Y-e_i\). Define
+\[
+ K=\sum_{i=0}^n c_iP_iD/D_i .
+\]
+The relation implies \(KY/D=\sum_i c_i e_i\), whose right side has
+absolute value less than \(4h\). Hence \(|K|<4hD/m\).
+Also \(K\equiv c_n P_n\pmod{D_n/D_{n-1}}\). Since \(0<|c_n|\le h<32\),
+the integer \(K\) is nonzero. Reversing every sign permits \(K>0\).
+
+For each integer $1\le K\le\lfloor(4hD-1)/m\rfloor$,
+set \(s_n=K\). Working backwards
+for \(i=n,\ldots,1\), put \(d_i=D_i/D_{i-1}\) and recover
+\[
+ c_i\equiv s_iP_i^{-1}\pmod{d_i},\qquad
+ s_{i-1}=(s_i-c_iP_i)/d_i .
+\]
+There is at most one choice in \([-h,h]\), since \(d_i\ge64>2h\).
+Reject missing choices, put \(c_0=s_0\), and check the endpoint,
+balance and multiplicity conditions. The forced initial value is
+\[
+ x_0=-\frac{\sum_i c_i C_i D/D_i}{K}.
+\]
+It must be a positive integer in the prescribed congruence class.
+
+The exact calculation for \(h=24\) checks all \(131{,}068\) words of
+lengths \(2,\ldots,16\) and \(130{,}288{,}962\) positive numerators \(K\).
+The numbers of balanced candidates at spans \(2,3,5\) are \(16,2,2\),
+respectively. Every other span has zero. The only distinct positive roots are
+\(29333/523\) and \(6341/475\), both from \(BA\), both below its least
+legal input \(479\). The accompanying file \texttt{verify\_short\_spans.py} reproduces
+the counts in two batches (through length twelve, and lengths thirteen
+through sixteen). A second decoder recovers the same candidate list size
+from the opposite end. Starting at \(t_0=K\), write \(q_i=P_{i+1}/P_i\).
+Then \(c_i\equiv t_i(D/D_i)^{-1}\pmod{q_i}\) and
+\(t_{i+1}=(t_i-c_i D/D_i)/q_i\), ending with \(c_n=t_n\).
+Here \(q_i\) is 81 or 243, so the bounded digit is again unique.
+The check computes \(m\) by prepending blocks and solves for the
+nonnegative lift of \(m\) directly. As a separate small-span check,
+\texttt{direct\_small\_span.py} enumerates the signed multiplicities
+directly through order 25 at spans two and three.
+
+For sharpness, \(479\equiv95\pmod{128}\) and \(911\equiv15\pmod{64}\)
+give the legal path \(479\xrightarrow{B}911\xrightarrow{A}1154\).
+Here \(9\cdot479+16\cdot1154=25\cdot911=22{,}775\).
+Thus any failure through order 24 elsewhere must have surviving support
+spanning at least seventeen blocks.

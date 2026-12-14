@@ -1,0 +1,224 @@
+\section{Multiplicatively independent bases}
+\label{sec:independent}
+
+\begin{theorem}\label{thm:independent}
+Let \(A,B>1\) be integers with \(\ln A/\ln B\) irrational.
+For \(0<\sigma\le1/2\), \(\|\eta\|\ge\sigma\) and integers
+\(N\ge1\),
+\[
+ \#\{(u,v)\in[-N,N]^2\cap\mathbb Z^2:
+          \|\eta A^u B^v\|\ge\sigma/(2AB)\}
+           \ge N^2\exp(-C_{A,B}\Psi(N)).
+\]
+\end{theorem}
+
+\paragraph{Necessity of independence.}
+If some positive powers coincide, write \(A=C^i,B=C^j\)
+with \(C,i,j\) positive integers and \(C\ge2\), by factoring
+into primes and using a primitive order vector. Take
+\(\eta=\sigma=1/C\). A qualifying pair must have
+\(-\log_C(2AB)\le iu+jv\le0\), giving only \(O_{A,B}(N)\)
+sites. Thus the independence condition is sharp.
+
+\paragraph{Reduction of the bases.}
+For every prime dividing \(AB\) take the vector of its orders
+in \(A,B\). These nonnegative vectors span the plane, since
+otherwise two positive powers would coincide. The cone of
+vectors having nonnegative scalar product with every one of
+them has two distinct rational boundary rays. Take integral
+generators on these rays. The associated monomials in \(A,B\)
+are integers greater than one, each with a prime that does
+not divide the other. They are multiplicatively independent
+by the nonzero determinant.
+
+It suffices to prove the estimate for these new bases, even
+with a threshold \(c\sigma\) for some fixed \(c>0\) depending
+only on the original bases. A square of radius \(\lfloor c_0N\rfloor\)
+in their exponent lattice maps injectively into the original
+square of radius \(N/2\) for small fixed \(c_0>0\). At a
+site below the desired threshold, increase the original first
+exponent repeatedly. Distance to the integers is multiplied
+by \(A\) at each such step, since \(A\sigma/(2AB)<1/2\).
+A bounded number of steps suffices and the multiplicity is
+bounded. Use \(\Psi(c_0N)\sim\Psi(N)\) and the origin for small
+\(N\).
+
+For the rest of the proof use \(A,B\) for the new bases.
+Write \(a=\lgx A,\ b=\lgx B\) and
+\[
+ \alpha_p=\frac{(\operatorname{ord}_p A)\lgx p}{a},\qquad
+ \beta_p=\frac{(\operatorname{ord}_p B)\lgx p}{b}
+                \qquad(p\mid AB).
+\]
+Each list sums to one. Fix \(p_0\mid A\) with \(p_0\nmid B\).
+
+\subsection{A local estimate with shared primes}
+
+Consider nonzero rational labels \(r\) with denominator supported
+on \(AB\). At a real point \((X,Y)\) impose the inequalities
+\begin{equation}\label{eq:independent-local}
+ \alpha_p X+\beta_p Y\ge-(\operatorname{ord}_p r)\lgx p
+          \quad(p\mid AB),\qquad
+ |\eta-r|\le2^{-X-Y-t}.
+\end{equation}
+We require equality in at least one finite inequality with
+\(p\mid B\). For any integer \(R\ge2\), except at
+\(\exp(O_{A,B}(R\ln(2R)))\) dyadic scales \(t\ge1\), at most
+\(O_{A,B}(R)\) distinct such labels have a point in any one
+axis-parallel square of side \(Rt\), uniformly in the target.
+
+To prove this assertion put
+\[
+ w=\tfrac18\min_{p\mid B}\beta_p,\qquad
+ \kappa=\alpha_{p_0}w,\qquad m=\lceil 8(R+1)/\kappa\rceil .
+\]
+Take \(m\) distinct labels, with one point for each. If
+\(X_*,Y_*\) are the minima, multiply labels and target by
+\(A^{\lfloor X_*/a\rfloor-1} B^{\lfloor Y_*/b\rfloor-1}\).
+Subtract the corresponding logarithms from the point
+coordinates. The new \(X_i,Y_i\) are positive and bounded
+by \(Rt+2a,Rt+2b\) respectively. Subtract a common integer
+from labels and target to place the target in \([0,1)\).
+All the inequalities persist, and the witnessing equality
+persists since its valuation is strictly negative. Denote
+the resulting labels by \(z_i\). Put
+\(x_i=X_i/t,\ y_i=Y_i/t,\ s_i=x_i+y_i\) with \(s_m\) largest.
+Discard \(t<C_{A,B}16^m\), so \(s_m\le2R+0.01\).
+
+For two labels the same lower bound for \(|z_i-z_j|\) as in
+Lemma~\ref{lem:ratescales} holds. Indeed the logarithm of the
+least common denominator is bounded by
+\[
+ \sum_p\max(\alpha_pX_i+\beta_pY_i,\alpha_pX_j+\beta_pY_j)
+       \le\max(X_i,X_j)+\max(Y_i,Y_j).
+\]
+Thus within any half-open \(x\)-band of width \(w\), the
+\(Y_i\) differ by at least \((1-w)t-1\). In a dependence
+use a witnessing prime for the participating index of largest
+\(Y_i\). At this prime the difference of the logarithmic
+denominator orders from the other terms is at least
+\[
+              \beta_p((1-w)t-1)-\alpha_p wt>4^m .
+\]
+Consequently the band is independent on any rational subspace containing
+the vector and having logarithmic subspace height at most \(4^m\),
+by the same minor argument as before.
+
+For clarity, use exactly the forms of Lemma~\ref{lem:ratescales}
+with finite bounds \(\alpha_p x_i+\beta_p y_i\) and the same
+bounds at infinity. The column centering, grid, \(F,Q\), and
+exceptional subspace height bound are unchanged, since the
+total before rounding is still \(s_m+1-m\).
+For a candidate subspace of dimension \(1\le d<m\), use the
+basis maximizing the sum of \(x_i\) at all finite places
+except \(p_0\), and use the minimizing basis there.
+The saving is at least \(\alpha_{p_0}w(m-d)\) by
+\eqref{eq:rankmass-band}. Reanchoring at infinity as before,
+the centered weight multiplied by \(F\) is at most
+\[
+     (m-d)((2R+1.01)/m-\kappa)+1/(50m)<0 .
+\]
+Thus the vector avoids the exceptional subspace. The count
+of arrays and intervals in Lemma~\ref{lem:ratescales} applies
+without change. This proves the local assertion.
+
+\subsection{From the polygons to the count}
+
+At lattice sites \((X,Y)=(au,bv)\) in the exponent box
+with distance less than \(\sigma/(8(AB)^3)\) use the
+nearest-integer labels of Theorem~\ref{thm:box}. For each
+occurring label form the polygon given by the finite
+inequalities in \eqref{eq:independent-local} and
+\[
+                    |\eta-r|2^{X+Y}\le\sigma/(4AB).
+\]
+For \(r=0\) omit the finite inequalities and impose very
+distant lower bounds on \(X,Y\). For \(r=\eta\) impose a very
+distant upper bound on \(X+Y\). These artificial cuts can be
+taken far enough to contain all corresponding cells used below with a unit margin. All polygons
+are bounded by the exclusive primes and the upper constraint,
+with the indicated conventions.
+
+The polygons are disjoint. At an intersection round both
+coordinates \emph{up} to the lattice. Both labels now give
+integers within \(\sigma/4\) of the same value. The same test
+at the origin excludes it from every polygon. Each translated
+cell
+\[
+              (au,bv)+[a,2a]\times[b,2b]
+\]
+at a near-integer site lies in its polygon eroded by Euclidean
+distance \(1/2\). Indeed the finite inequalities have gained
+distance at least \(\min(a,b)\), and the remaining slack in
+the upper logarithmic bound is at least one. Thus the
+polygons have nonempty interiors. Their possible inward
+normals are the normalized finite vectors and the direction
+\((-1,-1)\). None are opposite, since
+\(\alpha_p=\beta_p>0\) would imply \(a/b\in\mathbb Q\).
+
+Measure size by diameter. Any such polygon of size \(L\)
+contains a disk of radius \(c_1 L\) for fixed \(c_1>0\).
+A longest edge has length at least \(L/|\mathcal V|\), and
+its midpoint has slack \(\gg L\) in all other unit-normal
+edge inequalities by the angle separation. Move a small
+fixed fraction of \(L\) inwards. The disk also respects any
+redundant inequalities. Consequently a nonexceptional label
+(here excluding zero and \(\eta\)) of size \(L\ge s\) has
+a point satisfying \eqref{eq:independent-local} at
+\(t=2^{-b_0}s\) for a fixed integer \(b_0\ge1\). Start at
+the disk center and decrease \(Y\) until a finite inequality
+with \(\beta_p>0\) binds. This only improves the upper estimate.
+
+Write \(K=[-2R_0,2R_0]^2\), \(R_0=N\min(a,b)/4\), and
+\(D(t)=|K\setminus\bigcup_P P(t)|\) using Euclidean erosion.
+Theorem~\ref{thm:polygon-erosion} gives
+\(D(t)\gg R_0^2(t/R_0)^\beta\) for \(0<t\le R_0\) with
+\(\beta<1\). It gives \eqref{eq:scale-bridge} as well.
+Use disjoint Euclidean balls of radius \(2u\) in its proof,
+since a point counted at \(u\) has distance at most \(u\)
+from the complement of the interiors.
+
+For a large dyadic integer \(M\), consider the step from \(t\)
+to \(t/2\) for dyadic \(t\ge2,\ 64M^2t\le R_0\).
+Use the local estimate with \(R=4\cdot2^{b_0}M\) at the
+scales \(2^{-b_0}s\) for
+\(s=t/2,t,\ldots,Mt/2\), with successive ratio two.
+Discard steps involving scales below one or exceptions.
+For all remaining steps we have
+\begin{equation}\label{eq:shared-loss}
+ D(t)-D(t/2)\ll
+ \frac{D(16Mt)}{M}
+       +\sum_s\frac{t}{Ms}D(16Ms).
+\end{equation}
+Indeed, for \(L\ge Mt\) use the squares of side between
+\(Mt\) and \(2Mt\) from Section~\ref{sec:ratebox}.
+Only boundedly many such polygons meet one square, by
+shrinking each about a meeting point to size \(Mt\) and
+using the disk bound. Their individual losses in the
+square are \(O(Mt^2)\) by a boundary strip along each edge.
+For \(s\le L<2s\) use squares of side between \(Ms\)
+and \(2Ms\). All the witnessing points are in an enlarged
+square of side \(4Ms\) since \(M\ge2\). Thus \(O(M)\)
+polygons meet the square, each losing \(O(st)\).
+In either case every contributing square is counted at
+the indicated larger erosion, by the distance bound from
+a point in the square counted at \(t\). This proves
+\eqref{eq:shared-loss}.
+
+Here \(\beta\) can be close to one. Apply the bridge
+\emph{before} summing, obtaining a fractional loss
+\[
+    \ll M^{\beta-1}\left(1+\sum_s(t/s)^{1-\beta}\right)
+    \ll M^{\beta-1}.
+\]
+After \(\lgx(64M^2)\) consecutive regular steps, the larger
+areas divided by \(D(t)\) are bounded, since
+\(M^{\beta-1}\ln M\to0\). Equation~\eqref{eq:shared-loss}
+then gives fractional loss \(O(1/M)\) at the next regular
+step. The number of discarded steps is
+\(\exp(O_{A,B}(M\ln(2M)))\). The iteration and choice of
+\(M\) in Theorem~\ref{thm:ratebox} now give
+\(D(1/2)\ge N^2\exp(-C\Psi(N))\) for large \(N\).
+Divide by the cell area and use the reduction of the bases.
+This proves Theorem~\ref{thm:independent}.
+\hfill\(\square\)

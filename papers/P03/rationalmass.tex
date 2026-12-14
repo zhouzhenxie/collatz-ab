@@ -1,0 +1,31 @@
+
+\begin{corollary}\label{cor:rationalmass}
+In Theorem~\ref{thm:periodmass} one can instead take the union
+of all \([a,b)\) of length at least \(\epsilon N\) such that,
+for some rational \(y\) whose reduced numerator and denominator
+have absolute values at most \(2^L\),
+\[
+                   v_3(X_b-y)\ge J_b-J_a .
+\]
+The targets can vary with the intervals and can have either sign.
+\end{corollary}
+\begin{proof}
+Pull \(y\) back along the letters of the interval, writing \(y_b=y\).
+Then \(v_3(X_u-y_u)\ge J_u-J_a\) by the affine formulas.
+There is therefore no factor three in the reduced denominators.
+All other denominator factors can only decrease, and all factors
+two disappear after at most \(\lceil L/6\rceil\) steps.
+Each inverse map sends \([-127/17,0]\) into itself and contracts
+distances by at most \(64/81\). After \(r\) steps the distance to
+this interval is at most \((64/81)^r(2^L+8)\). For
+\(r\ge 10(L+4)\) this is below \(1/(17\cdot2^L)\), so the
+denominator bound forces membership. Taking \(c_u=-y_u\)
+therefore gives an eligible interval after dropping
+\(\lceil10(L+4)\rceil=o(N)\) letters at the right, with threshold
+\(\epsilon/2\). A minimal subcover of the original union has
+at most \(2/\epsilon\) intervals, since no three of its intervals
+can have a common letter. Thus trimming loses only \(o(N)\)
+letters overall.
+Use Theorem~\ref{thm:periodmass} with threshold \(\epsilon/2\),
+which only enlarges the set of deep pairs.
+\end{proof}

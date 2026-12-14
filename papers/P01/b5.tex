@@ -1,0 +1,113 @@
+\section{Five-term multiset sums on paths of arbitrary length}
+\label{sec:b5}
+
+Every finite positive integer $A/B$ path is a $B_5$ set at its
+block boundaries. The proof combines the short-span calculation
+of Section~\ref{sec:short-span-certificate}, the $B_4$ result, and
+a separate finite search over possible slope sums. In the case of
+a putative failure cancel common terms. It suffices to consider
+remaining positive and negative coefficient masses both equal to 5.
+Let $R_i$ be the product of the forward slopes from the earliest
+participating point to $i$, and $\Gamma=\sum_i c_iR_i$. If the
+support span is at least 17, the earliest point is at least
+\[
+ m_{17}=22265218824390426280160580303.
+\]
+The cylinder computations in Sections~\ref{app:b4}
+and~\ref{sec:short-span-certificate} give this minimum by lifting
+or composing all $2^{17}$ words.
+Let $x_*$ and $x_f$ be the earliest and latest participating values.
+As in the short-span proof, $x_i=R_iY-e_i$ with
+$Y=x_f/R_f\ge x_*$. Both inverse maps preserve $[-65/17,0]$,
+so $0\le e_i\le65/17$. A collision gives
+$|\Gamma|Y=|\sum_i c_i e_i|\le5(65/17)<20$, whence
+\[
+             |\Gamma|<20/m_{17}<2^{-89}.
+\]
+
+Negate all coefficients if necessary to make the latest weight positive.
+The search starts at this weight $c$, with $y=c$ and unused positive
+and negative masses $5-c$ and $5$. Its state variable $y$ is the
+slope sum of the processed suffix relative to the earliest occupied
+point of that suffix. Prepending a coefficient $c'$ across a gap of
+$l\ge1$ blocks, including $b$ occurrences of $B$, changes the variable to
+\[
+ y'=c'+\frac{3^{4l+b}}{2^{6l+b}}y.
+\]
+All orders of the letters within this gap yield the same slope. If
+the remaining positive and negative masses after choosing $c'$ are
+$p,n$, an admissible continuation requires
+\[
+ -p(64/81)-2^{-89}\le y'\le n(64/81)+2^{-89}.
+\]
+Indeed all earlier weights divided by the slope at the current
+earliest position are at most $64/81$, and the allowed $\Gamma$ is
+divided by that slope, which is at least one. Replacing $64/81$ by
+$13/16$ enlarges the search interval. Each partial slope is nonzero because
+its coefficient at the earliest occupied point is nonzero of
+magnitude at most five and all later terms vanish modulo 81 in
+$\mathbb{Z}_{(3)}$.
+
+The primary implementation stores all gap slopes through length 512
+in increasing order, with certified enclosing intervals. At every node
+it tests that the upper bound for an admissible next slope is smaller
+than a lower bound for $(81/64)^{513}$. This verifies completeness
+of the fixed table in this calculation. Subtracting $c'$ and
+dividing by the interval for $y$ then finds the contiguous range
+of possible gap slopes. The signed budgets decrease at each move,
+so at most nine gaps are used. When the budgets are exhausted, a
+span of at least 17 and a candidate still meeting the tolerance are
+checked directly. If $y=N/2^k$, the exact update for a gap $(l,b)$ is
+\[
+ k'=k+6l+b,\qquad N'=3^{4l+b}N+c'2^{k'}.
+\]
+The terminal test is $m_{17}|N|\le20\cdot2^k$.
+The larger tolerance $2^{-89}$ serves only for screening.
+
+The primary run uses binary64 intervals. It expands each rounded
+gap product, quotient and fused multiply-add by one adjacent number
+outwards. If an interval contains zero or is wider than one percent
+of its maximum absolute endpoint, the search recomputes its exact
+dyadic value, then brackets its rounded value by the two adjacent
+numbers. The run checks strict separation of the sorted gap intervals
+and a definite sign before every division. Its node counts
+by recursion depth for latest coefficient $1$ are
+\[
+ (1,68,2266,51612,806206,8303174,54018779,
+ 196432030,286869103,15751).
+\]
+For latest coefficient $2$ the nonzero counts are
+\[
+ (1,22,383,5873,49824,239430,512564,61416),
+\]
+and for coefficient $3$ they are $(1,7,64,375,711,27)$.
+Coefficients $4,5$ stop at the root.
+No complete candidate of span at least 17 meets the exact tolerance.
+Thus the short- and long-span arguments cover every possible collision.
+
+A separate calculation uses integer dyadic enclosures and exact
+refinement. We describe its arithmetic also for the order-six and
+order-seven multiplicity searches below. For each remaining mass $m$, round
+$m\cdot64/81$ upwards on a grid of step $2^{-48}$ and add one
+grid step to cover the tolerance. Enclose each gap slope between
+two integer mantissae times a common power of two, using exact
+floor and ceiling and mantissae at most $2^{53}$. Locate compatible
+gaps by comparing products with the two remaining-mass bounds,
+without division by the current state. Round the resulting product
+outwards on the $2^{-48}$ grid before adding the new coefficient.
+As in the primary search, an explicit comparison excludes all gaps
+of length at least $513$ at each expansion.
+For a wide or sign-uncertain nonterminal interval, reconstruct $N/2^k$ exactly
+and enclose its magnitude between integer mantissae at most $2^{49}$
+at an adapted scale. The implementation checks that a rounded product
+has magnitude at most $16$, so the next state has magnitude at most
+$16+7=23$. Thus even the unrefined mantissa products are at most
+$23\cdot2^{48}\cdot2^{53}<2^{106}$. The code uses unsigned 128-bit
+products and handles large shifts by comparison with the word size.
+Terminal tests use arbitrary-precision integers.
+
+At order five the largest branch of this calculation visits $531{,}437{,}224$ nodes and makes $7{,}937$
+terminal rational comparisons, with no value at or below the cutoff. It
+also checks every latest coefficient at orders two through four.
+In \texttt{b5\_certificate}, the two runs are reproduced by
+\texttt{bash reproduce\_primary.sh} and \texttt{python3 run\_certificate.py}.

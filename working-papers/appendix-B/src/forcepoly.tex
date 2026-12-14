@@ -1,0 +1,82 @@
+\subsection{A power of the scale in place of the logarithm}
+\label{sec:forcepoly}
+
+We can compare two different linear representations directly,
+without counting decoding rules.
+
+\begin{theorem}\label{thm:forcepoly}
+For any sequence of nonnegative integers \(h=o(\sqrt N)\), put
+\[
+   d=\lceil100(\sqrt N+(h+1)^2)\rceil.
+\]
+The conclusions of Theorem~\ref{thm:forcezero} on \([N,2N)\)
+hold outside \(O(N(h+1)/d)\) lengths, with the same
+\(2^{O(d)}\) coefficient bound on the zero-boundary vector.
+For the positive pairs the common support size and coefficient
+bit lengths are \(O(d+\sqrt{L(h+1)})\).
+In particular \(h=\lfloor N^{1/3}\rfloor\) gives \(O(N^{2/3})\)
+exceptions and \(O(N^{2/3})\) for both size bounds.
+\end{theorem}
+
+\begin{proof}
+Let \(a_i=s^{b_i}A_i\) and let \(T\) denote the forward shift.
+Failure of \eqref{eq:force-rank} at \(L\) gives a polynomial
+\(F\) of degree at most \(h\) with
+\[
+        a_i=(F(T)a)_{L+i}\qquad(0\le i<d),
+\]
+by multiplying column \(i\) by \(s^{b_{L+i}}\).
+If it also fails at \(L+p\) with
+\(h<p\le d/500\), take the corresponding polynomial \(G\).
+The nonzero polynomial \(Q=F-T^pG\), of degree
+\(r\le p+h\le d/250\), annihilates \(a\) at indices
+\(L,\ldots,L+d-1\). Applying \(F(T)\) transfers this
+relation to the beginning:
+\[
+ (Q(T)a)_i=(F(T)Q(T)a)_{L+i}=0\quad(0\le i<d-r).
+\]
+Indeed \(r\ge h\) since \(G\) is nonzero.
+
+We show such a short recurrence is impossible.
+Apply Lemma~\ref{lem:force-kernel} at the beginning of the
+path with \(r\) in place of \(h\), writing
+\(H'=\max(32,r)\), \(D_0=2H'\). For the resulting \(f\),
+\[
+       \sum_{j<D_0} f_j s^{-b_j} a_{j+t}=0
+                  \quad(0\le t<r).
+\]
+This scalar sequence satisfies the same recurrence up to
+index \(d-D_0\), so the equality extends through that index.
+Set \(m=d-D_0\). Telescoping the normalized translations
+over \(m\) steps yields
+\[
+   \lambda^m \sum_{j<D_0} f_j x_j
+         =\sum_{j<D_0} f_j s^{b_{m+j}-b_j}x_{m+j}.
+\]
+The right side has odd denominator. Hence the integer
+\(\sum f_j x_j\) is divisible by \(2^{6m}\), and it vanishes
+since its absolute value is at most \(D_0 2^{4H'}x_0\).
+
+Take \(\xi=x_d/S_d\). The suffix translation bound gives
+\(x_i=S_i\xi-e_i\) for \(i\le d\), with \(\xi\ge1\) and
+\(0\le e_i\le4\). In the right side above the main term is
+\(\lambda^m\xi\sum f_j S_j\) of magnitude at least
+\(\lambda^m2^{-14H'}\). The error is at most
+\(4D_0 2^{2H'}\), since \(s^{b_{m+j}-b_j}\le1\).
+The main term is larger for large \(N\), as
+\(H'\le d/250\), \(m\ge 248H'\) and \(\lgx\lambda>1/3\).
+This contradicts vanishing.
+
+In each interval of length \(\lfloor d/500\rfloor\) the
+exceptional indices thus have diameter at most \(h\).
+This proves the claimed exception count.
+The remaining construction in Theorem~\ref{thm:forcezero}
+requires \(d=o(L)\), \(H=o(d)\) and the stated small
+cofactor bound. Here each cofactor has magnitude at most
+\((h+1)!(211\cdot3^h)^{h+1}<2^{d/2}\).
+Thus the edge vector and its boundary sum still have size
+at most \(2^{3d}\) for large \(N\), using
+\(M-m\le d-1\) in that construction. All subsequent estimates
+apply. Adding the zero-boundary vector leaves each integer
+part unchanged and below \(2^{6L}\).
+\end{proof}

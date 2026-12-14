@@ -1,0 +1,198 @@
+\subsection{Returns to a deep AB split without a prescribed integer}
+\label{sec:guard27}
+
+Take a finite or infinite AB word, and a column \(s\ge2\)
+from which \(|\Delta_i|\le5\) for all available pairs
+\(i,i+1\). Call a position \(j\ge s+13\) an event if the
+word and an alternative starting with the opposite letter
+at \(j\) both have at least thirteen columns from \(j\)
+onward, including the chosen letter. The alternative must
+pass the minor test from \(j-1\) through \(j+11\).
+We do not assume an integer realization of the infinite suffix
+or a zero carry row.
+
+\begin{theorem}\label{thm:guard27}
+At each event use the first carry of the A child as the
+type \(a\). The sequence of types consists either entirely of
+\(38\)'s, or of \(50\)'s followed by \(57\)'s, allowing
+either part to be empty. Call an event repeated if a later
+event of its type exists. Every repeated event satisfies
+\(J_j-4\ge H_a\), and two repeated events \(j<k\) of the
+same type satisfy \(J_k-J_j\ge G_a\), where
+\[
+\begin{array}{r|rr}
+ a&H_a&G_a\\\hline
+ 50&7186950382613320872235&228466632555495424\\
+ 38&129404560758586588&21734174720\\
+ 57&812545521049740&55443456
+\end{array}
+\]
+In particular there are at most two events at positions
+\(j\le162509104209948\). On any infinite word with infinitely
+many events their successive gaps are eventually at least
+\(11088692\).
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:larger-core}. Both children and the
+preceding state survive the twelve rounds by the margins in
+the definition of an event. The possible forks are precisely
+those to be tested in Theorem~\ref{thm:spine}, before any
+restriction on \(n\). If the word reaches another event it
+must take A at this one, since the lifted B child cannot
+reach another fork source.
+
+To track different types, start at the lifted A child
+\((64,a,0,h+4\bmod16)\), where \(h=11\) for \(a=50\)
+and \(12\) otherwise. Close forward under the untrimmed
+transitions of Section~\ref{sec:dets}, increasing the phase
+by four or five according to each new letter. Within this
+closure, take predecessors recursively from the sources of
+the original type that can be reached. The following columns
+give the size of the closure, the reachable source types,
+the size of the resulting predecessor set and the number
+in this set with nonzero second carry.
+\[
+\begin{array}{r|rrrr}
+a&\#\mathrm{forward}&\mathrm{types}&\#\mathrm{return}&
+                         \#\mathrm{nonzero}\\\hline
+50&7112&50,57&864&0\\
+38&7112&38&864&0\\
+57&5872&57&288&0
+\end{array}
+\]
+This proves the order of the types. Between two events
+\(j<k\) of the same type, the second carry is therefore zero
+from \(j\) through \(k-1\). In particular all the second-row
+binary digits in that interval vanish. The first carry at
+each step is obtained by division by the preceding radix
+modulo 81. The A child at the second event also has second
+carry zero, whether or not it was taken. Thus with \(g=k-j\)
+and \(b\) the number of B's in this interval,
+\[
+  2^{6g+b}a\equiv a\bmod81,\qquad 4g+b\equiv0\bmod16,
+                    \qquad 0\le b<g .
+\]
+These conditions give \(g\ge25\) for \(a=50,38\), and
+\(g\ge12\) for \(a=57\).
+
+For a repeated event use the precision \(L\) below.
+The zero second-row digits on the interval can be extended
+by the A child at the next event, even if the finite word
+itself takes B there. Thus at least \(6(g+1)\ge L\) bits of
+zero digits are available on an A continuation of the first
+event. Take all words starting with A and stopping at the
+first cost at least \(L\), keeping their normalized input
+residues modulo \(2^L\) in a set \(\mathcal A\). For the B child take all
+thirteen-column paths in the untrimmed graph from the given
+fork, counting the B child itself. Their first binary digits
+on the second row are \(49,59,59\) in the order of the table.
+For each path let \(r\) be its normalized input residue and
+let \(z\) pack its second-row binary digits with the earliest
+least significant. All these paths have cost at least \(L\).
+In the first row this uses that the only nonterminal step
+from \((128,1,-3)\) is its B loop. In the second row a direct transition check forces two
+initial B's, giving at least 80 bits. In the last row
+\(13\cdot6=78\) suffices. Keep the distinct projected pairs \((r,z)\)
+modulo \(2^L\) in \(\mathcal B\).
+
+The two words agree before \(j\) on the suffix starting at
+column one. On the reference the added second-row digits
+are zero to the required precision. On the alternative
+they change the input of that suffix by \(2^{E_j-6}z\),
+and hence its boundary at \(j\) by \(3^{J_j-4}z\), modulo
+\(2^L\) at the boundary. Consequently
+\[
+  3^{J_j-4}\equiv(r-u)/z\pmod{2^L},
+       \qquad u\in\mathcal A,\quad(r,z)\in\mathcal B.
+\]
+The divisor is odd. Retain all possible exponent residues in
+\([0,2^{L-2})\) in a set \(\mathcal H\), using the order
+\(2^{L-2}\) of three. First project \(\mathcal A,\mathcal B\) modulo \(2^l\)
+and \(\mathcal H\) modulo \(2^{l-2}\), with sizes as follows.
+\[
+\begin{array}{r|rr|rrr}
+ a&L&l&\#\mathcal A_l&\#\mathcal B_l&\#\mathcal H_l\\\hline
+50&90&90&10571&4&42284\\
+38&80&70&1200&542&593072\\
+57&78&64&642&1594&896506
+\end{array}
+\]
+For the last two rows lift only projected exponents at most
+\(h\), or involved in a positive forward circular gap at most
+\(t\), where
+\[
+\begin{array}{r|rr|rrr}
+a&h&t&\mathrm{residues}&\mathrm{pairs}&\mathrm{lifts}\\\hline
+38&10^{18}&5\cdot10^{10}&2176&49&23994\\
+57&2\cdot10^{16}&5\cdot10^{8}&4029&73&455645
+\end{array}
+\]
+The last three columns count the union of the selected
+residues, the short-gap pairs, and all original pairs from
+\(\mathcal A\times\mathcal B\) above those residues.
+This suffices since both cutoffs are less than \(2^{l-2}\)
+and the lifted minima are within the cutoffs.
+The minimum and minimum positive circular spacing in
+\(\mathcal H\) give the displayed \(H_a,G_a\).
+If the residues projected to the smaller modulus agree,
+any positive difference is at least \(2^{l-2}>t\) in the
+last two rows. Equal full residues require a positive
+difference of at least \(2^{L-2}\). All the enumerations are reproduced by
+\texttt{check\_guard27.py}. Finally \(J_j-4\le5(j-1)\)
+and \(J_k-J_j\le5(k-j)\), proving the last claims.
+\end{proof}
+
+\begin{corollary}\label{cor:guard-greedy}
+Fix the word up to but excluding a column \(r\ge s+13\),
+with all required minors so far satisfied. At each step
+test the two letters for a thirteen-column continuation
+including that letter and the crossing minor. Stop if neither
+passes, and choose A whenever both pass. There is an
+infinite extension with infinitely many events exactly when
+this procedure continues forever and has infinitely many
+double passes. Such an extension is unique for this prefix.
+\end{corollary}
+\begin{proof}
+Every infinite extension must choose a passing letter.
+At a double pass there is an event on any such extension,
+and the B child cannot lead to a later event. Thus any
+extension with infinitely many events must follow the rule.
+Conversely each chosen letter satisfies the crossing test,
+so an infinite output passes every required minor, and each
+double pass produces an event.
+\end{proof}
+
+For the same fixed prefix let \(W(T)\) count extensions to
+total length \(T\ge r\) with all the required minors, including
+the crossing minor. We obtain
+\[
+ \begin{array}{ll}
+  W(T)\le 3\cdot2^{12}&\mbox{if }T-13\le162509104209948,\\
+  W(T)\le 5\cdot2^{12}&\mbox{if }T-r\le11088692 .
+ \end{array}
+\]
+Indeed trim the last twelve letters, treating shorter
+extensions trivially. Every split in the remaining tree is
+an event, and no B child at a split can lead to a later
+split. Thus all branch points occur on one path. Under the
+first condition there are at most two. Under the second,
+each of at most two types occurs at most twice, since three
+would give two repeated events less than \(11088692\)
+positions apart. Count the leaves and restore the trim.
+
+The greedy rule uses bounded look-ahead but retains the entire
+prefix. It does not give a finite-state rule for certifying
+the infinite output. Indeed if a finite directed graph accepts
+some infinite path by infinitely many visits to marked
+transitions, it also accepts an eventually periodic path,
+by repeating a reachable closed walk through a recurrent
+marked transition. No such word could meet the
+event criterion. Theorem~\ref{thm:spine} would give a
+positive integer realization of the suffix, but for an
+eventual period with products \(P>D\) and positive translation
+\(t\), the boundary \(x\) at its start would satisfy
+\(D^m\mid (P-D)x+t\) for every \(m\), which is impossible.
+Thus finite directed graphs of this kind cannot by themselves
+supply a nonempty family of witnesses. The existence of
+an infinite word with the stated recurrence remains undecided.

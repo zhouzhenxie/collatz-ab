@@ -1,0 +1,128 @@
+\subsection{The role of a reference word}
+
+At a given integer the next letter, when it exists, is unique.
+The branching studied here takes place in a different object.
+Each finite prefix determines an array of carries. An extension
+of the prefix passes a local test if the absolute determinants
+of successive columns in the first two rows do not exceed a prescribed
+bound. Several extensions can pass the test because the integer
+realizing the prefix is allowed to change. When the prefix begins
+with AB we use the bound five. The continuation tree then gives
+two ways to certify the existence of a positive infinite path.
+Unbounded widths at a single fixed prefix suffice, as do infinitely
+many alternatives of length thirteen along one infinite extension
+satisfying the bound eventually. Theorems~\ref{thm:larger-forks}
+and~\ref{thm:spine} specify the two tests, including which
+adjacent columns to compare.
+
+We next study alternatives around an actual
+integer path. The number of alternatives can be large even at a
+single level. Our estimates distinguish a length sum over many
+reference positions from the distribution of depths at one such
+position. We first state the bounds without using the carry array.
+
+\subsection{Arithmetic lengths}
+
+Use a finite or infinite sequence of nonnegative integers \(n_i\)
+with letters \(w_i\in\{A,B\}\) and maps
+\[
+                A(n)=(81n+4)/64,\qquad B(n)=(243n+27)/128.
+\]
+Section~\ref{sec:carry} shows how the substitution
+\(x_i=911+3888n_i\) gives the original dynamics, after a possible
+restart. For a prefix of length \(i\) write
+\(E_i=6i+b_i\), \(J_i=4i+b_i\). Set
+\[
+       X_i=127(115n_i+27),\qquad C=115\cdot49,
+       \qquad \rho=\lgx3 .
+\]
+A root \(p\ge1\) is a position with \(w_{p-1}w_p=BB\).
+The corresponding reference word begins with a formal A
+followed by the actual suffix at \(p\). For \(j>p\) call
+\((p,j)\) marked when
+\[
+           w_{j-1}w_j=BA,\qquad E_j-E_p\equiv21\pmod{54}.
+\]
+At a mark define
+\[
+    h_{p,j}=v_2(X_j-C3^{J_j-J_p}),\qquad
+    t_{p,j}=\lfloor h_{p,j}/7\rfloor .
+\]
+Here \(v_2(2)=1\), and the argument is nonzero modulo five.
+Put \(t_{p,j}=0\) away from the marks. The interval
+\((j,j+t_{p,j}]\) records the levels reached by the corresponding
+repeated B choice once the carry condition in
+Section~\ref{sec:local} holds. Its length can be computed earlier.
+
+\begin{theorem}[Depth and overlap bounds]\label{thm:overview}
+With the above definitions the following statements hold.
+\begin{enumerate}
+\item
+Suppose the trajectory is defined through \(T\) letters. Put
+\(N=T+\lgx X_0\), fix \(\epsilon>0\), and let \(Q\) be the union
+of all subintervals of \([0,T)\) of length at least \(\epsilon N\)
+whose words have period at most \(q(N)\), for any fixed function
+\(q(N)=o(N)\). Write \(J(Q)\) for the sum of \(J_{i+1}-J_i\)
+over \(i\in Q\). Then
+\[
+  \sum_{\substack{(p,j)\ \mathrm{marked},\ j<T\\
+                   h_{p,j}\ge\epsilon N}} h_{p,j}+\rho J(Q)
+     \le \lgx X_T+o(N).
+\]
+The sum counts all roots, even when their intervals overlap.
+\item
+Fix a root \(p\). In any window \(I=[a,a+N)\) of \(N\) letters
+with \(a>p\), write
+\(M_I(T)=\#\{j\in I:j<T\le j+t_{p,j}\}\).
+For every fixed \(1<r<1+7/(5\rho)\), uniformly in the
+trajectory, the window and the root,
+\[
+ \sum_{a<T\le a+N}r^{M_I(T)}=N^{1+o_r(1)},\qquad
+ \sum_{j\in I}\min(t_{p,j},N)
+       \ll N\frac{\ln N}{\ln\ln\ln\ln N}
+             \qquad (N\to\infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first statement is the periodic case of
+Theorem~\ref{thm:periodmass}. The two estimates in the second
+statement are Theorems~\ref{thm:allscales}
+and~\ref{thm:quantdepth}, respectively. In the latter the
+iterated logarithms are regularized at small arguments.
+\end{proof}
+
+For a fixed positive infinite trajectory the first bound yields
+the coefficient \((5\rho-7)/7<0.1322\) for the total of lengths
+at least \(\delta T\) starting before \(T\), for each fixed
+\(\delta>0\). The derivation is given after Theorem~\ref{thm:mass}.
+The error depends on the cutoff. The second bound permits
+shorter lengths by keeping one root fixed.
+
+\subsection{Proof strategy}
+
+Sections~\ref{sec:carry}--\ref{sec:spine} develop the finite graph
+and the split criterion from \cite{Spines}. In
+Section~\ref{sec:local} a genuine B predecessor reduces a deep
+alternative to a single repeated graph edge. The finite cutoff
+in Section~\ref{sec:finite-cutoff} distinguishes a zero digit
+from a zero carry. We give both a family of large finite overlaps
+and a family of long intervals with no split.
+
+At a common level we separate marked pairs in the two indices
+\(p,j\) in Section~\ref{sec:cone}. For the sum over all levels
+in Section~\ref{sec:mass}, the Subspace Theorem compares
+different bases at the real and finite places. Periodic words
+enter through rational comparison trajectories. Sections
+\ref{sec:tails}--\ref{sec:quantdepth} exploit the common root
+to eliminate a shared unknown, control ordered intersections,
+and count exceptional scales. Section~\ref{sec:jointdepth}
+returns to the height estimate, allowing two families of moving
+targets and simultaneous contributions from runs.
+
+Finally, Sections~\ref{sec:entropyguard} and~\ref{sec:returnguard}
+ask when repeated hits are forced. They work first on symbolic
+words. The conditions on entropy, normality or return words are
+additional hypotheses. We do not know that an infinite integer
+trajectory must satisfy any of them.

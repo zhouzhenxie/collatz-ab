@@ -1,0 +1,16 @@
+python3 -B check_kernels.py
+kernel compression on legal paths 252
+two distinct vectors at equal totals 120
+threshold words and recurrent cases 1096 16
+PASS
+python3 -B check_lengths.py
+legal shifted edge and slope cancellation checks (180, 36)
+legal sparse interpolation checks 78
+PASS
+python3 -B check_repeat.py
+Terminal transport checks, zero boundary, degenerate 6096 2032 2032
+Lengths in one exact nonzero group 54
+Simultaneous group-count inequalities 9801
+python3 -B check_shadow.py
+Words, cycle states, vertices, cells, zero rectangles 1022 7996 160760 143350 439
+Edit alignments, equal-denominator Hamming tests 15876 794

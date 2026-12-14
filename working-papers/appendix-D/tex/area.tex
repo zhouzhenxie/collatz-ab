@@ -1,0 +1,184 @@
+\section{Area occupied by large components of zero carries}
+\label{sec:carry-area}
+
+Fix an infinite positive realization as in Proposition~\ref{prop:carry}.
+Use coordinates
+\[
+  \rho=\lgx 3,\quad W_i=\rho J_i,\quad G_i=W_i-E_i,\quad
+     g=5\rho-7,\quad r=g/7 .
+\]
+Thus \(G_i\) increases, and its increments divided by the increments
+of \(E_i\) are at most \(r\). In the triangle \(0\le i\le j<T\)
+retain the cells with \(q_{ij}>0\), forming a set \(\mathcal A_T\).
+A cell has area \((W_{i+1}-W_i)(E_{j+1}-E_j)\), and the area of
+a set is denoted by \(\mu\). Regard zero carries as connected by
+common sides, and use the maximum of the row and column differences
+for distance.
+
+\begin{theorem}\label{thm:carry-area}
+Fix \(\epsilon>0\). Let \(\mathcal Z_T\) consist of the cells
+of \(\mathcal A_T\) in zero components of diameter at least
+\(\epsilon T\). We may measure diameter even in the entire
+infinite array. Then
+\[
+ \limsup_{T\to\infty}\frac{\mu(\mathcal Z_T)}{\mu(\mathcal A_T)}
+   \le \frac{g}{7+g}<0.1168,\qquad
+ \limsup_{T\to\infty}\frac{|\mathcal Z_T|}{|\mathcal A_T|}
+   \le \frac{5g}{24+5g}<0.1616.
+\]
+\end{theorem}
+
+The restriction to positive quotients excludes the outer
+region of automatic zeros. The bounds allow many smaller
+components and give no assertion about the overall proportion
+of nonzero carries.
+
+\subsection{Triangles associated with rational approximations}
+
+Place each cell in the plane as
+\([W_i,W_{i+1})\times[E_j,E_{j+1})\) with coordinates \(u,v\).
+At a zero carry, coprimality gives
+\[
+     q_{ij}=d_jq_{i,j+1},\qquad
+     q_{i+1,j+1}=p_iq_{i,j+1}.
+\]
+The values \(q_{ab}2^{E_b}3^{-J_a}\) are equal at the three
+vertices \((i,j),(i,j+1),(i+1,j+1)\). Side neighbours
+share such a vertex. Hence an entire zero component meeting
+\(\mathcal A_T\) has a single positive value \(R\).
+Different components with the same value may be grouped together.
+
+Write \(R=A 2^e3^{-f}\) with \(A\) a positive integer prime to
+six and \(e,f\) integers. Put
+\[
+ U=\rho f,\quad V=e,\quad \gamma=U-V,\quad
+ H=-\lgx(\xi-R),\qquad L_*=H-\gamma .
+\]
+Indeed \(\xi/2\le R<\xi\). The lower bound follows by taking
+the positive floor \(q_{ij}\). For strictness, the remainder
+\[
+ n_i-q_{i,j+1}2^{E_{j+1}-E_i}
+\]
+is nonnegative by the quotient formula and at least 60 by
+the input residue at \(i\). Thus \((\xi-R)2^{G_i}\ge60\).
+In particular \(H\le G_i-\lgx60\). Also
+\(\gamma=\lgx(A/R)\ge-\lgx\xi\).
+
+Integrality at the vertex \((i,j+1)\) gives
+\(W_i\ge U,\ E_{j+1}\le V\), and the floor at \((i,j)\) gives
+\(W_i-E_j<H\). Thus each cell lies inside the triangle
+\[
+              u\ge U,\qquad v\le V,\qquad u-v<H+8 .
+\]
+The triangle applies even beyond the observed triangle of indices.
+Its leg length \(L_*+8\) is at least \(6\epsilon T\) for every component
+in the theorem. Each such \(R\) has logarithmic height \(O(T)\),
+since \(0\le V\le U+\lgx\xi,\ U\le W_T\) and
+\(\lgx A=\gamma+\lgx R\).
+
+\subsection{A bound on parallel sections}
+
+Consider \emph{all} distinct values \(R\) from positive zero
+cells in the observed triangle with \(L_*\ge cT\), where \(c>0\)
+is fixed. On passing to a subsequence we will take limits
+\(a_R=\lim\gamma/T,\ b_R=\lim H/T\) for a fixed finite list
+of such values varying with \(T\). These obey \(0\le a_R<b_R\).
+
+Suppose a sublist has \(a_R<y<b_R\) for a common real \(y\).
+For two entries, integrality gives
+\[
+ |R-R'|\ge 2^{\min(V,V')-\max(U,U')}
+       \ge 2^{-\max(\gamma,\gamma')-|V-V'|}.
+\]
+On the other hand \(|R-R'|\le2^{-\min(H,H')}\).
+Thus all the binary orders \(V\) in this sublist are separated
+by at least a positive constant times \(T\). No fixed nonzero
+rational linear relation among these entries can hold infinitely
+often, by the unique least binary order.
+
+Apply the rational Subspace Theorem \cite[(1.1)]{EF} to the
+sublist, with coordinate forms at two and three. At infinity
+retain one coordinate and subtract it from each of the others.
+For a sublist of size \(m\) the product of form values is at most
+\[
+    O(1)\,2^{-(m-1)yT}\prod_R 2^{\gamma}.
+\]
+Indeed \(|R|_2|R|_3=2^\gamma\), and the differences are at most
+\(2^{-yT}\) for large \(T\). The denominators are supported
+on two and three. Clearing them preserves the product, and
+passing to a primitive vector cannot increase it. The projective
+height is at most \(2^{O(T)}\), so an exponentially small product
+would give a fixed rational relation on an infinite subsequence.
+Consequently
+\begin{equation}\label{eq:carry-area-section}
+                     \sum_R (y-a_R)\le y .
+\end{equation}
+For one coordinate the inequality is immediate.
+
+The list of all such distinct values has bounded size in
+terms of \(c\) for large \(T\). Indeed every interval
+\([\gamma/T,H/T]\) has length at least \(c\) and lies in
+\([-o(1),g]\). If \(c>g\) the list is eventually empty. Otherwise each
+interval contains a point of a fixed finite mesh in
+\((0,g)\) at distance at least \(c/4\) from both ends.
+If the number were unbounded, along a subsequence more than
+\(4g/c\) entries could be selected at one fixed mesh point.
+Fix this many entries and pass to limits, contradicting
+\eqref{eq:carry-area-section}. Thus after restriction to a
+subsequence we can use the full list, with limits for all
+its members. Integrating \eqref{eq:carry-area-section} over
+\(0<y<\lim G_T/T\), including only entries straddling each
+\(y\), gives in particular
+\[
+                    \sum_R L_*^2\le G_T^2+o_c(T^2).
+\]
+This weaker estimate alone does not use the shape of
+\(\mathcal A_T\).
+
+\subsection{Comparison with the full region}
+
+Interpolate \((E_i/T,G_i/T)\) linearly, obtaining a function
+\(F_T\) on \([0,E_T/T]\) with slopes in
+\([(4\rho-6)/6,r]\). After scaling the plane by \(1/T\), the
+union of the positive cells differs by area \(O(1/T)\) from
+\[
+        0\le v\le E_T/T,\qquad 0\le u-v\le F_T(v).
+\]
+Indeed before scaling the floor condition is
+\(W_i-E_j\ge-\lgx\xi\), and the other boundary in column \(j\)
+is \(W_{j+1}\) since \(i\le j\). Both changes move each
+boundary by a bounded distance.
+
+Along a subsequence attaining the upper limit take
+\(E_T/T\to D\), and \(F_T\) converging uniformly to \(F\)
+after extending constantly to a common domain. This uses
+the common Lipschitz bound. On \([0,D]\) the limiting function
+retains both slope bounds in the sense of difference quotients.
+At height \(y=u-v\) the limiting width measured in \(v\)
+is \(w(y)=D-F^{-1}(y)\) for \(0\le y\le F(D)\).
+The coordinate change has determinant one. The limiting
+total area is \(\int_0^{F(D)}w(y)\,dy>0\).
+
+Use \(c=3\epsilon\) in the preceding argument, passing to
+further subsequences as necessary. At any height \(y\)
+apart from the finitely many endpoints, each scaled covering
+triangle has limiting section length \(y-a_R\) if
+\(a_R<y<b_R\), and zero otherwise. Thus the area from the
+specified components divided by \(T^2\) has upper limit at most
+\[
+               \int_0^{F(D)}\min\{y,w(y)\}\,dy
+\]
+by \eqref{eq:carry-area-section} and bounded convergence for
+the section upper bounds.
+
+Let \(y_0\) satisfy \(w(y_0)=y_0\). The slope of \(F\)
+is at most \(r\), so \(w\) decreases at rate at least \(1/r\).
+The last integral is at most \((1+r)y_0^2/2\), using
+\(w(y)\le y_0-(y-y_0)/r\) above \(y_0\).
+The excluded area is at least \((1+1/r)y_0^2/2\), using
+\(w(y)\ge y_0+(y_0-y)/r\) below \(y_0\).
+This gives the area fraction \(r/(1+r)\).
+Cell areas range from \(24\rho\) to \(35\rho\), so the ratio
+of the count inside to the count outside is at most
+\(35r/24+o(1)\). This proves Theorem~\ref{thm:carry-area}.
+\hfill\(\square\)

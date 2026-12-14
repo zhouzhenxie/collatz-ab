@@ -1,0 +1,239 @@
+\section{Surviving residues on arbitrary odd progressions}
+\label{sec:ap}
+
+Use the coordinate \(W=(17x+65)/3888\), with inverse branches
+\[
+ g_A(z)=64z/81,\qquad g_B(z)=(128z+1)/243 .
+\]
+Let \(K_{2,T}\) consist of residues modulo \(2^T\) of infinite
+compositions of these branches, with the first letter outermost.
+Each finite prefix of binary cost at least \(T\) already determines
+its residue. Write \(\delta>0\) for the solution of
+\(2^{-6\delta}+2^{-7\delta}=1\).
+
+\begin{theorem}\label{thm:ap}
+For integers \(T\ge s\ge1\), uniformly in \(a\in\mathbb Z_2^\times\)
+and \(b\in\mathbb Z_2\), we have
+\[
+ \#\{0\le u<2^s: au+b\bmod 2^T\in K_{2,T}\}
+ \ll 2^{\delta s-\min(10^{-6}s,\,(T-s)/100)} ,
+ \qquad u\in\mathbb Z .
+\]
+\end{theorem}
+
+The interval estimate in \emph{Hankel rank on disjoint intervals
+and additive constraints for two Collatz blocks}, Section 7,
+gives a stronger exponent for ordinary intervals with the
+precision required there.
+We use the same Fourier decomposition into strings with specified
+costs. For arbitrary odd steps a frequency separation statement
+need not hold at a given entrance. Instead we locate three disjoint
+strings where the relevant fibers are small. This uses the excess
+of the ternary over the binary logarithmic cost on every letter.
+
+\subsection{Moments at a fixed shape}
+
+For a word \(V\) of length \(n\) containing \(d\) copies of B set
+\[
+ H=6n+d,\qquad J=4n+d,\qquad
+ g_V(z)=(2^H z+U_V)/3^J .
+\]
+The costs determine the pair \((n,d)\), called its shape.
+We have \(0\le U_V\le(3^J-2^H)/115\) by composition.
+At the first differing letter of two words, the inverse branches
+have opposite parities. In particular within one shape the
+\(U_V\) are distinct modulo \(2^H\), and are distinct as integers.
+Use independent letters of probabilities \(2^{-6\delta}\) and
+\(2^{-7\delta}\), giving word mass \(p_V=2^{-\delta H}\).
+For any subset of a single shape, write
+\[
+ F(w,t)=\sum_V p_V
+  \exp\left(2\pi\mathrm i(w+t)U_V/3^J\right).
+\]
+For \(r=2,4\) we claim that
+\begin{equation}\label{eq:ap-moments}
+ \sum_{w\bmod 3^J}\sup_{0\le t\le1}|F(w,t)|^r
+       \ll 3^J 2^{-\beta_r J},
+ \qquad \beta_2=0.220,\quad\beta_4=0.310 .
+\end{equation}
+Indeed use \(G=F^{r/2}\) and
+\(\sup|G|^2\le\int_0^1(2|G|^2+|\partial_tG|^2)\,dt\),
+by integrating from a point of at most average square.
+Orthogonality in \(w\) requires equality modulo \(3^J\)
+of sums of \(r/2\) numerators. This is ordinary equality
+by the size bound, and differentiation costs only an absolute
+constant. We may count on the full shape.
+
+For \(r=2\) the weighted count is \(\binom nd2^{-2\delta H}\).
+After multiplying by \(2^{0.220J}\) it is at most
+\[
+ \left(2^{-12\delta+4(0.220)}
+            +2^{-14\delta+5(0.220)}\right)^n\le1 .
+\]
+For \(r=4\), let \(D(n,d)\) count ordered equal pair sums of
+the rational numbers \(U_V/3^J\) in the full shape. Take
+\(D(0,0)=1\) and count impossible shapes as zero.
+A first A gives \(0\bmod4\) and a first B gives \(3\bmod4\).
+Thus the two sides have the same number of first B's.
+Writing \(D_0=D(n-1,d)\), \(D_1=D(n-1,d-1)\) gives
+\[
+               D(n,d)\le D_0+D_1+4\sqrt{D_0D_1}.
+\]
+Indeed the unmixed cases reduce by cancellation of the first
+map. For each of the four mixed patterns one compares differences
+in the two residual shapes after multiplying by the respective
+slopes \(64/81,128/243\). Their difference counts have squared
+norms \(D_0,D_1\) by rearrangement, so Cauchy--Schwarz applies.
+With \(z=9/10\) induction now gives
+\(D(n,d)\le z^{-2d}(1+4z+z^2)^n\).
+Hence \(2^{-4\delta H}D(n,d)\le 2^{-0.310J}\), since
+\[
+ \lgx(1+4z+z^2)<24\delta-4(0.310),\qquad
+          4\delta+2\lgx z>0.310 .
+\]
+Here and below \(0.154<\delta<0.1542\).
+
+\subsection{Selecting the entrances}
+
+Take integers \(N,L\) with \(L\) large and \(16000 L\le N\).
+Set \(Q=3^L\), and fix \(k\in\mathbb Z_2^\times\).
+At any prefix boundary with preceding costs \(e,j\) and
+remaining precision \(R=N-e\ge L\), put
+\[
+        u_h=[kh3^{-j}]_{2^R},\qquad 0\le h<Q ,
+\]
+using least nonnegative residues. Call the entrance good if
+no class of \(u_h\bmod Q\) has more than \(Q^{0.001}\)
+preimages in this range.
+
+On every infinite word there is a good entrance in each of
+the three regions
+\[
+   B_i/19\le R\le B_i,\qquad B_i=N/20^{i-1},
+                                \qquad i=1,2,3 .
+\]
+To prove this, a bad entrance gives two integers \(d,v\) with
+\begin{equation}\label{eq:ap-witness}
+ kd\equiv 3^{j+L}v\bmod 2^R,\qquad
+ 0<|d|\le Q^{1-\eta},\qquad
+ 0<|v|\le2^R Q^{-1-\eta},\qquad \eta=0.0004 .
+\end{equation}
+Indeed divide the rectangle
+\([0,Q)\times[0,2^R)\) into \(\lceil Q^\eta\rceil^2\)
+equal boxes. Two points \((h,u_h)\) of a large fiber are in
+the same box. Take their differences \(d,Qv\).
+Both are nonzero since in these regions \(2^R>Q\), and the
+number of boxes is below \(Q^{0.001}\) for large \(L\).
+
+For consecutive bad entrances in a region use primes for the
+second witness and put \(l=j'-j\in\{4,5\}\). Then
+\[
+ 2^{R'}\mid vd'-3^l v'd,\qquad
+ |vd'-3^l v'd|\le 2^{R'}(128+243)Q^{-2\eta}<2^{R'} .
+\]
+Thus \(3^j v/d\) is unchanged throughout a consecutive run.
+If every entrance in the region were bad, take the first and
+last with data indexed by \(a,b\). Then
+\[
+    3^{j_b-j_a}\le |v_a d_b|\le2^{R_a}Q^{-2\eta}.
+\]
+But \(R_a>B_i-7\), \(R_b<B_i/19+7\), and
+\[
+ (j_b-j_a)\lgx3\ \ge\ \tfrac23(\lgx3)(R_a-R_b)>R_a
+\]
+for large \(L\), since \(12\lgx3>19\). This proves the claim.
+The smallest remaining precision and the smallest spacing
+between regions are both at least \(N/7600\).
+Consequently the three selected strings obtained by stopping
+from the respective entrances upon reaching ternary cost \(L\)
+are disjoint and finish within binary cost \(N\), since each
+uses at most \(3(L+4)/2\) binary digits.
+
+\subsection{Counting on the progression}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ap}]
+Set
+\[
+       L=\left\lfloor\min(s/16000,\ 3(T-s)/5)\right\rfloor,
+       \qquad Q=3^L,\qquad N=s+\lceil\lgx Q\rceil .
+\]
+Thus \(N\le T\). If \(L\) is bounded, testing at precision
+\(s\) gives \(O(2^{\delta s})\) by prefix masses, sufficient
+after adjusting the constant. Otherwise we may assume \(L\)
+is sufficiently large. We may also arrange \(s\le16000L+6\).
+Indeed if \(s>16000L+6\), stop on reaching binary cost
+\(s-16000L-6\). Each stopped prefix of costs \(H,J\)
+fixes \(u=u_0\bmod2^H\), \(0\le u_0<2^H\), by its input
+class and the odd slope. On writing \(u=u_0+2^H v\) the tail
+input is tested on a progression
+\[
+   3^J a v+\frac{3^J(au_0+b)-U_V}{2^H}
+                                  \pmod{2^{T-H}}
+\]
+with \(0\le v<2^{s-H}\), odd slope and integral two-adic
+intercept. Now \(16000L\le s-H\le16000L+6\), and the
+definition of \(L\) is unchanged for this reduced problem.
+It therefore suffices to establish the bound
+\(O(2^{\delta s-0.017 L})\) in the shorter range, since
+\(\sum_V2^{-\delta H}=1\) for the stopped prefixes.
+
+Write \(k=a^{-1}\) in \(\mathbb Z_2\).
+Use the preceding selection on infinite words with the
+independent letter law. Cover them by events specifying the
+three good entrances and the costs of the three stopped strings.
+There are \(O(N^{12})\) such lists of costs. For each list use
+\emph{all} words having those gap and string costs, with the
+first-crossing condition on each selected string. The goodness
+tests depend only on the specified costs and \(k\). The list
+need not be unique. Each such event is a product restriction,
+as the costs specify the number of letters in each gap and
+string. In particular, one does not condition an individual
+string on a choice made using its internal letters.
+
+For a list let \(\nu\) be the unnormalized measure on
+\(x\bmod 2^N\) of the coded starts in this event. The Fourier
+coefficient \(\widehat\nu(kh/2^N)\) factors by composition,
+using the character \(\exp(2\pi\mathrm i khx/2^N)\).
+The gap and terminal factors have modulus at most one.
+At a selected string of costs \(H,J\) after \(e,j\), the
+factor is \(F(w_h,u_h/2^R)\) from \eqref{eq:ap-moments}, where
+\[
+  w_h\equiv-u_h2^{-R}\pmod{3^J}.
+\]
+Indeed \((u_h+2^Rw_h)/3^J\) is integral and congruent to
+\(kh3^{-j-J}\) modulo \(2^R\).
+Since \(L\le J\le L+4\), a fiber of \(w_h\) lies in a fiber
+of \(u_h\bmod Q\). Therefore
+\[
+  Q^{-1}\sum_{h=0}^{Q-1}|F(w_h,u_h/2^R)|^r
+       \ll Q^{0.001}2^{-\beta_r L}
+                   \qquad(r=2,4).
+\]
+Use H\"older with exponents \(2,4,4\) on the three factors.
+This gives
+\[
+      Q^{-1}\sum_{h=0}^{Q-1}|\widehat\nu(kh/2^N)|
+                    \ll Q^{0.001}2^{-0.265 L}.
+\]
+
+The residues with \(k(x-b)\bmod 2^N\) in \([0,2^s)\)
+map under \(x\mapsto k(x-b)/2^N\bmod1\) into an arc of
+length \(1/Q\). The Fej\'er kernel
+\(Q^{-1}|\sum_{h=0}^{Q-1}\exp(2\pi\mathrm i ht)|^2\)
+is at least \(4Q/\pi^2\) for \(|t|\le1/(2Q)\).
+Center it on this arc. Its coefficients have magnitude at
+most one, so the preceding average bounds the indicated
+\(\nu\)-mass up to an absolute constant. Sum over the
+covering lists. Each hit at precision \(T\) supplies a distinct
+residue at precision \(N\) of mass at least
+\(2^{-\delta(N+6)}\), by stopping the coding at that precision.
+Thus the count is at most
+\[
+  O\left(N^{12}2^{\delta s-
+                 (0.265-(\delta+0.001)\lgx3)L}\right).
+\]
+Since \(\lgx3<1.585\), the coefficient of \(L\) in the
+saving exceeds \(0.019\). Now \(N=O(L)\), so the bound is
+\(O(2^{\delta s-0.017L})\) as desired. Finally
+\(0.017L\ge\min(10^{-6}s,(T-s)/100)-0.017\).
+\end{proof}

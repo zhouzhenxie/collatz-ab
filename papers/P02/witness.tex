@@ -1,0 +1,46 @@
+\clearpage
+\section{Results and explicit witnesses}\label{sec:witness}
+
+The table gives the numbers of pairs retained by each program.
+The second column in I counts exact representatives under the cap.
+The second column in II counts projected pairs passing the upper-word
+divisibility test. Both programs return the same final sets.
+\[
+\begin{array}{r|rr|rr|r}
+ &\multicolumn{2}{c|}{\mathrm I}&\multicolumn{2}{c|}{\mathrm{II}}&\\
+ n&\mbox{projected}&\mbox{under cap}&\mbox{projected}&\mbox{aligned}&
+ \mbox{hits}\\ \hline
+ 62&121556486&841125&2434047&608496&80\\
+ 63&195295642&1071174&5526362&1422026&185\\
+ 65&176271141&800418&4218550&1049946&146\\
+ 66&110488471&534400&2642560&650802&249
+\end{array}
+\]
+Every start reaching \(n\) is represented once by the partition
+and passes the necessary tests. Conversely each reported hit is
+checked through the first illegal block. Classifying the outputs
+by their exit depths gives Result~\ref{res:counts}.
+To find \(m_j\), use any row with \(n\le j\) containing a hit at
+depth at least \(j\), then minimize over such hits. This gives the
+global minimum because every smaller positive integer is inside
+the same cap. The minima therefore depend on search completeness.
+
+\paragraph{Least starts.}
+Concatenate the three lines for each entry, retaining any leading
+zeros on continuation lines.
+\newcommand{\minimum}[4]{\(m_{#1}\)&\texttt{#2}\\
+ &\texttt{#3}\\ &\texttt{#4}\\[4pt]}
+\begin{center}
+\begin{tabular}{rl}
+\input{records}
+\end{tabular}
+\end{center}
+
+\paragraph{The four runs of length 67.}
+The words below are in increasing order of start.
+Each start is recovered as \(\res{-Q(V)}{E(V)}\) for the
+corresponding word \(V\), since \(2^{E(V)}\ge 2^{402}>10^{110}\).
+\newcommand{\wordrow}[1]{\noindent\texttt{#1}\par}
+\begin{center}\small
+\input{longest}
+\end{center}

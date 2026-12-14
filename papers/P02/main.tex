@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{result}{Computational result}
+\newcommand{\res}[2]{[#1]_{#2}}
+\title{A finite search for the longest initial runs\\of two expanding Collatz blocks}
+\author{}
+\date{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the shortcut Collatz map, consider initial segments formed
+by concatenating four or five odd steps followed each time by
+two even steps. An exhaustive computation gives a maximum of
+67 complete blocks among positive starts at most \(10^{110}\).
+Exactly four starts attain it. We give the least positive starts
+at depths 62 through 67. Two programs agree on all 655 distinct
+starts recorded across four search regions. Both partition words
+by the same two stopping rules. They use different thresholds,
+residue projections and final tests. We separate checks of individual
+witnesses from the enumeration needed for the upper bounds.
+\end{abstract}
+
+\section{The finite question}
+Write \(O(x)=(3x+1)/2\) at odd inputs and \(E(x)=x/2\) at
+even inputs. The letters
+\(A=OOOOEE\) and \(B=OOOOOEE\) specify input parities in
+chronological order. We count successive complete letters beginning
+at the given integer. Identical consecutive letters are allowed.
+The first failed letter ends the run, even if a later iterate
+begins another one. The last output can have either parity.
+
+After \(f\) odd steps the value is \(3^f(x+1)/2^f-1\).
+Requiring this to be divisible by four gives the disjoint domains
+and maps
+\[
+ A(x)=\frac{81x+65}{64}\quad (x\equiv15\bmod64),\qquad
+ B(x)=\frac{243x+211}{128}\quad (x\equiv95\bmod128).
+\]
+Both maps increase a positive input. Let \(H(x)\) be the number
+of complete initial blocks, allowing infinity, and set
+\(m_n=\min\{x\ge1:H(x)\ge n\}\).
+
+\begin{result}\label{res:counts}
+The counts for positive integers \(x\le X\) are as follows.
+\[
+\begin{array}{r|r|rrr|r}
+ X&n&H=n&H=n+1&H\ge n+2&H\ge n\\ \hline
+ 10^{103}&62&77&3&0&80\\
+ 10^{105}&63&178&7&0&185\\
+ 10^{108}&65&144&2&0&146\\
+ 10^{110}&66&245&4&0&249
+\end{array}
+\]
+In particular \(m_{68}>10^{110}\). Section~\ref{sec:witness}
+gives the six minima and the four longest words.
+\end{result}
+
+A direct enumeration at depth 66 would have \(2^{66}\)
+words. We instead split a prefix into two lists, compare
+residues on a circle, and test the remaining blocks on the
+few surviving pairs. The search bounds only the initial run
+in each stated interval. It leaves open whether some larger
+start admits an infinite run.
+\input{partition}
+\input{methods}
+\input{witness}
+\input{audit}
+\input{ai-use}
+\end{document}

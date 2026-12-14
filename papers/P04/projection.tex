@@ -1,0 +1,411 @@
+\section{Short linear relations on the lengths of complete runs}
+\label{sec:run-projections}
+
+A repeated factor constrains two locations in a word. We now
+look for constraints in a single interval without assuming a
+return. Centering each map at its fixed point makes the
+translation terms vanish within runs. The remaining terms
+are indexed by switches.
+
+Consider a legal interval of \(N\) blocks starting at the positive
+integer \(X\), with
+\[
+                 2^{N/3}\le X,\qquad X+4\le2^{1.27N} .
+\]
+Use local indices starting at zero. There are \(m\) constant
+runs of lengths \(r_i\), numbered from \(1\) through \(m\).
+For a run of A put \(v_i=(6,4)r_i\), and for a run of B put
+\(v_i=(7,5)r_i\). Write
+\[
+ Va=\sum_i a_i v_i=(E(a),J(a)),\qquad G(e,j)=j\lgx 3-e .
+\]
+All vector norms in this section are maximum norms. A relation at a
+projection \(P\) means a nonzero integral \(a\) with
+\(|P(a)|\) small. We count the rank of the coefficient vectors
+over \(\mathbb Q\).
+
+Here are explicit bounds for the result. Use \(L=1+\lgx N\)
+and start with \((H_0,D_0,W_0)=(1,1,0)\). For \(i=0,1,2\)
+put
+\[
+ \begin{split}
+ K_i&=100m H_i,\qquad B_i=2K_i+1,\qquad
+ F_i=W_i+L+m\lgx B_i,\\
+ T_i&=2^{60} K_i^4 F_i L^2,\qquad
+ R_i=20 B_i^2 T_i\quad(i=0),\qquad
+ R_i=6000F_i+2m K_i\quad(i>0).
+ \end{split}
+\]
+Between stages set
+\[
+ H_{i+1}=2 B_i H_i,\quad D_{i+1}=B_i D_i,\quad
+ W_{i+1}=W_i+mH_i+H_i R_i+mH_{i+1}.
+\]
+These bounds are polynomial in \(m,L\).
+
+\begin{theorem}\label{thm:run-projections}
+Suppose \(N>100 T_2\). The following statements hold.
+\begin{enumerate}
+\item Among vectors supported on the interior runs
+\(2,\ldots,m-1\) there are two independent vectors with
+\(\|a\|\le B_1\), \(|G(Va)|\le 2D_1 T_1\).
+\item If the interval ends at a switch and the next letter is
+legal, there is a vector with \(a_1=0\), \(\|a\|\le B_0\),
+\(|E(a)|\le900(1+\lgx m)\).
+If it begins at a switch with at least two preceding legal
+letters, there is a vector with \(a_m=0\), \(\|a\|\le B_0\),
+\(|J(a)|\le900(1+\lgx m)\).
+These two tests individually need only
+\[
+           N>10^6(1+\lgx m)+500m\lgx(201m).
+\]
+\item Each available vector in part 2 can be supplemented
+by two interior growth relations to give three independent
+vectors, with the growth relations now satisfying
+\(\|a\|\le B_2\), \(|G(Va)|\le 2D_2T_2\).
+\end{enumerate}
+\end{theorem}
+
+On an infinite positive trajectory the required height range holds
+for the interval \([N,2N)\) for all sufficiently large \(N\).
+Part 1 does not require a switch at either end. For either test
+in part 2 the boundary condition is only on the indicated side.
+
+\subsection{The integer samples}
+
+Write \(s_l=v_1+\cdots+v_l\) for \(1\le l<m\). For the
+\(l\)-th run write \(t_l=65/17\) or \(211/115\), respectively.
+With \(C=1955\) put
+\[
+ Y=C(X+t_1),\qquad Y'=C(x_N+t_m),\qquad
+ c_l=C(t_{l+1}-t_l)=\pm3888 .
+\]
+For \(s=(e,j)\) let \(M(s)=2^e3^{-j}\). Telescoping gives
+\[
+              Y+\sum_{l<m}c_l M(s_l)=M(s_m)Y',
+       \qquad s_m=\sum_i v_i .
+\]
+Use the polygons
+\[
+ \begin{split}
+ A&=\{(a,b):0\le a\le3.84N,\ a/7\le G(a,b)\le .885N\},\\
+ B&=\{(d,p):0\le d\le2.16N,\ -.885N\le G(d,p)\le d/7\}.
+ \end{split}
+\]
+For an integral point \(w=(a,b)\in A\), define
+\[
+ Z_w=M(-w)\left(Y+\sum_{(s_l)_1<a}c_l M(s_l)\right).
+\]
+It is integral. The ternary powers clear since
+\(G(s_l)\le(s_l)_1/7\).
+For the binary powers use the displayed telescoping equation
+and \((s_m)_1\ge6N\). Stopping the identity at the first
+block boundary with binary exponent at least \(a\), using the
+previous letter's shift, gives
+\[
+ C X 2^{G(w)}\le Z_w\le C(X+4)2^{G(w)}.
+\]
+At \(a=0\) use \(Y\) directly. Modulo \(2^{\lceil2.16N\rceil}\) in the
+rationals with odd denominator this integer is
+\[
+ -\sum_{a\le(s_l)_1<a+2.16N} c_l M(s_l-w).
+\]
+All the displayed differences \(s_l-w\) belong to \(B\).
+
+Suppose that for some stage \(i\), suppressing subscripts on
+\(H,K,B_i,F,T,W\), we have an integer matrix \(U\) of \(d\le m\)
+columns and integral vectors \(h_l\) such that
+\[
+            \|s_l-v_1-Uh_l\|\le W,\qquad \|h_l\|\le H
+                       \quad(1\le l<m).
+\]
+Here and below \(B_i\) denotes the scalar and \(B\) the polygon.
+If \(N>100T\), for some integral \(z\) the points
+\(w_j=z+Uj\in A\), \(j\in[-K,K]^d\cap\mathbb Z^d\), admit
+a relation
+\begin{equation}\label{eq:run-sample}
+             \sum_j d_j Z_{w_j}=0,\qquad
+             d_j\in\mathbb Z,\quad |d_j|<2^{1000F},
+\end{equation}
+not all coefficients zero. Repeated points are allowed.
+
+Indeed each active difference has label \(h_l-j\) in the
+box of radius \(K+H\), with \(v_1-z+U(h_l-j)\) in the
+\(W\)-enlargement of \(B\). Sum counts of inputs and
+possible labels separately over all integral \(z\).
+Per index the first count exceeds \(2.34N^2/\lgx3\),
+and the second is below \(2.25N^2/\lgx3\).
+For the first bound round the points of
+\(1\le a\le3.84N-1,\ a/7+4\le G\le .885N-4\).
+For the second cover the counted lattice points by unit
+squares and use
+\[
+ -u\le d\le2.16N+u,\quad -.885N-3u\le G\le d/7+3u,
+                       \qquad u=W+2 .
+\]
+Here \(u<N/10^5\). Since the index box ratio is at most
+\((1+1/(100m))^m<1.011\), some translate has \(n\) inputs
+and \(t\) labels with \(n>1.02t\).
+
+Use digits from zero to \(2^{\lfloor1000F\rfloor}-1\).
+For each label collect the rational coefficient of its
+contribution to the digit sum of the congruences, removing
+the common powers corresponding to the least binary exponent
+and greatest ternary denominator exponent. The resulting
+integer has fewer than \(2^{1015F}\) possibilities, since
+there are at most \(mn\) terms, \(n\le B_i^m\),
+and the two residual exponents are at most \(2W\) each.
+Two digit lists coincide on every collected integer.
+The input sums are nonnegative and have logarithms when
+positive at most \(2.155N+1000F+\lgx n+11<2.16N\).
+Their congruence is equality, proving \eqref{eq:run-sample}.
+
+A stage with no retained columns would give at most one input
+and could not have such a relation since every sample is positive.
+In particular the initial choice of the interior columns requires
+\(m\ge3\).
+
+\subsection{Reading either end of the relation}
+
+At stage zero let \(U\) consist of the interior columns of \(V\),
+and let \(h_l\) be the incidence vector of the interior runs
+through run \(l\). For part 2 we use a smaller digit set.
+Put \(D=800(1+\lgx m)\). The polygon counts with \(W=0\)
+hold for \(N>10^6\). With \(\lfloor D\rfloor\) bits
+per input digit, each output label has at most
+\(2^{D+13+\lgx m}\) possibilities. Indeed it receives
+at most one term for each \(l\), since the label \(h_l-j\)
+determines \(j\) for fixed \(l\), and each multiplier
+is \(\pm3888\). We have
+\[
+ 1.02\lfloor D\rfloor>D+13+\lgx m,\qquad
+ D+m\lgx(201m)+11<.005N
+\]
+under the stated weaker threshold. Thus
+\eqref{eq:run-sample} holds with \(|d_j|<2^D\) there.
+
+If the end is a switch then
+\(v_2(Y')=4\), since changing the last shift by \(\pm3888/C\)
+makes the resulting integer divisible by at least \(2^6\).
+If the beginning is a switch as stated then \(v_3(Y)=5\).
+Indeed the coordinate centred on the last preceding letter
+is divisible by \(3^8\), by two legal steps with any intervening
+change of shift divisible by \(3^5\) after scaling by \(C\).
+
+For the binary test substitute
+\[
+ Z_{w_j}=Y'M(s_m-w_j)-
+          \sum_{(s_l)_1\ge (w_j)_1}c_l M(s_l-w_j).
+\]
+In the first coordinate, apart from a common shift, all
+exponents are the evaluations of \(E\) on formal indices
+\(h_l-j\) with an extra final-run coordinate, one for
+the boundary term and zero for every correction.
+For \(l=m\) use \(h_m=h_{m-1}\).
+Thus differences of indices have norm at most \(B_0\)
+and omit the first run. If there is no claimed relation,
+different indices have exponents separated by more than
+\(900(1+\lgx m)\). Equal indices give identical monomials, since
+the full two-coordinate differences agree. Group their
+integer coefficients. Each surviving correction coefficient
+has binary order below \(900(1+\lgx m)\) by the digit bound and
+the same limit of \(m\) terms per index. Each nonzero boundary
+term is alone at its index, with coefficient of order at most
+\(D+4\).
+Hence the least surviving exponent gives a unique least
+binary order, impossible in a zero sum.
+
+For the ternary test use the defining expression for \(Z_{w_j}\).
+The formal exponents now take the opposite sign and use
+the interior indices with an extra first-run coordinate,
+one for a correction and zero for the boundary \(Y\).
+No last run occurs. The same least-order argument, using
+\(v_3(Y)=5\), gives the other assertion.
+
+\subsection{The real projection and removal of a column}
+
+At any sampling stage there is a nonzero integral \(q\) of
+norm at most \(2K\) with
+\[
+ |G(Uq)|\le1100F.
+\]
+Indeed a term of maximum growth among the occupied indices
+in \eqref{eq:run-sample} needs a second term within \(1100F\)
+by the real size bounds and \(\lgx n\le F\).
+Divide the index difference by its content so that \(q\)
+is primitive. We claim that either
+\[
+ \|Uq\|\le6000F
+ \quad\mbox{or there exists } q'\notin\mathbb Q q,\qquad
+           \|q'\|\le2K,\quad |G(Uq')|\le T.
+ \tag{*}
+\]
+To check this, suppose the alternatives fail. Orient \(q\)
+so that \(G(Uq)<0\), possible by irrationality of \(\lgx3\).
+All occupied indices within \(T\) of the maximum differ
+from a fixed maximizing index by nonnegative integer multiples
+of \(q\). Put \(Uq=(e,f)\), \(\tau=2^{-e}3^f\).
+The sum of the corresponding coefficients times these powers
+of \(\tau\) gives a polynomial value \(P(\tau)\), where
+\(1\le\deg P\le2K\), \(P(0)\ne0\).
+By the rational root test it is nonzero since the larger
+reduced numerator or denominator of \(\tau\) exceeds
+\(2^{6000F}\). Dividing \eqref{eq:run-sample} by
+\(CX\) times the maximal growth factor gives
+\[
+ |P(\tau)|\le n2^{1000F}(2^{-T}+4/X)<2^{-T/2}.
+\]
+On the other hand \(|e|+|f|\le10N\) by the polygon bounds.
+Lemma~\ref{lem:grid-value}, with scale \(N\), gives
+\[
+ -\lgx|P(\tau)|\le 2^{42}(2K)^4(1000F+L)L^2<T/2.
+\]
+The estimate is for a nonzero value at \(2^{-e}3^f\in(0,1]\),
+with degree at most \(N\), nonzero constant term and
+coefficient bound \(2^{1000F}\). This proves (*).
+
+We maintain a set of retained interior columns \(V'\).
+At stage \(i\) the columns of \(U\) are obtained by rounding
+\(V'/d_*\) coordinatewise to nearest integers for one integer
+\(1\le d_*\le D_i\). This holds initially with \(d_*=1\).
+Every returned growth relation lifts on the retained columns
+to \(|G(V'q)|\le D_i(T_i+6mK_i)\le2D_iT_i\).
+In the small-vector case we have
+\(\|V'q\|\le d_*(6000F_i+2mK_i)\le d_* R_i\).
+
+Whenever \(\|V'q\|\le d_*R_i\) for a nonzero integral
+\(q\) with \(\|q\|\le B_i\), remove a column \(p\)
+where \(q_p>0\), reversing sign first if necessary.
+Replace \(d_*\) by \(d_*q_p\). For each index \(h=h_l\)
+the new index is
+\[
+                      (q_p h_j-h_p q_j)_{j\ne p}.
+\]
+It has norm at most \(H_{i+1}\). Undoing the old rounding
+costs at most \(mH_i\), this substitution costs at most
+\(H_iR_i\), and rounding anew costs at most \(mH_{i+1}\).
+Thus the next sampling hypothesis holds, with the same
+offset \(v_1\). The removed vector is independent of every
+independent list subsequently found on the retained columns.
+
+\begin{proof}[Completion of Theorem~\ref{thm:run-projections}]
+At any stage with one more stage available we obtain two
+independent growth relations within the bounds of the
+later stage. Use (*) directly if possible. Otherwise remove
+the small-vector relation and take one growth relation
+from the next stage. This proves part 1.
+
+For part 3 fix either vector \(a\) in part 2.
+If it is independent of the two growth relations from
+part 1, we have finished. Otherwise it is interior.
+If (*) at stage zero gave two independent growth relations,
+use those in part 1. Expressing \(a\) in their span
+using a nonzero two-row minor shows that each multiplier
+has absolute value at most \(2 B_0^2\). Thus
+\(|G(Va)|\le4B_0^2 T_0\).
+Together with the prime bound this gives
+\(\|Va\|\le R_0\). Remove \(a\) and obtain two
+independent growth relations on the remaining columns
+from stages one and two.
+
+Finally suppose (*) at stage zero gave only a small vector
+\(q\). Remove it. The two independent growth relations
+from stages one and two, together with \(q\), are three
+independent interior growth relations. Two of these can
+be appended to any nonzero \(a\), as required.
+\end{proof}
+
+\subsection{Applying both tests without endpoint restrictions}
+
+\begin{corollary}\label{cor:run-window}
+Take a length-\(N\) interval with \(2^{N/3}\le X\) and
+\(X+4\le2^{.925N}\). Suppose \(N>200T_2\).
+In Theorem~\ref{thm:run-projections} both prime tests apply
+with vectors supported entirely on the interior runs.
+For each of the two resulting prime relations we can take
+two accompanying growth relations as in part 3, also supported
+on the interior runs. No neighboring letters are required.
+For the two prime relations alone we may drop the lower
+bound on \(X\) and require only
+\[
+          N>2\cdot10^6(1+\lgx m)+1000m\lgx(201m).
+\]
+\end{corollary}
+\begin{proof}
+A constant run of length \(r\) beginning at \(x\) requires
+\(2^{6r}\mid17x+65\) for A or \(2^{7r}\mid115x+211\)
+for B. Since \(x_j+4\le2^{.925j}(X+4)\), we have
+\[
+  6r_1\le .925N+7,\qquad
+  6r_m\le .925(2N-r_m)+7 .
+\]
+After deleting the last run, the remaining length \(n\)
+is at least \(.73N\), and \(.925N<1.27 n\).
+This interval now ends at a switch. After deleting the first
+run instead, the new length \(n=N-r_1\) satisfies
+\(.925(N+r_1)<1.27 n\), and the beginning is a switch.
+If \(r_1=1\), delete the first two runs instead. In this
+case \(6r_2\le .925(N+1)+7\), so the same height test holds
+with \(r_1+r_2\) in place of \(r_1\). There are now at least
+two preceding legal letters. In either application the lower
+height bound holds by expansion, and the bounds in the
+theorem are nondecreasing in the length and number of runs.
+This gives the stated interior supports. The lower bound
+on \(X\) is used only in the real polynomial estimate and
+is unnecessary for the separate prime relations.
+\end{proof}
+
+In particular the corollary applies to every sufficiently late
+interval \([N,2N)\) on any fixed infinite path whenever the
+displayed threshold holds, since
+\(1/3<\lgx(81/64)<\lgx(243/128)<.925\).
+
+\begin{corollary}\label{cor:run-count}
+Fix the first letter. Among the positive compositions of
+\(N\) into \(m=o(\log N/\log\log N)\) run lengths, the
+fraction realizable at some initial height in the range
+of Corollary~\ref{cor:run-window} is at most \(N^{-3+o(1)}\).
+\end{corollary}
+\begin{proof}
+All the thresholds are polynomial in \(m,L\), and all
+coefficient bounds are polynomial in \(m\) alone. Hence the
+length condition holds for large \(N\), and there are
+\(\exp(O(m\log(2m)))=N^{o(1)}\) candidate triples.
+Take the binary projection and its two accompanying growth
+relations. There must be at least three interior columns.
+Choose three on which the unweighted coefficient determinant
+is nonzero. On these columns we must multiply the entries
+of the first two rows by the respective growth rates
+\(g_A=4\lgx3-6\), \(g_B=5\lgx3-7\) and those of the
+last row by 6 or 7.
+
+The resulting determinant has magnitude at least \(N^{-o(1)}\).
+In fact after removing the growth rate from each column
+the determinant is
+\[
+                   6a/g_A+7b/g_B,
+\]
+where \(a,b\) are integers bounded by a polynomial in \(m\),
+and \(a+b\) is the original nonzero determinant.
+Multiplying by \(g_Ag_B\) gives
+\((30a+28b)\lgx3-42(a+b)\).
+Its absolute value \(y\) is positive by irrationality.
+Apply Lemma~\ref{lem:grid-value} to \(1-X\)
+at \(2^{-y}\), with scale \(2+|30a+28b|+42|a+b|\).
+This gives
+\(y\ge1-2^{-y}\ge 2^{-O((1+\lgx m)^3)}=N^{-o(1)}\).
+
+Fix every length except those three and the last length.
+The last column vanishes on the three relations. By the
+inverse matrix formula the three unfixed interior lengths
+lie in a box of side \(N^{o(1)}\), since both the cofactors
+and the error bounds are \(N^{o(1)}\). The last length
+is determined by the sum. This gives at most
+\(N^{m-4+o(1)}\) possibilities in total, whereas
+\(\binom{N-1}{m-1}=N^{m-1-o(1)}\).
+\end{proof}
+
+This counts length vectors at prescribed run count.
+It gives no lower bound of order \(\log N/\log\log N\)
+on that count along a single trajectory. The exceptional
+vectors can still include structured families.

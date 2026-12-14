@@ -1,0 +1,58 @@
+\subsection{Sharp density at one fixed distance}
+
+The arithmetic convention above, which includes tests before
+stabilization of the carries, permits a sharp result at a fixed
+distance from the target. Fix an integer \(l\ge1\) and let
+\(m=2^{7l-2}\). Define \(G_l\) as the least \(g\ge2\)
+for which some \(2\le c\le g\) gives
+\[
+           6g+c\equiv0\bmod54,\qquad 4g+c\equiv0\bmod m .
+\]
+Let \(R_l(T)\) be the maximum number of pairs
+\((p,T-l)\in\mathcal C_T\) over all finite normalized
+positive trajectories defined through \(T\).
+
+\begin{proposition}\label{prop:cone-sharp}
+For fixed \(l\) one has
+\[
+   R_l(T)=T/G_l+O_l(1),\qquad
+   G_1=39,\qquad G_l=2^{7l-2}/5+O(1).
+\]
+\end{proposition}
+\begin{proof}
+Two roots \(p<q\) at this distance give the displayed congruences
+with \(g=q-p\), by the mark test and the order of three.
+The case \(g=1\) already fails the first congruence.
+Both the first and last letters in \([p,q)\) are B, so \(c\ge2\).
+This proves the upper bound. The calculation at modulus 32
+above gives \(G_1=39\). For \(l\ge2\), take the least integer
+\(g\ge m/5\) with \(g\equiv-m/2\bmod27\) and put \(c=m-4g\).
+Then \(m/5\le g<m/5+27\), so \(2\le c\le g\) since \(m\ge4096\).
+Conversely \(5g\ge m\) is necessary.
+
+Choose a word \(U\) of length \(G_l\) with the prescribed
+counts, starting and ending with B. Fix \(r\ge1\) such that
+\[
+   7r\equiv21\bmod54,\qquad
+   3^{5r}\equiv-\frac{127}{49\cdot1955}\pmod{2^{7l}}.
+\]
+The fraction is 3 modulo eight, so its discrete logarithm
+to base three exists and is odd modulo \(m\).
+The two residue requirements on \(r\) are therefore compatible
+by parity. Use the word
+\[
+             B^{1+z} U^s B^r A^{\lceil7l/6\rceil}
+\]
+with \(0\le z<G_l\) and \(s\ge0\) chosen so the final run of A's
+starts at \(j=T-l\), for large \(T\). Take any finite normalized
+positive realization. Then \(n_j\equiv-4/17\bmod 2^{7l}\)
+by the A fixed point. Every \(p=1+z+iG_l\), \(0\le i\le s\),
+is a root, meets the mark congruence and satisfies
+\(3^{J_j-J_p}\equiv3^{5r}\bmod2^{7l}\).
+Since \(-4/17+27/115=-1/1955\), each supplies the required
+pair. This gives the lower bound.
+\end{proof}
+
+This sharpness statement concerns the arithmetic count.
+There is no assertion that the second carry row has already
+vanished for these roots in the constructed finite trajectories.

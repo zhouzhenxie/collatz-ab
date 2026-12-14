@@ -1,0 +1,70 @@
+\subsection{Dependence on the number of deep marks}
+\label{sec:subpower}
+
+Retain the notation \(L=\lceil\lgx(20N)/7\rceil\) and
+\(F=\#\{j\in I:t_j\ge L\}\) from Section~\ref{sec:tails}.
+Put
+\[
+ B=1+\frac{7}{5\lgx3}.
+\]
+\begin{corollary}\label{cor:subpower}
+For fixed \(1<r<B\) and \(\eta>0\), uniformly in the trajectory,
+root and window,
+\[
+       \sum_{a<T\le a+N}r^{M_I(T)}
+           \ll_{r,\eta}N(1+F)^\eta.
+\]
+The exponent can thus be arbitrarily small.
+Also, for each \(\eta>0\),
+\[
+       \sum_{j\in I}\min(t_j,N)\le
+               \eta N\ln(1+F)+O_\eta(N).
+\]
+In particular the last sum is \(o(N\ln\ln N)\) on an infinite
+trajectory with polynomial factor complexity.
+\end{corollary}
+
+\begin{proof}
+Set \(G=1+F\) and fix \(1<r<B\).
+Call a mark deep when \(t_j\ge L\) and shallow otherwise.
+As before let \(u_j=\min(t_j,a+N-j)\).
+Choose a fixed \(r<s<B\) and a positive integer \(k\)
+with \(k(1-\ln r/\ln s)\ge1\).
+The deep intervals with \(u_j<N/G^k\) cover a set
+\(\mathcal E\) of at most \(NG^{1-k}\) levels. For \(s\) as chosen
+the tail estimate with a base strictly between \(s\) and
+\(B\), as in Section~\ref{sec:largerbase}, gives
+\[
+                 \sum_T s^{M_I(T)}\ll_s NG .
+\]
+Writing \(\theta=\ln r/\ln s\), H\"older's inequality yields
+\[
+ \sum_{T\in\mathcal E}r^{M_I(T)}
+  \ll_s(NG^{1-k})^{1-\theta}(NG)^\theta\le N .
+\]
+
+Let \(D(T)\) count contributions from the remaining deep marks.
+The proof of Theorem~\ref{thm:allscales} applies to any
+subfamily. Only lengths from \(N/G^k\) to \(N\) are used,
+so the number of contributing scales \(Q=16P^l\) is at most
+\(k\log_P G+2\). With \(r<r'<B\), the same averaging gives
+\[
+       \sum_T (r')^{D(T)}
+          \ll_{P,r'} N C_{r'}^{k\log_P G+2}.
+\]
+This is \(O_{r',\eta}(NG^\eta)\) for sufficiently large fixed
+\(P\), since \(C_{r'}\) is independent of \(P\). For the shallow count \(A(T)\) we have
+\(\sum_T s^{A(T)}\ll_s N\) for every fixed \(s>1\).
+Indeed the shallow tail in Section~\ref{sec:tails} has a term
+decaying exponentially in \((\sqrt B)^v\) at threshold \(v\)
+and a term \(O(N^\delta)\) supported on
+\(v=O(1+\ln L)\), with \(\delta<1\). Outside \(\mathcal E\)
+combine the bounds for \(D,A\) by H\"older's inequality with
+first exponent \(\ln r'/\ln r\).
+
+Jensen's inequality at a fixed \(1<r<B\), using an exponent
+\(\eta\ln r\), gives the assertion on lengths after adding
+the \(O(N)\) right-edge estimate from Section~\ref{sec:tails}.
+Finally \(F\le P(\lceil7L/6\rceil)\) there gives the assertion
+for polynomial factor complexity by letting \(\eta\) decrease.
+\end{proof}

@@ -1,0 +1,138 @@
+\subsection{Minimum mass for prescribed net edge counts}
+\label{subsec:net-mass}
+
+Fix finitely many types \(s\in S\), with integers \(p_s>d_s\ge1\),
+and put \(\alpha_s=p_s-d_s\). Initially allow every finite word over
+\(S\). On a word \(s_0\cdots s_{r-1}\), an integral edge flow
+\(k=(k_0,\ldots,k_{r-1})\) produces the vertex vector
+\[
+  c=\partial k=\sum_{i=0}^{r-1}
+       k_i(p_{s_i}e_i-d_{s_i}e_{i+1}),\qquad
+  U_s=\sum_{i:s_i=s} k_i .
+\]
+Here \(e_i\) denotes a vertex unit vector, and \(U\) records the net
+edge counts by type, including their integer multiplicities. We have
+\(\sum_i c_i=\alpha\cdot U\). If \(f_s(x)=(p_sx+t_s)/d_s\), the exact
+signed difference on every realization of the word is
+\(\sum_i c_i x_i=-\sum_s t_s U_s\).
+Under the cross-coprimality condition \(\gcd(p_s,d_u)=1\) for all
+\(s,u\), every integral zero-slope relation on a word arises from a
+unique such \(k\). The optimization below applies to integral edge
+flows directly.
+
+Fix \(U\in\mathbb Z^S\setminus\{0\}\) with \(\alpha\cdot U=0\).
+Write \(U_s^+=\max(U_s,0)\), \(U_s^-=\max(-U_s,0)\) and
+\[
+ W_0=\alpha\cdot U^+=\alpha\cdot U^-,\qquad
+ d_*=\min_{s\in S}d_s,\qquad
+ D_\pm=\max_{s:U_s^\pm>0}d_s.
+\]
+Both maxima are over nonempty sets since every \(\alpha_s\) is positive.
+Let \(m(U)\) be the least positive mass
+\(h(c)=\sum_i\max(c_i,0)\) among all words and flows with this \(U\).
+This mass is counted at the vertices. It agrees with the mass after
+cancellation of common values whenever the participating states are distinct.
+No vector with \(\alpha\cdot U\ne0\) can yield a balanced relation.
+
+For \(z\in\mathbb Z_{\ge0}^S\) and \(v\in\mathbb Z_{\ge0}\), define
+\begin{align}
+ F(0,v)&=v,\nonumber\\
+ F(z,v)&=\min_{\substack{s\in S,\,1\le k\le z_s}}
+       \bigl((v-p_s k)_+ + F(z-k\mathbf e_s,d_s k)\bigr)
+       \qquad(z\ne0),\label{eq:net-dp}\\
+ b(z)&=F(z,0).\nonumber
+\end{align}
+The vector \(\mathbf e_s\) is a unit vector in the type coordinates.
+In particular \(b(0)=0\).
+
+\begin{proposition}\label{prop:net-mass}
+The minimum has the finite formula
+\begin{equation}\label{eq:net-mass}
+ m(U)=W_0+
+ \min_{\substack{w\in\mathbb Z_{\ge0}^S\\
+            \alpha\cdot w\le D_++D_--2d_*}}
+ \bigl(\alpha\cdot w+b(U^++w)+b(U^-+w)\bigr).
+\end{equation}
+In particular,
+\[
+ W_0+2d_*\le m(U)\le W_0+D_++D_- .
+\]
+When every type has denominator \(d\), the exact value is \(W_0+2d\).
+\end{proposition}
+
+\begin{proof}
+For a nonnegative flow \(l\) on a fixed word put
+\(O(l)=\sum_i (-(\partial l)_i)_+\).
+Split \(k=l^+-l^-\) into its nonnegative parts on the edges.
+At each vertex, \(\partial l^+\) and \(-\partial l^-\) either have
+the same sign or one is zero. Indeed, if both contribute there, the
+two incident edges have opposite signs in \(k\).
+Thus positive parts add coordinatewise. Let \(z_s^\pm\) be the total
+multiplicity of \(l^\pm\) on edges of type \(s\). Then
+\(z^\pm=U^\pm+w\) for some common nonnegative integral vector \(w\).
+It follows that
+\begin{equation}\label{eq:net-split}
+ h(c)=W+O(l^+)+O(l^-),\qquad
+ W=\alpha\cdot z^+=\alpha\cdot z^-=W_0+\alpha\cdot w.
+\end{equation}
+
+Consider just one nonnegative flow. Across adjacent positive edges
+of types \(s,u\) and multiplicities \(k,j\), the contribution to its
+negative mass at the shared vertex is \((d_s k-p_u j)_+\).
+If zero edges separate these positive edges, the corresponding total
+is \(d_s k\), since the next positive edge starts with a positive
+vertex contribution. Deleting the separating edges therefore cannot
+increase negative mass. This observation includes positions occupied
+by the opposite sign in the original flow. Leading zero edges have
+no cost and trailing zeros leave the final cost unchanged. The least
+negative mass for any given type totals \(z\) is consequently attained
+by a chain of positive edges. If the preceding edge has contributed
+\(-v\) to the next vertex, taking an edge of type \(s\) and multiplicity
+\(k\) incurs \((v-p_s k)_+\) and leaves \(-d_s k\) at the following
+vertex. With no edge left one must pay \(v\). This proves
+\eqref{eq:net-dp} for the optimal cost \(b(z)\), including arbitrary
+integer multiplicities \(k>1\). The recursion decreases \(\sum_s z_s\)
+strictly and its minima are over finite sets.
+
+For fixed \(w\), the two negative masses in \eqref{eq:net-split}
+are at least \(b(U^++w)\) and \(b(U^-+w)\). Choose minimizing
+chains independently, concatenate the positive chain and the
+sign-reversed negative chain, and use their indicated multiplicities.
+This realizes both costs on one word. The shared vertex has
+contributions of the same sign in \(\partial l^+\) and \(-\partial l^-\).
+It follows that the right side of \eqref{eq:net-mass} minimized over
+all nonnegative \(w\) equals \(m(U)\).
+
+Each nonempty chain pays at least \(d_*\) at its final edge.
+For an upper bound take \(w=0\) and, separately in each sign,
+list the required unit edges in nondecreasing order of denominator.
+At adjacent edges this ensures \(p_u>d_u\ge d_s\), so there is no
+internal negative contribution. The two terminal costs are \(D_+\)
+and \(D_-\). Therefore a minimizing \(w\) must satisfy
+\(W_0+\alpha\cdot w+2d_*\le W_0+D_++D_-\), giving exactly the finite
+cutoff in \eqref{eq:net-mass}. The bounds and common-denominator
+formula follow.
+\end{proof}
+
+If \(U=0\), the minimum including the zero flow is zero. When a nonzero
+flow is required, both signs occur and their type totals are equal.
+Choose the final active edges of the two signs, of types \(s,u\).
+Then \(W\ge\max(\alpha_s,\alpha_u)\) and the two terminal costs are
+at least \(d_s,d_u\). Relabeling so that \(d_s\le d_u\) gives
+\(h(c)\ge\alpha_s+d_s+d_u\ge\min_j(p_j+d_j)\).
+Two consecutive edges of a minimizing type with flows \(+1,-1\) attain
+this value. If the word language or the permitted initial states are
+restricted, the unrestricted minima remain lower bounds. Attainment
+on that restricted family requires a realization of a minimizing
+flow and word. Attainment at arbitrarily high states requires
+arbitrarily high such realizations.
+
+\begin{remark}\label{rem:net-neutral-type}
+A type with zero net count can lower the minimum. For the three
+pairs \((p_s,d_s)=(101,100),(103,100),(101,1)\), prescribe
+\(U=(3,-1,0)\). Without type 3 the minimum is \(203\) by the
+common-denominator case. If type 3 is used with nonzero flow, then
+\(w_3\ge1\) and \(W\ge103\), giving \(h(c)\ge105\).
+The word \(1^3\,3\,2\,3\) with edge flows \((1,1,1,1,-1,-1)\)
+has vertex coefficients \((101,1,1,1,-104,-1,1)\) and attains \(105\).
+\end{remark}
